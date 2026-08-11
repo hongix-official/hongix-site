@@ -125,11 +125,11 @@ const SERVICE_GROUPS = [
   ['Launch', 'ph-rocket-launch', 'var(--yellow-300)', [
     ['ph-browser', 'Landing pages'], ['ph-globe', 'Marketing websites'],
     ['ph-flag', 'Product launches'], ['ph-pen-nib', 'Brand identity'],
+    ['ph-film-strip', 'Video editing'], ['ph-video', 'Motion & video'],
   ]],
   ['Growth', 'ph-trend-up', 'var(--coral-300)', [
     ['ph-megaphone', 'Campaign assets'], ['ph-palette', 'Marketing design'], ['ph-file-text', 'Sales collateral'],
     ['ph-cards', 'Presentation design'], ['ph-instagram-logo', 'Social assets'],
-    ['ph-film-strip', 'Video editing'], ['ph-video', 'Motion & video'],
   ]],
 ];
 
