@@ -15,11 +15,11 @@ const PLAN_COPY = {
   },
   'Hongix Partner': {
     title: 'Apply for a founding spot',
-    sub: "Just 2 founding partner spots. Tell us a little about you and we'll be in touch.",
+    sub: "The last founding spot. Tell us a little about you and we'll be in touch.",
   },
   'Hongix Partner + Advanced Development': {
     title: 'Apply for a founding spot',
-    sub: "Just 2 founding partner spots. Tell us about your project and we'll be in touch.",
+    sub: "The last founding spot. Tell us about your project and we'll be in touch.",
   },
   'Not sure yet': {
     title: "Let's work together",

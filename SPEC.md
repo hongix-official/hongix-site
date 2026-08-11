@@ -128,7 +128,8 @@ Support design across the startup lifecycle. **Group around customer outcomes, n
 
 - **Public price:** US$3,999 / month
 - **Founding Partner:** US$2,999 / month
-- **Limit:** Next 2 founding partners
+- **Limit:** Final founding partner (1 spot). Once filled, new applications move
+  to a waitlist rather than opening more founding spots.
 - **Founding rate locked for the first six months.** After six months the client
   moves to the standard rate or a custom agreement.
 

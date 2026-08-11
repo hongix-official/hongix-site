@@ -129,6 +129,7 @@ const SERVICE_GROUPS = [
   ['Growth', 'ph-trend-up', 'var(--coral-300)', [
     ['ph-megaphone', 'Campaign assets'], ['ph-palette', 'Marketing design'], ['ph-file-text', 'Sales collateral'],
     ['ph-cards', 'Presentation design'], ['ph-instagram-logo', 'Social assets'],
+    ['ph-film-strip', 'Video editing'], ['ph-video', 'Motion & video'],
   ]],
 ];
 

@@ -59,7 +59,7 @@ const PARTNER_FEATURES = [
 function PartnerCard({ onNav }) {
   return (
     <div className="hx-price hx-price--feature">
-      <Badge4 tone="ink" dot>Founding Partner · 2 spots</Badge4>
+      <Badge4 tone="ink" dot>Founding Partner · 1 spot</Badge4>
       <div>
         <h3 className="hx-price__name">Hongix Partner</h3>
         <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>Your dedicated senior design partner for product, launch, and growth. <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>No hiring, no management. Just senior design when you need it.</strong></p>
@@ -77,7 +77,7 @@ function PartnerCard({ onNav }) {
         ))}
       </ul>
       <Btn4 variant="ink" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', 'Hongix Partner')}>Apply for a founding spot</Btn4>
-      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Founding rate locked for 6 months · next 2 partners only</p>
+      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Founding rate locked for 6 months · one founding spot remains · waitlist after</p>
     </div>
   );
 }
