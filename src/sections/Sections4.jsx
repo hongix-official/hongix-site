@@ -2,19 +2,21 @@
 const { Button: Btn4, Badge: Badge4, PriceCard, FaqItem, Input: Input4 } = window.HongixDesignSystem_ffb926;
 const SH4 = window.SectionHead;
 
-/* Card 1 — Focused Design Sprint: a credible paid entry engagement.
+/* Card 1 — 1-Week Pilot: a credible paid entry engagement, framed as a week of
+   partner work (not a one-off deliverable) that credits fully toward Partner.
    Built from the design-system hx-price classes so it matches PriceCard visually,
-   with a "Starting at" prefix + consultation note the PriceCard slots can't express. */
+   with a "One-time" prefix + consultation note the PriceCard slots can't express. */
 /* Shared eyebrow above each price — a full-width row so the big number below it
    lands on the same baseline across the Sprint and Partner cards. */
 const PRICE_EYEBROW = { width: '100%', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
 const DESC_MINH = 66; // reserve ~3 lines so both card descriptions align
 
 const SPRINT_FEATURES = [
-  'Any single design project',
+  'Any single design request',
   'Scope locked in a kickoff call',
   'Senior design, no handoffs',
-  'Actionable implementation roadmap',
+  'First draft in 48 to 72 hours',
+  'Full $899 credited to your first Partner month',
 ];
 
 function SprintCard({ onNav }) {
@@ -22,13 +24,13 @@ function SprintCard({ onNav }) {
     <div className="hx-price">
       <Badge4 tone="coral" dot>Best for first-time clients</Badge4>
       <div>
-        <h3 className="hx-price__name">Focused Design Sprint</h3>
-        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>A short, scoped engagement for one clear goal, such as a landing page, product screens, pitch deck, or brand refresh. No retainer required.</p>
+        <h3 className="hx-price__name">1-Week Pilot</h3>
+        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>One clear goal, one week of senior partner work, such as a landing page, product screens, a pitch deck, or a brand refresh. No retainer required.</p>
       </div>
       <div className="hx-price__amount">
-        <span style={PRICE_EYEBROW}>Starting at</span>
-        <span className="hx-price__now">$400</span>
-        <span className="hx-price__per">USD / project</span>
+        <span style={PRICE_EYEBROW}>One-time</span>
+        <span className="hx-price__now">$899</span>
+        <span className="hx-price__per">USD / one week</span>
       </div>
       <hr className="hx-price__hr" />
       <ul className="hx-price__list" style={{ flex: '0 0 auto' }}>
@@ -38,8 +40,8 @@ function SprintCard({ onNav }) {
       </ul>
       <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, letterSpacing: '.02em', color: 'var(--ink-faint)', margin: '-4px 0 0' }}>Includes Figma file + Loom walkthrough</p>
       <div style={{ flex: '1 0 auto' }} />
-      <Btn4 variant="primary" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', 'Focused Design Sprint')}>Book a project</Btn4>
-      <p style={{ fontFamily: 'var(--font-body)', fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-soft)', textAlign: 'center', margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>A practical first project before committing to an ongoing partnership.</p>
+      <Btn4 variant="primary" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', '1-Week Pilot')}>Start a pilot</Btn4>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-soft)', textAlign: 'center', margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>A real week of work before committing to an ongoing partnership. One pilot per company.</p>
     </div>
   );
 }
@@ -49,11 +51,12 @@ function SprintCard({ onNav }) {
    line up, plus the featured gradient to make it the visual anchor. */
 const PARTNER_FEATURES = [
   'Product, launch & growth design',
-  'Framer & Squarespace builds included',
+  'Framer builds included',
   'Fresh work delivered every 48 hours',
   'Work directly with the founder',
   'Request as much as you need',
   'Pause or cancel anytime',
+  'Pilot fee credited toward your first month',
 ];
 
 function PartnerCard({ onNav }) {
@@ -107,7 +110,7 @@ function AddOnCard() {
             <p className="hx-price__desc" style={{ marginTop: 8 }}>For projects that need Webflow, WordPress, advanced CMS architecture, custom functionality, migrations, or ongoing technical implementation.</p>
           </div>
           <div className="hx-price__amount">
-            <span style={PRICE_EYEBROW}>Starting at</span>
+            <span style={PRICE_EYEBROW}>From</span>
             <span className="hx-price__now" style={{ fontSize: 40 }}>+$1,000</span>
             <span className="hx-price__per">USD · scoped per project</span>
           </div>
@@ -118,7 +121,7 @@ function AddOnCard() {
               <li key={i}><span style={skyCheck}><i className="ph-bold ph-check" aria-hidden="true" /></span>{f}</li>
             ))}
           </ul>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.03em', color: 'var(--ink-soft)', margin: 0, lineHeight: 1.6 }}>Available with either a Sprint or Partner engagement. Just mention your development needs when you apply or book a consultation.</p>
+          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.03em', color: 'var(--ink-soft)', margin: 0, lineHeight: 1.6 }}>Available with either a pilot or Partner engagement. Just mention your development needs when you apply or book a consultation.</p>
         </div>
       </div>
     </div>
@@ -130,14 +133,14 @@ function Pricing({ refEl, onNav }) {
     <section id="pricing" ref={refEl} className="hx-section">
       <div className="hx-container">
         <SH4 align="center" eyebrow="Pricing" title={<>Two ways to <span className="hx-serif">work together</span>.</>}
-          maxw="none" sub="Begin with a focused design sprint, or bring on a dedicated design partner for ongoing product, launch, and growth. Custom web development can layer onto either." />
+          maxw="none" sub="Begin with a one-week pilot, or bring on a dedicated design partner for ongoing product, launch, and growth. Custom web development can layer onto either." />
         <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)', maxWidth: 980, margin: '0 auto', alignItems: 'stretch' }}>
           <SprintCard onNav={onNav} />
           <PartnerCard onNav={onNav} />
           <AddOnCard />
         </div>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 560 }}>
-          Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. After the founding program, partners move to the standard rate or a custom agreement.
+          Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $899 comes off your first month. After the founding program, partners move to the standard rate or a custom agreement.
         </p>
       </div>
     </section>
@@ -147,18 +150,20 @@ function Pricing({ refEl, onNav }) {
 const FAQS = [
   ["Why shouldn't I just hire a full-time designer?",
    "Hiring a senior in-house designer means salary, tools, onboarding, and downtime. Hongix gives you that same strategic eye on demand, so you only pay for the design support you actually need."],
-  ["How many requests can I have in my queue?",
-   "Queue as much as you like. We work one active request at a time so every deliverable gets senior-level focus, moving through your queue with fresh work on a 48-hour cadence."],
-  ["How fast will my designs be delivered?",
-   "Most standard tasks, like social assets or landing page mockups, are delivered within 48 hours. For larger builds like a full website, the project is divided into milestones so you still see fresh progress every couple of days."],
+  ["What exactly is the 1-Week Pilot?",
+   "One design request, scoped in a kickoff call and delivered within a week. First draft in 48 to 72 hours, revisions within the week, Figma file and Loom walkthrough included. One pilot per company."],
+  ["What happens after the pilot?",
+   "If you continue as a Partner, the full $899 is credited to your first month. If not, you keep everything we made. No obligation."],
+  ["How does the queue work, and how fast will I get designs?",
+   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. Most standard tasks, like social assets or landing page mockups, land within 48 hours. Larger builds like a full website are split into milestones, so you see fresh progress every couple of days."],
+  ["Do you charge hourly?",
+   "No. Flat monthly rate, or a flat pilot fee. No timesheets."],
   ["How exactly does the pause feature work?",
    "Subscriptions run on a 31-day cycle. If you use 20 days and don't need more work that month, you can pause. The remaining 11 days are banked, ready to activate whenever your next project pops up. You never pay for idle time."],
-  ["How do I submit my design briefs?",
-   "Everything happens inside your dedicated Kanban board. Write a brief on a card, attach a Google Doc, drop in visual inspiration, or link a Loom video. As long as the details are on the board, the work is ready to begin."],
   ["Are there any creative services you do not cover?",
    "To keep speed and quality high, Hongix stays focused on core design. That means no 3D modeling, heavy document typesetting, complex custom app architecture, or non-design work like copywriting, strategy, and SEO research."],
   ["Why are Webflow and WordPress separate?",
-   "Framer and Squarespace projects typically fit within our standard design workflow, so they're included in the Partner plan. Webflow and WordPress projects often require more advanced development, such as CMS architecture, integrations, migrations, or ongoing technical maintenance. For those cases we offer an optional development add-on, so you're only paying more when the work genuinely calls for it, not because of the platform you picked."],
+   "Framer projects fit within our standard design workflow, so they're included in the Partner plan. Webflow and WordPress projects often require more advanced development, such as CMS architecture, integrations, migrations, or ongoing technical maintenance. For those cases we offer an optional development add-on, so you're only paying more when the work genuinely calls for it, not because of the platform you picked."],
   ["Do you offer refunds if I change my mind?",
    "Because of the intensive nature of the work and the immediate time invested, refunds are not offered. Instead, we keep refining each request until you are absolutely thrilled with the result."],
 ];
@@ -166,7 +171,7 @@ const FAQS = [
 function Faq({ refEl }) {
   const [open, setOpen] = React.useState(0);
   return (
-    <section id="faq" ref={refEl} className="hx-section">
+    <section id="faq" ref={refEl} className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container" style={{ maxWidth: 820 }}>
         <SH4 align="center" eyebrow="FAQ" title={<>Questions, <span className="hx-serif">answered</span>.</>} />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -225,7 +230,7 @@ function CalEmbed() {
 
 function BookCall({ refEl }) {
   return (
-    <section id="call" ref={refEl} className="hx-section" style={{ background: 'var(--cream-deep)' }}>
+    <section id="call" ref={refEl} className="hx-section">
       <div className="hx-container">
         <div className="hx-book-grid hx-book-card" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-8)', alignItems: 'center', background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'var(--space-8)' }}>
           <div>

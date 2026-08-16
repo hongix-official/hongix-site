@@ -80,7 +80,7 @@ function About() {
           <div>
             <SectionHead size="sm" eyebrow="Who is Hongix" title={<>Handled <span className="hx-serif hx-serif--accent">personally</span>, crafted with care.</>} />
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '54ch' }}>
-              Every project is thoughtfully designed by the founder, Gitta, who brings over 5 years of design experience across agency and client work. Hongix works with only a select few clients at a time, so your creative work gets the dedicated attention it deserves.
+              Every project is thoughtfully designed by the founder, Gitta, with 6+ years designing product and marketing for teams in Tokyo, the US, and Canada. Hongix works with only a select few clients at a time, so your creative work gets the dedicated attention it deserves.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22 }}>
               <Tag icon="ph-user-focus">One designer, fully invested</Tag>
