@@ -126,8 +126,8 @@ function WorkShowcase({ onNav }) {
     document.title = title;
     const upd = (sel, attr, val) => { const el = document.head.querySelector(sel); if (el) el.setAttribute(attr, val); };
     upd('meta[name="description"]', 'content', desc);
-    upd('link[rel="canonical"]', 'href', 'https://hongix.com/work');
-    upd('meta[property="og:url"]', 'content', 'https://hongix.com/work');
+    upd('link[rel="canonical"]', 'href', 'https://hongix.com/work/');
+    upd('meta[property="og:url"]', 'content', 'https://hongix.com/work/');
     upd('meta[property="og:title"]', 'content', title);
     upd('meta[property="og:description"]', 'content', desc);
     upd('meta[name="twitter:title"]', 'content', title);
