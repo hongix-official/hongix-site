@@ -35,7 +35,7 @@ const WORK_CHAPTERS = [
     headline: 'Turning finished kitchens into stories homeowners could see themselves in.',
     problem: 'Great product, strong presence, but the ads only showed cabinets. Homeowners worried about cost never saw why people chose it.',
     move: 'We rebuilt the campaign around real customer stories: short story-led ads into a focused landing page with no distractions and one clear next step.',
-    facts: [['5.4%', 'click-through, best story ad'], ['4,327', 'link clicks, best story ad'], ['10', 'story-led videos']],
+    facts: [['5.4%', 'click-through, best story ad'], ['4,327', 'link clicks, best story ad'], ['10', 'campaign videos, 9 customer stories']],
     story: '/blog/swedish-door-storytelling-campaign/',
   },
   {
@@ -50,7 +50,7 @@ const WORK_CHAPTERS = [
   },
   {
     n: '03', track: 'Product', tone: 'var(--sky-400)',
-    client: 'beepDelivery', sector: 'Food delivery · Tokyo', year: '2021',
+    client: 'beepDelivery', sector: 'Food delivery · Tokyo · In-house at beepnow Systems', year: '2021',
     img: CASE_IMG + 'bd-cover.jpg',
     headline: 'Making the busiest hour of a restaurant feel calm.',
     problem: 'Shipped fast to hit the market, the phone order flow scattered key details across tabs, so staff made errors and new hires needed long training.',
