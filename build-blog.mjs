@@ -130,6 +130,7 @@ const BLOG_CSS = `
   .bx-body img { display:block; width:100%; height:auto; border-radius:var(--radius-lg); border:1px solid var(--line); box-shadow:var(--shadow-sm); background:var(--paper); margin:8px 0; }
   .bx-body blockquote { margin:24px 0; padding:4px 0 4px 20px; border-left:3px solid var(--yellow-400); font-family:var(--font-display); font-size:1.15em; line-height:1.5; color:var(--ink); }
   .bx-body blockquote p { margin:0; }
+  .bx-body > img { margin:8px 0 28px; } /* Notion images aren't wrapped in <p>; match markdown spacing */
   .bx-body ul, .bx-body ol { margin:0 0 20px; padding-left:22px; }
   .bx-body li { margin:0 0 8px; }
   .bx-body strong { font-weight:700; }
