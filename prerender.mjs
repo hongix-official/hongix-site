@@ -8,6 +8,7 @@
 import { createServer } from 'node:http';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, extname } from 'node:path';
+import { execSync } from 'node:child_process';
 
 const DIST = join(process.cwd(), 'dist');
 const PORT = 4399;
@@ -55,6 +56,20 @@ try {
   process.exit(0);
 }
 
+// Cloudflare Pages CI installs the playwright package but not its browser binary,
+// so launch() fails there and the prerender used to be skipped silently (crawlers
+// got an empty #root). On CI, download the headless shell once and retry.
+async function launchBrowser() {
+  try {
+    return await chromium.launch();
+  } catch (err) {
+    if (!process.env.CF_PAGES && !process.env.CI) throw err;
+    console.log('[prerender] Chromium missing on CI — installing headless shell…');
+    execSync('npx playwright install --only-shell chromium', { stdio: 'inherit' });
+    return await chromium.launch();
+  }
+}
+
 // Render one route and return a clean HTML snapshot once `marker` text appears.
 async function snapshot(page, path, marker) {
   await page.goto(`http://localhost:${PORT}${path}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {});
@@ -76,7 +91,7 @@ async function snapshot(page, path, marker) {
 }
 
 try {
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
 
@@ -89,7 +104,7 @@ try {
   console.log('[prerender] snapshots written (landing + /work).');
   await browser.close();
 } catch (err) {
-  console.warn('[prerender] skipped:', err.message);
+  console.warn('[prerender] SKIPPED — landing and /work ship as an empty SPA shell:', err.message);
 } finally {
   server.close();
 }
