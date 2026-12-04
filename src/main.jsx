@@ -8,12 +8,15 @@ import './sections/Sections2.jsx';
 import './sections/Sections3.jsx';
 import './sections/Sections4.jsx';
 import './sections/Work.jsx';
+import './sections/Home.jsx';
 import { WaitlistModal } from './waitlist.jsx';
 
 const {
-  Header, Hero, TrustBar, About, Steps, Services,
-  Audience, WhyHongix, Testimonials, Pricing, Faq, BookCall, Footer, WorkShowcase,
+  Header, Hero, Steps, Services, Audience, WhyHongix, Pricing, Faq, BookCall, Footer, WorkShowcase,
+  ExperienceStrip, SelectedWork, MeetGitta, Teardown,
 } = window;
+
+const TEARDOWN = 'Free design teardown';
 
 // NOTE: TrustBar (stats) and Testimonials are intentionally not rendered yet —
 // no track record / real testimonials to show. The components are kept in the
@@ -23,8 +26,8 @@ function App() {
   const [waitlist, setWaitlist] = React.useState({ open: false, plan: null });
 
   const onNav = (id, arg) => {
-    if (id === 'waitlist') {
-      setWaitlist({ open: true, plan: arg || null });
+    if (id === 'waitlist' || id === 'teardown') {
+      setWaitlist({ open: true, plan: id === 'teardown' ? TEARDOWN : arg || null });
       return;
     }
     const el = document.getElementById(id === 'top' ? 'top' : id);
@@ -44,17 +47,20 @@ function App() {
     <React.Fragment>
       <Header onNav={onNav} />
       <main>
+        {/* Order: promise → proof → person → free first step → how → fit → pricing.
+            TrustBar (stats) and Testimonials stay off until there are real numbers and quotes. */}
         <Hero onNav={onNav} />
-        {/* <TrustBar />  ← re-enable when we have real stats */}
+        <ExperienceStrip />
+        <SelectedWork />
+        <MeetGitta onNav={onNav} />
+        <Teardown onNav={onNav} />
+        <Steps />
         <WhyHongix />
         <Audience />
-        <About />
-        <Steps />
         <Services />
         <Pricing onNav={onNav} />
-        {/* <Testimonials />  ← re-enable when we have real client testimonials */}
         <Faq />
-        <BookCall />
+        <BookCall onNav={onNav} />
       </main>
       <Footer onNav={onNav} />
       <WaitlistModal open={waitlist.open} plan={waitlist.plan} onClose={() => setWaitlist({ open: false, plan: null })} />
@@ -67,7 +73,7 @@ function App() {
 function WorkPage() {
   const [waitlist, setWaitlist] = React.useState({ open: false, plan: null });
   const onNav = (id, arg) => {
-    if (id === 'waitlist') { setWaitlist({ open: true, plan: arg || null }); return; }
+    if (id === 'waitlist' || id === 'teardown') { setWaitlist({ open: true, plan: id === 'teardown' ? TEARDOWN : arg || null }); return; }
     window.location.href = '/#' + (id === 'top' ? 'top' : id);
   };
   React.useEffect(() => { document.documentElement.dataset.rendered = 'work'; }, []);

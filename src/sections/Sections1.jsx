@@ -87,6 +87,8 @@ function QueueBoard() {
 
 function Header({ onNav }) {
   const [scrolled, setScrolled] = React.useState(false);
+  const [menu, setMenu] = React.useState(false);
+  const go = (id) => (e) => { e.preventDefault(); setMenu(false); onNav(id); };
   React.useEffect(() => {
     const el = document.querySelector('[data-scroll-root]') || window;
     const onScroll = () => {
@@ -97,7 +99,7 @@ function Header({ onNav }) {
     return () => el.removeEventListener('scroll', onScroll);
   }, []);
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 50, padding: scrolled ? '10px 24px' : '18px 24px',
+    <header className="hx-hdr" style={{ position: 'sticky', top: 0, zIndex: 50, padding: scrolled ? '10px 24px' : '18px 24px',
       transition: 'padding var(--dur-base) var(--ease-out)' }}>
       <div className="hx-container">
         <div style={{
@@ -110,17 +112,30 @@ function Header({ onNav }) {
             <img src="/assets/hongix-logo.svg" alt="Hongix Design Labs" style={{ height: 34, width: 'auto', display: 'block' }} />
           </a>
           <nav style={{ display: 'flex', gap: 4, marginLeft: 8 }} className="hx-hide-md">
-            <NavPill href="#how" onClick={(e) => { e.preventDefault(); onNav('how'); }}>How it works</NavPill>
-            <NavPill href="#work" onClick={(e) => { e.preventDefault(); onNav('work'); }}>Work</NavPill>
-            <NavPill href="#pricing" onClick={(e) => { e.preventDefault(); onNav('pricing'); }}>Pricing</NavPill>
-            <NavPill href="#faq" onClick={(e) => { e.preventDefault(); onNav('faq'); }}>FAQ</NavPill>
+            <NavPill href="#work" onClick={go('work')}>Work</NavPill>
+            <NavPill href="#about" onClick={go('about')}>About</NavPill>
+            <NavPill href="#how" onClick={go('how')}>How it works</NavPill>
+            <NavPill href="#pricing" onClick={go('pricing')}>Pricing</NavPill>
+            <NavPill href="#faq" onClick={go('faq')}>FAQ</NavPill>
             <NavPill href="/blog/">Blog</NavPill>
           </nav>
           <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
-            <Button className="hx-hide-hdrcta" variant="ghost" size="sm" iconLeft="ph-sparkle" onClick={() => onNav('waitlist')}>Apply</Button>
-            <Button variant="primary" size="sm" iconLeft="ph-phone-call" onClick={() => onNav('call')}>Book a call</Button>
+            <Button className="hx-hide-hdrcta" variant="ghost" size="sm" iconLeft="ph-phone-call" onClick={() => onNav('call')}>Book a call</Button>
+            <Button className="hx-hdr-cta" variant="primary" size="sm" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Free teardown</Button>
+            <button type="button" className="hx-show-md" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}
+              style={{ width: 38, height: 38, borderRadius: 999, border: '1px solid var(--line)', background: 'var(--paper)', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--ink)', fontSize: 18 }}>
+              <i className={`ph-bold ${menu ? 'ph-x' : 'ph-list'}`} />
+            </button>
           </div>
         </div>
+        {menu && (
+          <nav className="hx-show-md" style={{ marginTop: 8, flexDirection: 'column', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)', padding: 8 }}>
+            {[['work', 'Work'], ['about', 'About'], ['how', 'How it works'], ['pricing', 'Pricing'], ['faq', 'FAQ'], ['call', 'Book a call']].map(([id, l]) => (
+              <a key={id} href={'#' + id} onClick={go(id)} style={{ padding: '12px 14px', borderRadius: 'var(--radius-md)', color: 'var(--ink)', textDecoration: 'none', fontWeight: 600 }}>{l}</a>
+            ))}
+            <a href="/blog/" style={{ padding: '12px 14px', borderRadius: 'var(--radius-md)', color: 'var(--ink)', textDecoration: 'none', fontWeight: 600 }}>Blog</a>
+          </nav>
+        )}
       </div>
     </header>
   );
@@ -211,20 +226,16 @@ function Hero({ onNav }) {
             <h1 style={{ fontSize: 'clamp(2.5rem, 1.5rem + 3.4vw, 4rem)', margin: 0, lineHeight: 1.04 }}>
               Your <span className="hx-serif">design&nbsp;partner</span> for founders &amp; growing brands
             </h1>
-            <p style={{ margin: '22px 0 0' }}>
-              <span className="hx-stamp" style={{
-                display: 'inline-block', fontFamily: 'var(--font-display)', fontWeight: 800,
-                fontSize: 'var(--text-xl)', letterSpacing: '-.01em', lineHeight: 1.1,
-                color: 'var(--cream)', background: 'var(--coral-400)',
-                padding: '9px 20px 10px', borderRadius: 'var(--radius-sm)',
-                transform: 'rotate(-2.5deg)', transformOrigin: 'left center',
-                boxShadow: 'var(--shadow-md)',
-              }}>In one subscription</span>
+            <p style={{ fontSize: 'var(--text-lg, 1.2rem)', lineHeight: 1.5, color: 'var(--ink-soft)', margin: '22px 0 0', maxWidth: '46ch' }}>
+              Senior product, launch and growth design from one founder-led partner, before you build an in-house team. Fresh work every 48 hours, with only two partners at a time.
             </p>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 50 }}>
-              <Button variant="ghost" size="lg" iconRight="ph-tag" onClick={() => onNav('pricing')}>View pricing</Button>
-              <Button variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('how')}>See how it works</Button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 34 }}>
+              <Button variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</Button>
+              <Button variant="ghost" size="lg" onClick={() => onNav('work')}>See the work</Button>
             </div>
+            <p style={{ fontSize: 13.5, color: 'var(--ink-faint)', margin: '14px 0 0' }}>
+              A short video review of your site or product. Free, no call needed.
+            </p>
           </div>
           <div style={{ position: 'relative' }}>
             <Illus grad="var(--grad-sunrise)" h={468} label="Hero illustration">

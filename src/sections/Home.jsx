@@ -1,0 +1,177 @@
+/* Hongix website — homepage trust & entry sections:
+   ExperienceStrip (who Gitta has worked with), SelectedWork (real case studies),
+   MeetGitta (the founder), Teardown (the free first step).
+   Data for SelectedWork comes from Work.jsx (window.WORK_CHAPTERS). */
+const { Button: BtnH, Badge: BadgeH } = window.HongixDesignSystem_ffb926;
+const SHH = window.SectionHead;
+
+// Drop a photo at public/assets/gitta.jpg and set this to '/assets/gitta.jpg'.
+// Until then the card shows a monogram placeholder.
+const GITTA_PHOTO = '';
+
+const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase' };
+
+/* Names, not logos: logos need each company's permission. Clients and past
+   employers are labelled separately so nothing implies a client relationship
+   that didn't exist. Swap in logo files once approved. */
+const CLIENTS = ['Swedish Door Co.', 'U7 Solutions', 'Honey Badger Labs', 'LRBrained', 'Creaba'];
+const EMPLOYERS = ['Nokia', 'beepnow Systems (Tokyo)'];
+
+function NameRow({ label, names }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: '10px 32px', flexWrap: 'wrap', justifyContent: 'center' }}>
+      <span style={{ ...MONO, color: 'var(--ink-faint)', minWidth: 120, textAlign: 'center' }}>{label}</span>
+      {names.map((n) => (
+        <span key={n} style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, letterSpacing: '-.02em', color: 'var(--ink-soft)', opacity: .82, whiteSpace: 'nowrap' }}>{n}</span>
+      ))}
+    </div>
+  );
+}
+
+function ExperienceStrip() {
+  return (
+    <section style={{ padding: '0 0 var(--space-8)' }}>
+      <div className="hx-container">
+        <div style={{ borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '22px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <NameRow label="Clients" names={CLIENTS} />
+          <NameRow label="Previously at" names={EMPLOYERS} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function CaseCard({ c }) {
+  const [v, l] = c.facts[0];
+  return (
+    <a href={c.story} className="hx-case-card" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>
+      <img src={c.img} alt={c.client + ' project'} loading="lazy" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block', borderBottom: '1px solid var(--line)', background: 'var(--cream-deep)' }} />
+      <div style={{ padding: '20px 22px 24px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+        <span style={{ ...MONO, fontSize: 10.5, color: 'var(--ink-faint)' }}>{c.track} · {c.sector}</span>
+        <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--ink)' }}>{c.client}</div>
+        <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, lineHeight: 1.2, letterSpacing: '-.02em', margin: 0, textWrap: 'balance' }}>{c.headline}</h3>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 'auto', paddingTop: 8 }}>
+          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: '-.02em', color: c.tone }}>{v}</span>
+          <span style={{ fontSize: 13, color: 'var(--ink-soft)' }}>{l}</span>
+        </div>
+        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
+          <span style={{ borderBottom: '2px solid ' + c.tone, paddingBottom: 2 }}>Read the story</span> <span aria-hidden="true">→</span>
+        </span>
+      </div>
+    </a>
+  );
+}
+
+function SelectedWork() {
+  const chapters = window.WORK_CHAPTERS || [];
+  return (
+    <section id="work" className="hx-section" style={{ paddingTop: 'var(--space-6)' }}>
+      <div className="hx-container">
+        <SHH eyebrow="Selected work" titleMaxw="none" maxw="56ch" title={<>Work that moved <span className="hx-serif">the business forward</span>.</>}
+          sub="Real projects across product, launch and growth. Each one started with a business problem, not a deliverable." />
+        <div className="hx-case-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)' }}>
+          {chapters.map((c) => <CaseCard key={c.n} c={c} />)}
+        </div>
+        <div style={{ marginTop: 'var(--space-6)', display: 'flex', justifyContent: 'center' }}>
+          <BtnH variant="ghost" size="lg" iconRight="ph-arrow-right" onClick={() => { window.location.href = '/work/'; }}>See all work, including our own products</BtnH>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const BACKGROUND = [
+  ['ph-device-mobile', 'Product UI in Tokyo', '4.5 years as a UI designer at beepnow Systems, designing web and mobile apps.'],
+  ['ph-magnifying-glass', 'UX research at Nokia', 'Research for a design system and network software: surveys, tree tests, card sorts and interviews.'],
+  ['ph-megaphone', 'Brand, web and growth', 'Campaigns and websites for U7 Solutions, Swedish Door and Honey Badger Labs, and a brand character for Creaba.'],
+  ['ph-buildings', 'Brand governance today', 'Leading visual brand standards for a Canadian municipality, from campaigns to guidelines.'],
+];
+
+function MeetGitta({ onNav }) {
+  return (
+    <section id="about" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
+      <div className="hx-container">
+        <div className="hx-about-grid" style={{ display: 'grid', gridTemplateColumns: '.8fr 1.2fr', gap: 'var(--space-8)', alignItems: 'center' }}>
+          <div style={{ position: 'relative', maxWidth: 420, width: '100%', justifySelf: 'center' }}>
+            <div style={{ aspectRatio: '4 / 5', borderRadius: 'var(--radius-xl)', border: 'var(--bw) solid var(--line)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden', background: 'var(--grad-sunrise)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              {GITTA_PHOTO
+                ? <img src={GITTA_PHOTO} alt="Gitta Ayu Putri, founder of Hongix" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                : <span aria-hidden="true" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 120, letterSpacing: '-.06em', color: 'rgba(255,251,241,.92)' }}>GP</span>}
+            </div>
+            <div style={{ position: 'absolute', left: 18, bottom: 18, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-md)', padding: '10px 14px' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15 }}>Gitta Ayu Putri</div>
+              <div style={{ fontSize: 12.5, color: 'var(--ink-soft)' }}>Founder &amp; designer, Hongix</div>
+            </div>
+          </div>
+          <div>
+            <SHH size="sm" eyebrow="Meet the founder" titleMaxw="none" title={<>Hi, I'm <span className="hx-serif hx-serif--accent">Gitta</span>.</>} />
+            <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '58ch', margin: 0 }}>
+              I've spent 8+ years designing products, brands and campaigns for teams in Tokyo, the US and Canada. I started Hongix to be the partner I wish early teams had: someone senior who understands the business first, then designs.
+            </p>
+            <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '58ch', margin: '14px 0 0' }}>
+              Every project is designed by me, start to finish. I work with only two partners at a time, so yours gets my full attention.
+            </p>
+            <div className="hx-bg-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14, marginTop: 'var(--space-6)' }}>
+              {BACKGROUND.map(([ic, t, d]) => (
+                <div key={t} style={{ display: 'flex', gap: 12, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', padding: '14px 16px' }}>
+                  <i className={`ph-bold ${ic}`} style={{ fontSize: 20, color: 'var(--coral-500)', marginTop: 2 }} />
+                  <div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15 }}>{t}</div>
+                    <div style={{ fontSize: 13.5, lineHeight: 1.45, color: 'var(--ink-soft)', marginTop: 2 }}>{d}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <p style={{ ...MONO, fontSize: 10.5, letterSpacing: '.08em', color: 'var(--ink-faint)', margin: '18px 0 0', lineHeight: 1.7 }}>
+              BA Design &amp; Visual Communications, ITB · Kyoto University (JASSO scholar) · Postgraduate, Human-Centred Design, Algonquin College
+            </p>
+            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 'var(--space-6)' }}>
+              <BtnH variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</BtnH>
+              <BtnH variant="ghost" size="lg" iconLeft="ph-linkedin-logo" onClick={() => window.open('https://www.linkedin.com/in/gittaputri/', '_blank', 'noopener')}>LinkedIn</BtnH>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Teardown({ onNav }) {
+  return (
+    <section id="teardown" className="hx-section">
+      <div className="hx-container">
+        <div className="hx-about-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 'var(--space-8)', alignItems: 'center', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-lg)', padding: 'var(--space-8)' }}>
+          <div>
+            <BadgeH tone="coral" dot>Free design teardown</BadgeH>
+            <h2 style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 0', lineHeight: 1.12, textWrap: 'balance', maxWidth: '22ch' }}>
+              See what's holding your site back, <span className="hx-serif">before you spend anything</span>.
+            </h2>
+            <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '48ch', margin: '14px 0 0' }}>
+              Send your website or product. I'll record a 5 to 10 minute video on the three issues costing you the most, and how to fix them. Usually within five business days. No call, no obligation.
+            </p>
+            <div style={{ marginTop: 'var(--space-6)' }}>
+              <BtnH variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</BtnH>
+            </div>
+            <p style={{ fontSize: 13, color: 'var(--ink-faint)', margin: '12px 0 0' }}>A limited number each month, reviewed personally by Gitta.</p>
+          </div>
+          <div aria-hidden="true" style={{ background: 'var(--grad-sky)', border: '1px solid var(--line)', borderRadius: 'var(--radius-xl)', padding: 20 }}>
+            <div style={{ background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>
+              <div style={{ aspectRatio: '16 / 10', background: 'var(--cream-deep)', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                <span style={{ width: 62, height: 62, borderRadius: 999, background: 'var(--ink)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--cream)', fontSize: 26, boxShadow: 'var(--shadow-lg)' }}><i className="ph-bold ph-play" /></span>
+                <span style={{ position: 'absolute', left: 12, bottom: 12, width: 44, height: 44, borderRadius: 999, background: 'var(--grad-sunrise)', border: '2px solid var(--paper)' }} />
+                <span style={{ position: 'absolute', right: 12, bottom: 12, ...MONO, fontSize: 10.5, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 999, padding: '4px 10px' }}>7:42</span>
+              </div>
+              <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {['1 · Your headline hides what you do', '2 · Proof sits below the fold', '3 · Two CTAs compete for one click'].map((t) => (
+                  <div key={t} style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--ink)' }}>{t}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+Object.assign(window, { ExperienceStrip, SelectedWork, MeetGitta, Teardown });

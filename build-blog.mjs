@@ -196,8 +196,8 @@ ${jsonld ? `<script type="application/ld+json">${jsonld.replace(/</g, '\\u003c')
 </head><body>
 <header class="bx-head"><div class="bx-bar">
   <a class="bx-brand" href="/"><img src="/assets/hongix-logo.svg" alt="Hongix Design Labs"></a>
-  <nav class="bx-nav"><a href="/#how">How it works</a><a href="/work/">Work</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/blog/" aria-current="page">Blog</a></nav>
-  <div class="bx-actions"><a class="bx-btn-sm ghost" href="/#pricing"><i class="ph-bold ph-sparkle"></i>Apply</a><a class="bx-btn-sm primary" href="/#call"><i class="ph-bold ph-phone-call"></i>Book a call</a></div>
+  <nav class="bx-nav"><a href="/#work">Work</a><a href="/#about">About</a><a href="/#how">How it works</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/blog/" aria-current="page">Blog</a></nav>
+  <div class="bx-actions"><a class="bx-btn-sm ghost" href="/#call"><i class="ph-bold ph-phone-call"></i>Book a call</a><a class="bx-btn-sm primary" href="/#teardown">Free teardown <i class="ph-bold ph-arrow-right"></i></a></div>
 </div></header>
 ${body}
 <footer class="bx-foot"><div class="bx-wrap"><span>© 2026 HONGIX DESIGN LABS</span><a href="mailto:hello@hongix.com" style="color:inherit">hello@hongix.com</a></div></footer>
@@ -223,9 +223,9 @@ function postPage(p) {
     ${p.tags.map((t) => `<span class="bx-tag">${esc(t)}</span>`).join('')}</div>
   <div class="bx-body">${p.html}</div>
   <div class="bx-endcta">
-    <h3>A design partner for founders &amp; growing brands</h3>
-    <p>Product, launch, and growth design in one predictable subscription.</p>
-    <a class="bx-btn" href="/#pricing">See how it works →</a>
+    <h3>Curious what Gitta would change on yours?</h3>
+    <p>Send your website or product and get a free 5 to 10 minute video teardown: the three things holding it back, and how to fix them.</p>
+    <a class="bx-btn" href="/#teardown">Get a free teardown →</a>
   </div>
 </article></main>`;
   return shell({ title: `${p.title} | Hongix`, description: p.excerpt, canonical: url, jsonld, body, ogType: 'article' });

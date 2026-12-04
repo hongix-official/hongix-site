@@ -7,8 +7,8 @@ const AUDIENCE = [
     "You're building from scratch, but your pitch deck and website don't reflect your vision. You need investor-ready branding, without the $100k salary of a full-time hire."],
   ['ph-handshake', 'sky', 'The team that needs hands, not headcount',
     "You're stretched thin and can't wait months to hire. You need an expert who steps in and hits the ground running without adding to payroll."],
-  ['ph-lightning', 'coral', 'The marketing team that never slows down',
-    "You're running a relentless stream of social content, ads and landing pages to keep your audience engaged. You need a fast, reliable partner to keep the assets flowing."],
+  ['ph-trend-up', 'coral', 'The startup pushing for growth',
+    "You've launched and now need campaigns, landing pages and sales material that actually convert. You need someone who thinks about results, not just assets."],
 ];
 
 function Audience() {
@@ -37,10 +37,8 @@ function Audience() {
 }
 
 const WHY = [
-  ['ph-wallet', 'Predictable pricing', 'No hourly billing, no surprises. Your design needs covered by one flat monthly fee.'],
-  ['ph-gauge', 'Steady momentum', 'Momentum you can plan around. Submit a request and get polished updates every two business days.'],
-  ['ph-pause-circle', 'The pause feature', 'Pause your 31-day billing cycle when work is quiet and keep your remaining days for up to 90 days.'],
-  ['ph-arrows-out-cardinal', 'Complete flexibility', 'No long-term contracts, no retainer minimums. You are only committed for the exact month you pay for. Cancel anytime.'],
+  ['ph-user-focus', 'Founder-led, start to finish', 'You work directly with Gitta. No account managers, no handoffs to juniors, and only two partners at a time.'],
+  ['ph-gauge', 'Fresh work every 48 hours', 'Momentum you can plan around: new work every 48 hours and one flat monthly fee, with no hourly billing or long contracts.'],
 ];
 
 function WhyHongix() {
@@ -51,7 +49,7 @@ function WhyHongix() {
           <div style={{ marginBottom: 14, display: 'flex', justifyContent: 'center' }}><Badge3 tone="yellow" dot>Why Hongix</Badge3></div>
           <h2 style={{ fontSize: 'clamp(2rem, 1.1rem + 3vw, 3.4rem)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: 'none', marginLeft: 'auto', marginRight: 'auto', color: 'var(--cream)' }}>Design shouldn't be the <span className="hx-serif" style={{ color: 'var(--yellow-400)' }}>bottleneck.</span></h2>
           <p style={{ fontSize: 'var(--text-md)', color: 'rgba(255,246,226,.72)', margin: '14px auto 0', maxWidth: '52ch' }}>
-            Your ideas shouldn't sit in someone's inbox for two weeks. Submit a request and see progress every two business days, while your competitors are still scheduling kickoff calls.
+            Your ideas shouldn't sit in someone's inbox for two weeks. Submit a request and get finished work back within 48 hours, while your competitors are still scheduling kickoff calls.
           </p>
         </div>
         {/* Substance differentiator — leads the "why" with design judgment, before the operational perks below. */}

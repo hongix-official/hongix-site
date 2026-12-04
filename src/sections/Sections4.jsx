@@ -15,7 +15,7 @@ const SPRINT_FEATURES = [
   'One landing page, product flow, or pitch deck',
   'Scope locked in a kickoff call',
   'Senior design, no handoffs',
-  'First draft in 48 to 72 hours',
+  'First draft in 48 hours',
   'Full $499 credited to your first Partner month',
 ];
 
@@ -52,7 +52,7 @@ function SprintCard({ onNav }) {
 const PARTNER_FEATURES = [
   'Product, launch & growth design',
   'Framer & simple website builds included',
-  'Updates every two business days',
+  'New work delivered every 48 hours',
   'Work directly with the founder',
   'Request as much as you need',
   'Pause or cancel anytime',
@@ -86,45 +86,19 @@ function PartnerCard({ onNav }) {
   );
 }
 
-/* Full-width add-on — an optional implementation layer that can attach to either
-   a Sprint or a Partner engagement, so it sits beneath both primary cards. */
-const ADDON_FEATURES = [
-  'Advanced Webflow or WordPress builds',
-  'CMS architecture & integrations',
-  'Custom functionality & migrations',
-  'Ongoing maintenance by agreement',
-];
-
-function AddOnCard() {
-  const skyCheck = { flex: 'none', width: 24, height: 24, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--sky-400)', borderRadius: 999, color: 'var(--paper)', fontSize: 14, marginTop: 1 };
+/* Slim first rung: the free teardown, spanning both cards. */
+function TeardownRow({ onNav }) {
   return (
-    <div style={{ gridColumn: '1 / -1', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-md)', padding: 32, display: 'flex', flexDirection: 'column', gap: 22 }}>
-      {/* Full-width ribbon spanning the whole card, content beneath it */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '.55em', width: '100%', fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 12, letterSpacing: '.06em', textTransform: 'uppercase', lineHeight: 1, padding: '9px 15px', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-pill)', background: 'var(--sky-300)', color: 'var(--ink)' }}>
-        <span style={{ width: 8, height: 8, borderRadius: 999, border: 'var(--bw) solid var(--line)', background: 'var(--paper)', flex: 'none' }} />
-        Optional add-on
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-7)', alignItems: 'flex-start' }}>
-        <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
-          <div>
-            <h3 className="hx-price__name">Complex Website Development</h3>
-            <p className="hx-price__desc" style={{ marginTop: 8 }}>Framer and simple websites are part of your plan. This covers Webflow or WordPress projects that need advanced CMS architecture, integrations, custom functionality, or migrations.</p>
-          </div>
-          <div className="hx-price__amount">
-            <span style={PRICE_EYEBROW}>From</span>
-            <span className="hx-price__now" style={{ fontSize: 40 }}>$1,500</span>
-            <span className="hx-price__per">USD · quoted per project before work starts</span>
-          </div>
+    <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '20px 26px' }}>
+      <span style={{ flex: 'none', width: 46, height: 46, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--yellow-300)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', fontSize: 22 }}><i className="ph-bold ph-video-camera" /></span>
+      <div style={{ flex: '1 1 320px', minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
+          <h3 className="hx-price__name" style={{ margin: 0 }}>Free design teardown</h3>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: 'var(--ink-soft)' }}>$0 · no call needed</span>
         </div>
-        <div style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <ul className="hx-price__list" style={{ flex: '0 1 auto' }}>
-            {ADDON_FEATURES.map((f, i) => (
-              <li key={i}><span style={skyCheck}><i className="ph-bold ph-check" aria-hidden="true" /></span>{f}</li>
-            ))}
-          </ul>
-          <p style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.03em', color: 'var(--ink-soft)', margin: 0, lineHeight: 1.6 }}>Available with either a pilot or Partner engagement. Just mention your development needs when you apply or book a consultation.</p>
-        </div>
+        <p style={{ margin: '4px 0 0', fontSize: 14.5, color: 'var(--ink-soft)' }}>A 5 to 10 minute video on the three things holding your site or product back, and how to fix them.</p>
       </div>
+      <Btn4 variant="ghost" size="md" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</Btn4>
     </div>
   );
 }
@@ -133,22 +107,18 @@ function Pricing({ refEl, onNav }) {
   return (
     <section id="pricing" ref={refEl} className="hx-section">
       <div className="hx-container">
-        <SH4 align="center" eyebrow="Pricing" title={<>Two ways to <span className="hx-serif">work together</span>.</>}
-          maxw="none" sub="Begin with a one-week pilot, or bring on a dedicated design partner for ongoing product, launch, and growth. Custom web development can layer onto either." />
+        <SH4 align="center" eyebrow="Pricing" title={<>Three ways to <span className="hx-serif">start</span>.</>}
+          maxw="none" sub="Start with a free teardown, try a one-week pilot, or bring on a dedicated design partner for ongoing product, launch, and growth." />
         <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)', maxWidth: 980, margin: '0 auto', alignItems: 'stretch' }}>
+          <TeardownRow onNav={onNav} />
           <SprintCard onNav={onNav} />
           <PartnerCard onNav={onNav} />
-          <AddOnCard />
         </div>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 560 }}>
           Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. After six months, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
-        <p style={{ textAlign: 'center', fontSize: 15, color: 'var(--ink)', margin: 'var(--space-4) auto 0' }}>
-          Not ready to commit?{' '}
-          <a href="#" onClick={(e) => { e.preventDefault(); onNav('waitlist', 'Free design teardown'); }}
-            style={{ color: 'var(--ink)', fontWeight: 700, borderBottom: '2px solid var(--yellow-400)', textDecoration: 'none' }}>
-            Get a free design teardown →
-          </a>
+        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 560 }}>
+          Framer and simple websites are included. Complex Webflow or WordPress development is quoted from $1,500 per project before work starts.
         </p>
       </div>
     </section>
@@ -158,12 +128,12 @@ function Pricing({ refEl, onNav }) {
 const FAQS = [
   ["Why shouldn't I just hire a full-time designer?",
    "Hiring a senior in-house designer means salary, tools, onboarding, and downtime. Hongix gives you that same strategic eye on demand, so you only pay for the design support you actually need."],
+  ["What is the free design teardown?",
+   "Share your website or product and Gitta records a short video (5 to 10 minutes) on the three things holding it back, and how to fix them. It usually arrives within five business days. Free, with no obligation. We do a limited number each month."],
   ["What exactly is the 1-Week Pilot?",
-   "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 to 72 hours, revisions within the week, Figma file and Loom walkthrough included. One pilot per company."],
-  ["What happens after the pilot?",
-   "If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made. No obligation."],
+   "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 hours, revisions within the week, Figma file and Loom walkthrough included. One pilot per company. If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made."],
   ["How does the queue work, and how fast will I get designs?",
-   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. You get an update every two business days. Most standard tasks, like social assets or landing page mockups, are done in that window. Larger builds like a full website are split into milestones, so you see steady progress."],
+   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. Most standard tasks, like social assets or landing page sections, are delivered within 48 hours. Larger builds like a full website are split into milestones, so you get new work every 48 hours."],
   ["Do you charge hourly?",
    "No. Flat monthly rate, or a flat pilot fee. No timesheets."],
   ["How exactly does the pause feature work?",
@@ -174,8 +144,6 @@ const FAQS = [
    "Yes, for most sites. Framer builds and simple websites are part of your plan. Webflow or WordPress projects that need advanced CMS architecture, integrations, custom functionality, or migrations are quoted separately, from $1,500 per project, before any work starts."],
   ["Do you offer refunds?",
    "Yes, once. If you start directly on a Partner plan and the first week isn't the right fit, tell us within 7 days and we'll refund 75% of your first month. You keep everything delivered that week. If you started with a 1-Week Pilot, the pilot was your trial week, so this refund doesn't apply, and the pilot fee is still credited to your first month."],
-  ["What is the free design teardown?",
-   "Share your website or product and Gitta records a short video (5 to 10 minutes) on the three things holding it back, and how to fix them. It usually arrives within five business days. Free, with no obligation. We do a limited number each month."],
   ["What is the founding rate?",
    "Our first two partners pay $1,999 a month instead of $2,999, locked for six months. In return, we ask to publish a short case study of our work together. After six months, the standard rate applies, or we agree a custom plan."],
 ];
@@ -240,7 +208,7 @@ function CalEmbed() {
   );
 }
 
-function BookCall({ refEl }) {
+function BookCall({ refEl, onNav }) {
   return (
     <section id="call" ref={refEl} className="hx-section">
       <div className="hx-container">
@@ -258,6 +226,10 @@ function BookCall({ refEl }) {
                 </li>
               ))}
             </ul>
+            <p style={{ fontSize: 14.5, color: 'var(--ink-soft)', margin: '20px 0 0' }}>
+              Prefer not to talk yet?{' '}
+              <a href="#teardown" onClick={(e) => { e.preventDefault(); onNav && onNav('teardown'); }} style={{ color: 'var(--ink)', fontWeight: 700, borderBottom: '2px solid var(--paper)', textDecoration: 'none' }}>Get a free teardown instead →</a>
+            </p>
           </div>
           <CalEmbed />
         </div>
@@ -274,6 +246,7 @@ const FOOT_NAV = {
   'FAQ': 'faq',
   'Book a call': 'call',
   'Apply': 'waitlist',
+  'About': 'about',
 };
 
 /* Footer labels → external URLs (open in a new tab) */
@@ -289,16 +262,16 @@ function Footer({ onNav }) {
         <div className="hx-foot-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr 1fr', gap: 'var(--space-7)', alignItems: 'start' }}>
           <div>
             <div style={{ display: 'inline-flex', alignItems: 'center' }}>
-              <img src="/assets/hongix-logo-light.svg" alt="Hongix Designs" style={{ height: 40, width: 'auto', display: 'block' }} />
+              <img src="/assets/hongix-logo-light.svg" alt="Hongix Design Labs" style={{ height: 40, width: 'auto', display: 'block' }} />
             </div>
             <p style={{ color: 'rgba(255,246,226,.7)', maxWidth: '34ch', marginTop: 14 }}>
               Your design support to launch, scale, and stand out, in one subscription.
             </p>
             <div style={{ marginTop: 20 }}>
-              <Btn4 variant="primary" iconRight="ph-arrow-right" onClick={() => onNav('pricing')}>View pricing</Btn4>
+              <Btn4 variant="primary" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</Btn4>
             </div>
           </div>
-          <FootCol title="Hongix" links={['How it works', 'Work', 'Pricing', 'FAQ', 'Blog']} onNav={onNav} />
+          <FootCol title="Hongix" links={['Work', 'About', 'How it works', 'Pricing', 'FAQ', 'Blog']} onNav={onNav} />
           <FootCol title="Connect" links={['Book a call', 'Apply', 'hello@hongix.com', 'Instagram', 'LinkedIn']} onNav={onNav} />
         </div>
         <div style={{ borderTop: '1px solid rgba(255,246,226,.16)', marginTop: 'var(--space-7)', paddingTop: 'var(--space-5)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, fontSize: 13, color: 'rgba(255,246,226,.6)', fontFamily: 'var(--font-mono)' }}>

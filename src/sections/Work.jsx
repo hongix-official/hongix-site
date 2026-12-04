@@ -161,13 +161,13 @@ function WorkShowcase({ onNav }) {
         </div>
 
         <div style={{ marginTop: 'var(--space-8)', background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'var(--space-8)', textAlign: 'center' }}>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'var(--text-2xl)', letterSpacing: '-.02em', margin: 0, textWrap: 'balance' }}>Interested in working together?</h2>
-          <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', margin: '12px auto 0', maxWidth: '42ch' }}>
-            If work like this is what your startup needs, let's talk. Tell us what you're building.
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'var(--text-2xl)', letterSpacing: '-.02em', margin: 0, textWrap: 'balance' }}>Curious what I'd change on yours?</h2>
+          <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', margin: '12px auto 0', maxWidth: '46ch' }}>
+            Send your website or product and get a free 5 to 10 minute video teardown: the three things holding it back, and how to fix them.
           </p>
           <div style={{ marginTop: 22, display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <BtnW variant="primary" size="lg" iconLeft="ph-phone-call" onClick={() => onNav('call')}>Book a call</BtnW>
-            <BtnW variant="ghost" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('how')}>See how it works</BtnW>
+            <BtnW variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</BtnW>
+            <BtnW variant="ghost" size="lg" iconLeft="ph-phone-call" onClick={() => onNav('call')}>Book a call</BtnW>
           </div>
         </div>
       </div>
@@ -176,3 +176,6 @@ function WorkShowcase({ onNav }) {
 }
 
 window.WorkShowcase = WorkShowcase;
+// Shared with the homepage's Selected work section (src/sections/Home.jsx).
+window.WORK_CHAPTERS = WORK_CHAPTERS;
+window.WORK_APPS = WORK_APPS;
