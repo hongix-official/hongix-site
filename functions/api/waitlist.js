@@ -13,23 +13,48 @@
      WAITLIST_NOTIFY_TO  inbox that receives notifications (must be the Resend
                          account email while sending from onboarding@resend.dev)
      WAITLIST_FROM       optional, e.g. "Hongix <waitlist@hongix.com>" once a
-                         domain is verified in Resend */
+                         domain is verified in Resend
+     TURNSTILE_SECRET    optional; when set, every submission must carry a valid
+                         Cloudflare Turnstile token (site key in src/config.js) */
 
 const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Development', 'Not sure yet'];
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i;
 const TIMEOUT_MS = 8000;
+const MAX_BODY = 8 * 1024;
+const ORIGIN_OK = /^https:\/\/(www\.)?hongix\.com$|^https:\/\/[a-z0-9-]+\.hongix\.pages\.dev$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 const json = (status, body) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
+// JSON only: a cross-site HTML form can't send it without a CORS preflight,
+// which this endpoint never grants.
 async function readBody(request) {
-  const type = request.headers.get('content-type') || '';
-  if (type.includes('application/json')) return await request.json();
-  const form = await request.formData();
-  return Object.fromEntries(form);
+  if (!(request.headers.get('content-type') || '').includes('application/json')) return null;
+  const raw = await request.text();
+  if (raw.length > MAX_BODY) return null;
+  const body = JSON.parse(raw);
+  return body && typeof body === 'object' && !Array.isArray(body) ? body : null;
 }
 
-const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
+async function verifyTurnstile(env, token, ip) {
+  if (!env.TURNSTILE_SECRET) return true; // not configured yet
+  if (typeof token !== 'string' || !token) return false;
+  const form = new FormData();
+  form.append('secret', env.TURNSTILE_SECRET);
+  form.append('response', token);
+  if (ip) form.append('remoteip', ip);
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: form, signal: AbortSignal.timeout(TIMEOUT_MS) });
+    const j = await r.json();
+    if (!j.success) console.warn('[waitlist] turnstile rejected:', (j['error-codes'] || []).join(','));
+    return j.success === true;
+  } catch (e) {
+    console.error('[waitlist] turnstile verify failed:', e.message);
+    return false;
+  }
+}
+
+const clean = (v, max) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 const escHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function saveToNotion(env, a) {
@@ -78,11 +103,23 @@ async function sendEmail(env, a) {
 }
 
 export async function onRequestPost({ request, env }) {
-  let body;
-  try { body = await readBody(request); } catch { return json(400, { ok: false, error: 'bad_request' }); }
+  const origin = request.headers.get('origin');
+  if (origin && !ORIGIN_OK.test(origin)) return json(403, { ok: false, error: 'origin' });
 
-  // Honeypot: real visitors never fill this hidden field. Pretend success for bots.
-  if (clean(body.website, 200)) return json(200, { ok: true });
+  let body;
+  try { body = await readBody(request); } catch { body = null; }
+  if (!body) return json(400, { ok: false, error: 'bad_request' });
+
+  // Honeypot: real visitors never fill this hidden field. Pretend success for bots,
+  // but log it so a false positive would be visible in the Functions logs.
+  if (clean(body.hx_trap, 200)) {
+    console.warn('[waitlist] honeypot hit, dropped:', clean(body.email, 200));
+    return json(200, { ok: true });
+  }
+
+  if (!(await verifyTurnstile(env, body.turnstile, request.headers.get('cf-connecting-ip')))) {
+    return json(403, { ok: false, error: 'challenge' });
+  }
 
   const a = {
     name: clean(body.name, 120),

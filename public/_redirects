@@ -1,5 +1,5 @@
 # Cloudflare Pages redirects
 # The standalone case-study page was retired: project stories now live on /work
 # (chapters) with full write-ups on the blog.
-/case-study    /work  301
-/case-study/   /work  301
+/case-study    /work/  301
+/case-study/   /work/  301

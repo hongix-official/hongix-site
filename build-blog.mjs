@@ -32,8 +32,10 @@ async function getPosts() {
       const { fetchNotionPosts } = await import('./notion.mjs');
       const notion = await fetchNotionPosts();
       console.log(`[blog] Notion connected: ${notion.length} published post(s)`);
+      const dup = notion.find((n, i) => notion.findIndex((m) => m.slug === n.slug) !== i);
+      if (dup) { console.error(`[blog] two published Notion posts share the slug "${dup.slug}" — aborting build.`); process.exit(1); }
       const bySlug = new Map(local.map((p) => [p.slug, p]));
-      for (const n of notion) bySlug.set(n.slug, n); // Notion wins on slug collision
+      for (const n of notion) bySlug.set(n.slug, n); // Notion wins over a local file with the same slug
       return [...bySlug.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
     } catch (e) {
       // On CI the blog lives only in Notion: publishing local-only would ship an
@@ -185,7 +187,7 @@ function shell({ title, description, canonical, jsonld, body, ogType = 'website'
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${SITE}/assets/og.png">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
-${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
+${jsonld ? `<script type="application/ld+json">${jsonld.replace(/</g, '\\u003c')}</script>` : ''}
 <style>${TOKENS}${BLOG_CSS}</style>
 </head><body>
 <header class="bx-head"><div class="bx-wrap">
@@ -259,6 +261,14 @@ ${urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</
 // ---- run --------------------------------------------------------------------
 TOKENS = await tokensCss();
 const posts = await getPosts();
+// Every slug becomes a folder and a URL: it must be a clean, unique path segment,
+// or one post silently overwrites another (or the blog index itself).
+const seen = new Map();
+for (const p of posts) {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)) { console.error(`[blog] invalid slug "${p.slug}" (${p.title}) — aborting build.`); process.exit(1); }
+  if (seen.has(p.slug)) { console.error(`[blog] duplicate slug "${p.slug}": "${seen.get(p.slug)}" and "${p.title}" — aborting build.`); process.exit(1); }
+  seen.set(p.slug, p.title);
+}
 if ((process.env.CI || process.env.CF_PAGES) && posts.length === 0) {
   console.error('[blog] 0 posts on CI (NOTION_TOKEN/NOTION_DB missing?) — aborting build.');
   process.exit(1);

@@ -3,7 +3,25 @@
 
    React is provided as a global (window.React) by the vendored UMD build,
    so we reference it bare, matching the design's section files. */
-import { WAITLIST_ENDPOINT } from './config.js';
+import { WAITLIST_ENDPOINT, TURNSTILE_SITE_KEY } from './config.js';
+
+const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i; // same rule as functions/api/waitlist.js
+
+// Load Cloudflare Turnstile once, only when the modal first opens.
+let turnstileReady = null;
+function loadTurnstile() {
+  if (!turnstileReady) {
+    turnstileReady = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.onload = () => resolve(window.turnstile);
+      s.onerror = () => { turnstileReady = null; reject(new Error('turnstile load failed')); };
+      document.head.appendChild(s);
+    });
+  }
+  return turnstileReady;
+}
 
 const FALLBACK_MSG = 'Something went wrong sending your details. Please email hello@hongix.com and we will get back to you.';
 
@@ -46,7 +64,9 @@ export function WaitlistModal({ open, plan, onClose }) {
   const [choice, setChoice] = React.useState(plan || PLANS[0]);
   const [status, setStatus] = React.useState('idle'); // idle | submitting | done | error
   const [error, setError] = React.useState('');
-  const [website, setWebsite] = React.useState(''); // honeypot
+  const [trap, setTrap] = React.useState(''); // honeypot
+  const [token, setToken] = React.useState('');
+  const widgetRef = React.useRef(null);
 
   React.useEffect(() => {
     if (open) {
@@ -55,6 +75,24 @@ export function WaitlistModal({ open, plan, onClose }) {
       setError('');
     }
   }, [open, plan]);
+
+  // Turnstile: render the (usually invisible) check while the form is showing.
+  React.useEffect(() => {
+    if (!open || !TURNSTILE_SITE_KEY || status === 'done') return;
+    let id = null, cancelled = false;
+    setToken('');
+    loadTurnstile().then((ts) => {
+      if (cancelled || !widgetRef.current) return;
+      id = ts.render(widgetRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        appearance: 'interaction-only',
+        callback: (t) => setToken(t),
+        'expired-callback': () => setToken(''),
+        'error-callback': () => setToken(''),
+      });
+    }).catch(() => {});
+    return () => { cancelled = true; if (id !== null && window.turnstile) window.turnstile.remove(id); };
+  }, [open, status === 'done']);
 
   // Close on Escape
   React.useEffect(() => {
@@ -66,19 +104,24 @@ export function WaitlistModal({ open, plan, onClose }) {
 
   if (!open) return null;
 
-  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const emailValid = EMAIL_RE.test(email.trim());
   const canSubmit = name.trim().length > 1 && emailValid && status !== 'submitting';
 
   const submit = async (e) => {
     e.preventDefault();
     if (!canSubmit) return;
+    if (TURNSTILE_SITE_KEY && !token) {
+      setStatus('error');
+      setError('Still checking you are human. Please try again in a moment, or email hello@hongix.com.');
+      return;
+    }
     setStatus('submitting');
     setError('');
     try {
       const res = await fetch(WAITLIST_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), plan: choice, source: 'hongix.com', website }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), plan: choice, source: 'hongix.com', hx_trap: trap, turnstile: token }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -86,6 +129,7 @@ export function WaitlistModal({ open, plan, onClose }) {
     } catch (err) {
       setStatus('error');
       setError(FALLBACK_MSG);
+      if (TURNSTILE_SITE_KEY && window.turnstile) { window.turnstile.reset(); setToken(''); }
     }
   };
 
@@ -117,7 +161,7 @@ export function WaitlistModal({ open, plan, onClose }) {
             <p style={{ color: 'var(--ink-soft)', margin: '0 0 22px' }}>{copy.sub}</p>
 
             <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
+              <input type="text" name="hx_trap" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
                 style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               <div>
                 <label htmlFor="wl-name" style={label}>Name</label>
@@ -137,6 +181,8 @@ export function WaitlistModal({ open, plan, onClose }) {
               {status === 'error' && (
                 <p style={{ margin: 0, color: 'var(--danger)', fontSize: 14, fontWeight: 600 }}>{error}</p>
               )}
+
+              {TURNSTILE_SITE_KEY && <div ref={widgetRef} />}
 
               <div style={{ marginTop: 2 }}>
                 <Button type="submit" variant="primary" size="lg" full iconRight="ph-arrow-right" disabled={!canSubmit}>

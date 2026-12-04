@@ -31,6 +31,15 @@ function App() {
     if (el) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 80, behavior: 'smooth' });
   };
 
+  // Arriving from /work via /#call etc.: the browser's own jump fires before React
+  // has rendered the section, so scroll once mounted (with the header offset).
+  // Also marks the page as rendered for the build-time prerender (prerender.mjs).
+  React.useEffect(() => {
+    document.documentElement.dataset.rendered = 'landing';
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (id) requestAnimationFrame(() => onNav(id));
+  }, []);
+
   return (
     <React.Fragment>
       <Header onNav={onNav} />
@@ -61,6 +70,7 @@ function WorkPage() {
     if (id === 'waitlist') { setWaitlist({ open: true, plan: arg || null }); return; }
     window.location.href = '/#' + (id === 'top' ? 'top' : id);
   };
+  React.useEffect(() => { document.documentElement.dataset.rendered = 'work'; }, []);
   return (
     <React.Fragment>
       <Header onNav={onNav} />

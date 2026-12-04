@@ -14,5 +14,8 @@ export default defineConfig({
     target: 'es2019',
     outDir: 'dist',
     assetsInlineLimit: 0,
+    // Hashed build output gets its own folder so only it is cached as immutable
+    // (see public/_headers); public/assets/ holds unhashed images that can change.
+    assetsDir: '_app',
   },
 });

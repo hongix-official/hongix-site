@@ -53,7 +53,7 @@ try {
 } catch {
   console.warn('[prerender] playwright not installed — skipping prerender.');
   server.close();
-  process.exit(0);
+  process.exit(process.env.CI || process.env.CF_PAGES ? 1 : 0);
 }
 
 // Cloudflare Pages CI installs the playwright package but not its browser binary,
@@ -70,12 +70,14 @@ async function launchBrowser() {
   }
 }
 
-// Render one route and return a clean HTML snapshot once `marker` text appears.
+// Render one route and return a clean HTML snapshot once the app marks it rendered
+// (src/main.jsx sets <html data-rendered="landing|work"> after mount) — a stable
+// signal that doesn't break when page copy changes.
 async function snapshot(page, path, marker) {
   await page.goto(`http://localhost:${PORT}${path}`, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {});
   await page.waitForFunction((m) => {
     const root = document.getElementById('root');
-    return root && root.children.length > 0 && document.body.textContent.includes(m);
+    return root && root.children.length > 0 && document.documentElement.dataset.rendered === m;
   }, marker, { timeout: 20000 });
   await page.waitForTimeout(1000);
   // Strip cal.com embed artifacts so embed.js isn't baked into the snapshot
@@ -86,7 +88,7 @@ async function snapshot(page, path, marker) {
     if (cal) cal.innerHTML = '';
   });
   const html = await page.content();
-  if (!html.includes(marker)) throw new Error(`rendered content missing (${marker})`);
+  if (!html.includes(`data-rendered="${marker}"`)) throw new Error(`rendered content missing (${marker})`);
   return '<!doctype html>\n' + html.replace(/^<!doctype html>/i, '');
 }
 
@@ -96,15 +98,17 @@ try {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
 
-  const landing = await snapshot(page, '/', 'Founding Partner');
+  const landing = await snapshot(page, '/', 'landing');
   await writeFile(join(DIST, 'index.html'), landing, 'utf8');
 
-  const work = await snapshot(page, '/work', 'Logbill');
+  const work = await snapshot(page, '/work', 'work');
   await writeFile(join(DIST, 'work', 'index.html'), work, 'utf8');
 
   console.log('[prerender] snapshots written (landing + /work).');
 } catch (err) {
   console.warn('[prerender] SKIPPED — landing and /work ship as an empty SPA shell:', err.message);
+  // On CI an empty shell is a regression for crawlers: fail so the last good deploy stays live.
+  if (process.env.CI || process.env.CF_PAGES) process.exitCode = 1;
 } finally {
   // Always close Chromium, or a failed snapshot leaves it running and the build never exits.
   await browser?.close().catch(() => {});
