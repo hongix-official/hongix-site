@@ -90,8 +90,9 @@ async function snapshot(page, path, marker) {
   return '<!doctype html>\n' + html.replace(/^<!doctype html>/i, '');
 }
 
+let browser;
 try {
-  const browser = await launchBrowser();
+  browser = await launchBrowser();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
   const page = await ctx.newPage();
 
@@ -102,9 +103,10 @@ try {
   await writeFile(join(DIST, 'work', 'index.html'), work, 'utf8');
 
   console.log('[prerender] snapshots written (landing + /work).');
-  await browser.close();
 } catch (err) {
   console.warn('[prerender] SKIPPED — landing and /work ship as an empty SPA shell:', err.message);
 } finally {
+  // Always close Chromium, or a failed snapshot leaves it running and the build never exits.
+  await browser?.close().catch(() => {});
   server.close();
 }

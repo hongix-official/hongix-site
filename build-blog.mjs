@@ -36,6 +36,12 @@ async function getPosts() {
       for (const n of notion) bySlug.set(n.slug, n); // Notion wins on slug collision
       return [...bySlug.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
     } catch (e) {
+      // On CI the blog lives only in Notion: publishing local-only would ship an
+      // empty blog and 404 every post. Fail the build so the last good deploy stays.
+      if (process.env.CI || process.env.CF_PAGES) {
+        console.error('[blog] Notion fetch failed on CI — aborting build:', e.message);
+        process.exit(1);
+      }
       console.warn('[blog] Notion fetch failed, using local markdown only:', e.message);
     }
   }
@@ -253,6 +259,10 @@ ${urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${u.lastmod}</
 // ---- run --------------------------------------------------------------------
 TOKENS = await tokensCss();
 const posts = await getPosts();
+if ((process.env.CI || process.env.CF_PAGES) && posts.length === 0) {
+  console.error('[blog] 0 posts on CI (NOTION_TOKEN/NOTION_DB missing?) — aborting build.');
+  process.exit(1);
+}
 await mkdir(join(DIST, 'blog'), { recursive: true });
 await writeFile(join(DIST, 'blog', 'index.html'), indexPage(posts), 'utf8');
 for (const p of posts) {
