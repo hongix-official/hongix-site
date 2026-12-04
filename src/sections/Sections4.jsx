@@ -12,11 +12,11 @@ const PRICE_EYEBROW = { width: '100%', fontFamily: 'var(--font-mono)', fontSize:
 const DESC_MINH = 66; // reserve ~3 lines so both card descriptions align
 
 const SPRINT_FEATURES = [
-  'Any single design request',
+  'One landing page, product flow, or pitch deck',
   'Scope locked in a kickoff call',
   'Senior design, no handoffs',
   'First draft in 48 to 72 hours',
-  'Full $899 credited to your first Partner month',
+  'Full $499 credited to your first Partner month',
 ];
 
 function SprintCard({ onNav }) {
@@ -25,11 +25,11 @@ function SprintCard({ onNav }) {
       <Badge4 tone="coral" dot>Best for first-time clients</Badge4>
       <div>
         <h3 className="hx-price__name">1-Week Pilot</h3>
-        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>One clear goal, one week of senior partner work, such as a landing page, product screens, a pitch deck, or a brand refresh. No retainer required.</p>
+        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>One clear goal and one week of senior partner work: a landing page, a product flow, or a pitch deck. No retainer required.</p>
       </div>
       <div className="hx-price__amount">
         <span style={PRICE_EYEBROW}>One-time</span>
-        <span className="hx-price__now">$899</span>
+        <span className="hx-price__now">$499</span>
         <span className="hx-price__per">USD / one week</span>
       </div>
       <hr className="hx-price__hr" />
@@ -51,26 +51,27 @@ function SprintCard({ onNav }) {
    line up, plus the featured gradient to make it the visual anchor. */
 const PARTNER_FEATURES = [
   'Product, launch & growth design',
-  'Framer builds included',
-  'Fresh work delivered every 48 hours',
+  'Framer & simple website builds included',
+  'Updates every two business days',
   'Work directly with the founder',
   'Request as much as you need',
   'Pause or cancel anytime',
   'Pilot fee credited toward your first month',
+  '75% refund if the first week isn\'t the right fit',
 ];
 
 function PartnerCard({ onNav }) {
   return (
     <div className="hx-price hx-price--feature">
-      <Badge4 tone="ink" dot>Founding Partner · 1 spot</Badge4>
+      <Badge4 tone="ink" dot>Founding Partner · 2 spots</Badge4>
       <div>
         <h3 className="hx-price__name">Hongix Partner</h3>
         <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>Your dedicated senior design partner for product, launch, and growth. <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>No hiring, no management. Just senior design when you need it.</strong></p>
       </div>
       <div className="hx-price__amount">
         <span style={PRICE_EYEBROW}>Founding rate</span>
-        <span className="hx-price__was">$3,999</span>
-        <span className="hx-price__now">$2,999</span>
+        <span className="hx-price__was">$2,999</span>
+        <span className="hx-price__now">$1,999</span>
         <span className="hx-price__per">USD / month</span>
       </div>
       <hr className="hx-price__hr" />
@@ -80,7 +81,7 @@ function PartnerCard({ onNav }) {
         ))}
       </ul>
       <Btn4 variant="ink" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', 'Hongix Partner')}>Apply for a founding spot</Btn4>
-      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Founding rate locked for 6 months · one founding spot remains · waitlist after</p>
+      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Founding rate locked for 6 months, then $2,999 · two partners at a time</p>
     </div>
   );
 }
@@ -88,10 +89,10 @@ function PartnerCard({ onNav }) {
 /* Full-width add-on — an optional implementation layer that can attach to either
    a Sprint or a Partner engagement, so it sits beneath both primary cards. */
 const ADDON_FEATURES = [
-  'Webflow or WordPress builds',
-  'Advanced CMS architecture & integrations',
+  'Advanced Webflow or WordPress builds',
+  'CMS architecture & integrations',
   'Custom functionality & migrations',
-  'Ongoing technical maintenance',
+  'Ongoing maintenance by agreement',
 ];
 
 function AddOnCard() {
@@ -106,13 +107,13 @@ function AddOnCard() {
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-7)', alignItems: 'flex-start' }}>
         <div style={{ flex: '1 1 340px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
-            <h3 className="hx-price__name">Advanced Website Development</h3>
-            <p className="hx-price__desc" style={{ marginTop: 8 }}>For projects that need Webflow, WordPress, advanced CMS architecture, custom functionality, migrations, or ongoing technical implementation.</p>
+            <h3 className="hx-price__name">Complex Website Development</h3>
+            <p className="hx-price__desc" style={{ marginTop: 8 }}>Framer and simple websites are part of your plan. This covers Webflow or WordPress projects that need advanced CMS architecture, integrations, custom functionality, or migrations.</p>
           </div>
           <div className="hx-price__amount">
             <span style={PRICE_EYEBROW}>From</span>
-            <span className="hx-price__now" style={{ fontSize: 40 }}>+$1,000</span>
-            <span className="hx-price__per">USD · scoped per project</span>
+            <span className="hx-price__now" style={{ fontSize: 40 }}>$1,500</span>
+            <span className="hx-price__per">USD · quoted per project before work starts</span>
           </div>
         </div>
         <div style={{ flex: '1 1 300px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -140,7 +141,7 @@ function Pricing({ refEl, onNav }) {
           <AddOnCard />
         </div>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 560 }}>
-          Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $899 comes off your first month. After the founding program, partners move to the standard rate or a custom agreement.
+          Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. After six months, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
       </div>
     </section>
@@ -151,21 +152,23 @@ const FAQS = [
   ["Why shouldn't I just hire a full-time designer?",
    "Hiring a senior in-house designer means salary, tools, onboarding, and downtime. Hongix gives you that same strategic eye on demand, so you only pay for the design support you actually need."],
   ["What exactly is the 1-Week Pilot?",
-   "One design request, scoped in a kickoff call and delivered within a week. First draft in 48 to 72 hours, revisions within the week, Figma file and Loom walkthrough included. One pilot per company."],
+   "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 to 72 hours, revisions within the week, Figma file and Loom walkthrough included. One pilot per company."],
   ["What happens after the pilot?",
-   "If you continue as a Partner, the full $899 is credited to your first month. If not, you keep everything we made. No obligation."],
+   "If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made. No obligation."],
   ["How does the queue work, and how fast will I get designs?",
-   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. Most standard tasks, like social assets or landing page mockups, land within 48 hours. Larger builds like a full website are split into milestones, so you see fresh progress every couple of days."],
+   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. You get an update every two business days. Most standard tasks, like social assets or landing page mockups, are done in that window. Larger builds like a full website are split into milestones, so you see steady progress."],
   ["Do you charge hourly?",
    "No. Flat monthly rate, or a flat pilot fee. No timesheets."],
   ["How exactly does the pause feature work?",
-   "Subscriptions run on a 31-day cycle. If you use 20 days and don't need more work that month, you can pause. The remaining 11 days are banked, ready to activate whenever your next project pops up. You never pay for idle time."],
+   "Subscriptions run on a 31-day cycle. If you use 20 days and don't need more work that month, you can pause. The remaining 11 days are banked for up to 90 days. Give us five business days' notice when you're ready to restart."],
   ["Are there any creative services you do not cover?",
    "To keep speed and quality high, Hongix stays focused on core design. That means no 3D modeling, heavy document typesetting, complex custom app architecture, or non-design work like copywriting, strategy, and SEO research."],
-  ["Why are Webflow and WordPress separate?",
-   "Framer projects fit within our standard design workflow, so they're included in the Partner plan. Webflow and WordPress projects often require more advanced development, such as CMS architecture, integrations, migrations, or ongoing technical maintenance. For those cases we offer an optional development add-on, so you're only paying more when the work genuinely calls for it, not because of the platform you picked."],
-  ["Do you offer refunds if I change my mind?",
-   "Because of the intensive nature of the work and the immediate time invested, refunds are not offered. Instead, we keep refining each request until you are absolutely thrilled with the result."],
+  ["Is website development included?",
+   "Yes, for most sites. Framer builds and simple websites are part of your plan. Webflow or WordPress projects that need advanced CMS architecture, integrations, custom functionality, or migrations are quoted separately, from $1,500 per project, before any work starts."],
+  ["Do you offer refunds?",
+   "Yes. If the first week of your Partner plan isn't the right fit, tell us and we'll refund 75% of your first month. The 1-Week Pilot itself isn't refundable, but its full fee comes off your first Partner month."],
+  ["What is the founding rate?",
+   "Our first two partners pay $1,999 a month instead of $2,999, locked for six months. In return, we ask to publish a short case study of our work together. After six months, the standard rate applies, or we agree a custom plan."],
 ];
 
 function Faq({ refEl }) {

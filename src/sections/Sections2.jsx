@@ -80,7 +80,7 @@ function About() {
           <div>
             <SectionHead size="sm" eyebrow="Who is Hongix" title={<>Handled <span className="hx-serif hx-serif--accent">personally</span>, crafted with care.</>} />
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '54ch' }}>
-              Every project is thoughtfully designed by the founder, Gitta, with 6+ years designing product and marketing for teams in Tokyo, the US, and Canada. Hongix works with only a select few clients at a time, so your creative work gets the dedicated attention it deserves.
+              Every project is thoughtfully designed by the founder, Gitta, with 8+ years designing product and marketing for teams in Tokyo, the US, and Canada. Hongix works with only a select few clients at a time, so your creative work gets the dedicated attention it deserves.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 22 }}>
               <Tag icon="ph-user-focus">One designer, fully invested</Tag>
@@ -105,7 +105,7 @@ function Steps({ refEl }) {
             Get access to your dedicated board. Add your requests and priorities with all the context you want: briefs, links, Loom videos. No meetings required.
           </StepCard>
           <StepCard step="2" icon="ph-paint-brush-broad" iconTone="coral" title="The work begins">
-            One active request at a time. Big projects are broken into milestones with early alignment, so you see purposeful progress every 48 hours.
+            One active request at a time. Big projects are broken into milestones with early alignment, so you see purposeful progress every two business days.
           </StepCard>
           <StepCard step="3" icon="ph-arrows-clockwise" iconTone="sky" title="Revise until perfect">
             Don't love the first draft? No problem. We refine the work until it is exactly right.

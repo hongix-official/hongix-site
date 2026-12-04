@@ -38,8 +38,8 @@ function Audience() {
 
 const WHY = [
   ['ph-wallet', 'Predictable pricing', 'No hourly billing, no surprises. Your design needs covered by one flat monthly fee.'],
-  ['ph-gauge', 'Fresh work every 48 hours', 'Momentum you can plan around. Submit a request and get finished, polished work back on a predictable 48-hour cadence.'],
-  ['ph-pause-circle', 'The pause feature', 'No need to pay for idle time. Pause your 31-day billing cycle anytime and bank your remaining days for later.'],
+  ['ph-gauge', 'Steady momentum', 'Momentum you can plan around. Submit a request and get polished updates every two business days.'],
+  ['ph-pause-circle', 'The pause feature', 'Pause your 31-day billing cycle when work is quiet and keep your remaining days for up to 90 days.'],
   ['ph-arrows-out-cardinal', 'Complete flexibility', 'No long-term contracts, no retainer minimums. You are only committed for the exact month you pay for. Cancel anytime.'],
 ];
 
@@ -51,7 +51,7 @@ function WhyHongix() {
           <div style={{ marginBottom: 14, display: 'flex', justifyContent: 'center' }}><Badge3 tone="yellow" dot>Why Hongix</Badge3></div>
           <h2 style={{ fontSize: 'clamp(2rem, 1.1rem + 3vw, 3.4rem)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: 'none', marginLeft: 'auto', marginRight: 'auto', color: 'var(--cream)' }}>Design shouldn't be the <span className="hx-serif" style={{ color: 'var(--yellow-400)' }}>bottleneck.</span></h2>
           <p style={{ fontSize: 'var(--text-md)', color: 'rgba(255,246,226,.72)', margin: '14px auto 0', maxWidth: '52ch' }}>
-            Your ideas shouldn't sit in someone's inbox for two weeks. Submit a request and get finished work back every 48 hours, while your competitors are still scheduling kickoff calls.
+            Your ideas shouldn't sit in someone's inbox for two weeks. Submit a request and see progress every two business days, while your competitors are still scheduling kickoff calls.
           </p>
         </div>
         {/* Substance differentiator — leads the "why" with design judgment, before the operational perks below. */}

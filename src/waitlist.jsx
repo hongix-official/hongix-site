@@ -35,11 +35,11 @@ const PLAN_COPY = {
   },
   'Hongix Partner': {
     title: 'Apply for a founding spot',
-    sub: "The last founding spot. Tell us a little about you and we'll be in touch.",
+    sub: "Two founding spots at $1,999/month. Tell us a little about you and we'll be in touch.",
   },
   'Hongix Partner + Advanced Development': {
     title: 'Apply for a founding spot',
-    sub: "The last founding spot. Tell us about your project and we'll be in touch.",
+    sub: "Two founding spots at $1,999/month. Tell us about your project and we'll be in touch.",
   },
   'Not sure yet': {
     title: "Let's work together",
