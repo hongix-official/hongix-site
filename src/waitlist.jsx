@@ -1,9 +1,11 @@
-/* Waitlist modal — collects Name, Email, Plan and posts to the Google Apps
-   Script web app (which appends a row to your Google Sheet).
+/* Waitlist modal — collects Name, Email, Plan and posts to /api/waitlist
+   (functions/api/waitlist.js), which saves to Notion and emails a notification.
 
    React is provided as a global (window.React) by the vendored UMD build,
    so we reference it bare, matching the design's section files. */
 import { WAITLIST_ENDPOINT } from './config.js';
+
+const FALLBACK_MSG = 'Something went wrong sending your details. Please email hello@hongix.com and we will get back to you.';
 
 const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Development', 'Not sure yet'];
 
@@ -26,7 +28,6 @@ const PLAN_COPY = {
     sub: "Tell us a little about what you're building and we'll point you to the right fit.",
   },
 };
-const PLACEHOLDER = 'PASTE_YOUR_APPS_SCRIPT_EXEC_URL_HERE';
 
 const field = {
   width: '100%', fontFamily: 'var(--font-body)', fontSize: 15.5, color: 'var(--ink)',
@@ -45,6 +46,7 @@ export function WaitlistModal({ open, plan, onClose }) {
   const [choice, setChoice] = React.useState(plan || PLANS[0]);
   const [status, setStatus] = React.useState('idle'); // idle | submitting | done | error
   const [error, setError] = React.useState('');
+  const [website, setWebsite] = React.useState(''); // honeypot
 
   React.useEffect(() => {
     if (open) {
@@ -70,33 +72,20 @@ export function WaitlistModal({ open, plan, onClose }) {
   const submit = async (e) => {
     e.preventDefault();
     if (!canSubmit) return;
-    if (!WAITLIST_ENDPOINT || WAITLIST_ENDPOINT === PLACEHOLDER) {
-      setStatus('error');
-      setError('Waitlist is not connected yet. Add your Apps Script URL in src/config.js.');
-      return;
-    }
     setStatus('submitting');
     setError('');
     try {
-      const body = new URLSearchParams({
-        name: name.trim(),
-        email: email.trim(),
-        plan: choice,
-        source: 'hongix.com',
-      });
-      // Apps Script web apps don't return CORS headers, so we can't read the
-      // response. no-cors lets the POST through without a preflight; the Sheet
-      // is the source of truth. A rejected promise means a real network error.
-      await fetch(WAITLIST_ENDPOINT, {
+      const res = await fetch(WAITLIST_ENDPOINT, {
         method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
-        body,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), plan: choice, source: 'hongix.com', website }),
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
       setStatus('done');
     } catch (err) {
       setStatus('error');
-      setError('Something went wrong sending your details. Please try again or email hello@hongix.com.');
+      setError(FALLBACK_MSG);
     }
   };
 
@@ -128,6 +117,8 @@ export function WaitlistModal({ open, plan, onClose }) {
             <p style={{ color: 'var(--ink-soft)', margin: '0 0 22px' }}>{copy.sub}</p>
 
             <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+              <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
               <div>
                 <label htmlFor="wl-name" style={label}>Name</label>
                 <input id="wl-name" type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="Jane Cooper" autoComplete="name" style={field} />
