@@ -83,7 +83,7 @@ function SelectedWork() {
 const BACKGROUND = [
   ['ph-device-mobile', 'Product UI in Tokyo', '4.5 years as a UI designer at beepnow Systems, designing web and mobile apps.'],
   ['ph-magnifying-glass', 'UX research at Nokia', 'Research for a design system and network software: surveys, tree tests, card sorts and interviews.'],
-  ['ph-megaphone', 'Brand, web and growth', 'Campaigns and websites for U7 Solutions, Swedish Door and Honey Badger Labs, and a brand character for Creaba.'],
+  ['ph-megaphone', 'Brand, web and growth', 'Campaigns and websites for U7 Solutions and Swedish Door; graphics, web, video and motion for Honey Badger Labs; a brand character for Creaba.'],
   ['ph-buildings', 'Brand governance today', 'Leading visual brand standards for a Canadian municipality, from campaigns to guidelines.'],
 ];
 
