@@ -227,7 +227,7 @@ function Hero({ onNav }) {
               Your <span className="hx-serif">design&nbsp;partner</span> for founders &amp; growing brands
             </h1>
             <p style={{ fontSize: 'var(--text-lg, 1.2rem)', lineHeight: 1.5, color: 'var(--ink-soft)', margin: '22px 0 0', maxWidth: '46ch' }}>
-              Senior product, launch and growth design from one founder-led partner, before you build an in-house team. Fresh work every 48 hours, with only two partners at a time.
+              Senior product, launch and growth design from one founder-led partner, before you build an in-house team. Most requests delivered within 48 hours, with only two partners at a time.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 34 }}>
               <Button variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</Button>

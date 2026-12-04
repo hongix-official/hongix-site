@@ -26,7 +26,7 @@ function Steps({ refEl }) {
             One clear goal, one week of senior work: a landing page, a product flow, or a pitch deck. $499, fully credited if you continue.
           </StepCard>
           <StepCard step="3" icon="ph-kanban" iconTone="sky" title="Ongoing partnership">
-            Queue unlimited requests on your board. One active request at a time, new work every 48 hours, with revisions built in. Pause or cancel anytime.
+            Queue unlimited requests on your board. One active request at a time, delivered in 48 hours on average, with revisions built in. Pause or cancel anytime.
           </StepCard>
         </div>
       </div>

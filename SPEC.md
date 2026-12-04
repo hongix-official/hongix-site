@@ -143,7 +143,8 @@ Support design across the startup lifecycle. **Group around customer outcomes, n
   Once filled, new applications move to a waitlist.
 - **Website development:** Framer and simple websites are included. Complex
   Webflow/WordPress work is quoted from US$1,500 per project before work starts.
-- **Cadence:** new work delivered every 48 hours (pilot first draft in 48 hours). Capacity is
+- **Cadence:** "Avg. 48-hour delivery" — always framed as an average, like DesignJoy
+  (pilot: first draft in 48 hours on average). Capacity is
   capped at two partners precisely so this promise holds; don't take a third partner.
 
 Showing the standard price struck through next to the founding price is fine.

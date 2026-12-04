@@ -38,7 +38,7 @@ function Audience() {
 
 const WHY = [
   ['ph-user-focus', 'Founder-led, start to finish', 'You work directly with Gitta. No account managers, no handoffs to juniors, and only two partners at a time.'],
-  ['ph-gauge', 'Fresh work every 48 hours', 'Momentum you can plan around: new work every 48 hours and one flat monthly fee, with no hourly billing or long contracts.'],
+  ['ph-gauge', 'Avg. 48-hour delivery', 'Momentum you can plan around: most requests are delivered within 48 hours, for one flat monthly fee with no hourly billing or long contracts.'],
 ];
 
 function WhyHongix() {
@@ -49,7 +49,7 @@ function WhyHongix() {
           <div style={{ marginBottom: 14, display: 'flex', justifyContent: 'center' }}><Badge3 tone="yellow" dot>Why Hongix</Badge3></div>
           <h2 style={{ fontSize: 'clamp(2rem, 1.1rem + 3vw, 3.4rem)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: 'none', marginLeft: 'auto', marginRight: 'auto', color: 'var(--cream)' }}>Design shouldn't be the <span className="hx-serif" style={{ color: 'var(--yellow-400)' }}>bottleneck.</span></h2>
           <p style={{ fontSize: 'var(--text-md)', color: 'rgba(255,246,226,.72)', margin: '14px auto 0', maxWidth: '52ch' }}>
-            Your ideas shouldn't sit in someone's inbox for two weeks. Submit a request and get finished work back within 48 hours, while your competitors are still scheduling kickoff calls.
+            Your ideas shouldn't sit in someone's inbox for two weeks. Submit a request and get finished work back in 48 hours on average, while your competitors are still scheduling kickoff calls.
           </p>
         </div>
         {/* Substance differentiator — leads the "why" with design judgment, before the operational perks below. */}

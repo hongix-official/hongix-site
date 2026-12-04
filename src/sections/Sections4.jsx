@@ -15,7 +15,7 @@ const SPRINT_FEATURES = [
   'One landing page, product flow, or pitch deck',
   'Scope locked in a kickoff call',
   'Senior design, no handoffs',
-  'First draft in 48 hours',
+  'First draft in 48 hours on average',
   'Full $499 credited to your first Partner month',
 ];
 
@@ -52,7 +52,7 @@ function SprintCard({ onNav }) {
 const PARTNER_FEATURES = [
   'Product, launch & growth design',
   'Framer & simple website builds included',
-  'New work delivered every 48 hours',
+  'Avg. 48-hour delivery',
   'Work directly with the founder',
   'Request as much as you need',
   'Pause or cancel anytime',
@@ -131,9 +131,9 @@ const FAQS = [
   ["What is the free design teardown?",
    "Share your website or product and Gitta records a short video (5 to 10 minutes) on the three things holding it back, and how to fix them. It usually arrives within five business days. Free, with no obligation. We do a limited number each month."],
   ["What exactly is the 1-Week Pilot?",
-   "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 hours, revisions within the week, Figma file and Loom walkthrough included. One pilot per company. If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made."],
+   "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 hours on average, revisions within the week, Figma file and Loom walkthrough included. One pilot per company. If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made."],
   ["How does the queue work, and how fast will I get designs?",
-   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. Most standard tasks, like social assets or landing page sections, are delivered within 48 hours. Larger builds like a full website are split into milestones, so you get new work every 48 hours."],
+   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. On average, most requests are delivered within 48 hours. Larger builds like a full website are split into milestones, so you keep getting new work every 48 hours or so."],
   ["Do you charge hourly?",
    "No. Flat monthly rate, or a flat pilot fee. No timesheets."],
   ["How exactly does the pause feature work?",
