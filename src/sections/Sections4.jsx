@@ -57,7 +57,7 @@ const PARTNER_FEATURES = [
   'Request as much as you need',
   'Pause or cancel anytime',
   'Pilot fee credited toward your first month',
-  '75% refund if the first week isn\'t the right fit',
+  '75% first-week refund for new partners',
 ];
 
 function PartnerCard({ onNav }) {
@@ -143,6 +143,13 @@ function Pricing({ refEl, onNav }) {
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 560 }}>
           Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. After six months, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
+        <p style={{ textAlign: 'center', fontSize: 15, color: 'var(--ink)', margin: 'var(--space-4) auto 0' }}>
+          Not ready to commit?{' '}
+          <a href="#" onClick={(e) => { e.preventDefault(); onNav('waitlist', 'Free design teardown'); }}
+            style={{ color: 'var(--ink)', fontWeight: 700, borderBottom: '2px solid var(--yellow-400)', textDecoration: 'none' }}>
+            Get a free design teardown →
+          </a>
+        </p>
       </div>
     </section>
   );
@@ -166,7 +173,9 @@ const FAQS = [
   ["Is website development included?",
    "Yes, for most sites. Framer builds and simple websites are part of your plan. Webflow or WordPress projects that need advanced CMS architecture, integrations, custom functionality, or migrations are quoted separately, from $1,500 per project, before any work starts."],
   ["Do you offer refunds?",
-   "Yes. If the first week of your Partner plan isn't the right fit, tell us and we'll refund 75% of your first month. The 1-Week Pilot itself isn't refundable, but its full fee comes off your first Partner month."],
+   "Yes, once. If you start directly on a Partner plan and the first week isn't the right fit, tell us within 7 days and we'll refund 75% of your first month. You keep everything delivered that week. If you started with a 1-Week Pilot, the pilot was your trial week, so this refund doesn't apply, and the pilot fee is still credited to your first month."],
+  ["What is the free design teardown?",
+   "Share your website or product and Gitta records a short video (5 to 10 minutes) on the three things holding it back, and how to fix them. It usually arrives within five business days. Free, with no obligation. We do a limited number each month."],
   ["What is the founding rate?",
    "Our first two partners pay $1,999 a month instead of $2,999, locked for six months. In return, we ask to publish a short case study of our work together. After six months, the standard rate applies, or we agree a custom plan."],
 ];

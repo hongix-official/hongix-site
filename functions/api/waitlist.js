@@ -17,7 +17,8 @@
      TURNSTILE_SECRET    optional; when set, every submission must carry a valid
                          Cloudflare Turnstile token (site key in src/config.js) */
 
-const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Development', 'Not sure yet'];
+const TEARDOWN = 'Free design teardown';
+const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Development', 'Not sure yet', TEARDOWN];
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i;
 const TIMEOUT_MS = 8000;
 const MAX_BODY = 8 * 1024;
@@ -54,6 +55,16 @@ async function verifyTurnstile(env, token, ip) {
   }
 }
 
+// Accept "acme.com" or a full http(s) URL; anything else is dropped.
+function normalizeLink(v) {
+  if (!v) return '';
+  const withScheme = /^https?:\/\//i.test(v) ? v : `https://${v}`;
+  try {
+    const u = new URL(withScheme);
+    return /^https?:$/.test(u.protocol) && u.hostname.includes('.') ? u.toString() : '';
+  } catch { return ''; }
+}
+
 const clean = (v, max) => (typeof v === 'string' ? v : '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, max);
 const escHtml = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -75,6 +86,7 @@ async function saveToNotion(env, a) {
         Plan: { select: { name: a.plan } },
         Status: { select: { name: 'New' } },
         Source: { rich_text: [{ text: { content: a.source } }] },
+        ...(a.link ? { Link: { url: a.link } } : {}),
       },
     }),
   });
@@ -83,7 +95,7 @@ async function saveToNotion(env, a) {
 
 async function sendEmail(env, a) {
   if (!env.RESEND_API_KEY || !env.WAITLIST_NOTIFY_TO) throw new Error('Resend not configured');
-  const rows = [['Name', a.name], ['Email', a.email], ['Plan', a.plan], ['Source', a.source]]
+  const rows = [['Name', a.name], ['Email', a.email], ['Plan', a.plan], ...(a.link ? [['Link', a.link]] : []), ['Source', a.source]]
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${escHtml(v)}</b></td></tr>`)
     .join('');
   const res = await fetch('https://api.resend.com/emails', {
@@ -96,7 +108,7 @@ async function sendEmail(env, a) {
       reply_to: a.email,
       subject: `[Hongix Waitlist] ${a.name} · ${a.plan}`,
       html: `<p>New application from hongix.com</p><table>${rows}</table><p style="color:#888">Reply to this email to answer ${escHtml(a.name)} directly.</p>`,
-      text: `New application from hongix.com\n\nName: ${a.name}\nEmail: ${a.email}\nPlan: ${a.plan}\nSource: ${a.source}\n\nReply to this email to answer directly.`,
+      text: `New application from hongix.com\n\nName: ${a.name}\nEmail: ${a.email}\nPlan: ${a.plan}\n${a.link ? `Link: ${a.link}\n` : ''}Source: ${a.source}\n\nReply to this email to answer directly.`,
     }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
@@ -126,8 +138,10 @@ export async function onRequestPost({ request, env }) {
     email: clean(body.email, 200),
     plan: PLANS.includes(body.plan) ? body.plan : 'Not sure yet',
     source: clean(body.source, 80) || 'hongix.com',
+    link: normalizeLink(clean(body.link, 300)),
   };
   if (a.name.length < 2 || !EMAIL_RE.test(a.email)) return json(400, { ok: false, error: 'invalid' });
+  if (a.plan === TEARDOWN && !a.link) return json(400, { ok: false, error: 'invalid_link' });
 
   const [notion, email] = await Promise.allSettled([saveToNotion(env, a), sendEmail(env, a)]);
   if (notion.status === 'rejected') console.error('[waitlist] notion failed:', notion.reason?.message);

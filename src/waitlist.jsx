@@ -25,7 +25,8 @@ function loadTurnstile() {
 
 const FALLBACK_MSG = 'Something went wrong sending your details. Please email hello@hongix.com and we will get back to you.';
 
-const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Development', 'Not sure yet'];
+const TEARDOWN = 'Free design teardown';
+const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Development', TEARDOWN, 'Not sure yet'];
 
 // Modal title + subtitle adapt to the plan the visitor arrived with (or picks).
 const PLAN_COPY = {
@@ -40,6 +41,10 @@ const PLAN_COPY = {
   'Hongix Partner + Advanced Development': {
     title: 'Apply for a founding spot',
     sub: "Two founding spots at $1,999/month. Tell us about your project and we'll be in touch.",
+  },
+  [TEARDOWN]: {
+    title: 'Get a free design teardown',
+    sub: "Share your website or product. Gitta records a short video on the three things holding it back, and how to fix them. Free, no strings.",
   },
   'Not sure yet': {
     title: "Let's work together",
@@ -61,6 +66,7 @@ export function WaitlistModal({ open, plan, onClose }) {
   const { Button } = window.HongixDesignSystem_ffb926;
   const [name, setName] = React.useState('');
   const [email, setEmail] = React.useState('');
+  const [link, setLink] = React.useState('');
   const [choice, setChoice] = React.useState(plan || PLANS[0]);
   const [status, setStatus] = React.useState('idle'); // idle | submitting | done | error
   const [error, setError] = React.useState('');
@@ -105,7 +111,9 @@ export function WaitlistModal({ open, plan, onClose }) {
   if (!open) return null;
 
   const emailValid = EMAIL_RE.test(email.trim());
-  const canSubmit = name.trim().length > 1 && emailValid && status !== 'submitting';
+  const needsLink = choice === TEARDOWN;
+  const linkValid = !needsLink || /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i.test(link.trim());
+  const canSubmit = name.trim().length > 1 && emailValid && linkValid && status !== 'submitting';
 
   const submit = async (e) => {
     e.preventDefault();
@@ -121,7 +129,7 @@ export function WaitlistModal({ open, plan, onClose }) {
       const res = await fetch(WAITLIST_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name.trim(), email: email.trim(), plan: choice, source: 'hongix.com', hx_trap: trap, turnstile: token }),
+        body: JSON.stringify({ name: name.trim(), email: email.trim(), plan: choice, link: needsLink ? link.trim() : '', source: 'hongix.com', hx_trap: trap, turnstile: token }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
@@ -177,6 +185,12 @@ export function WaitlistModal({ open, plan, onClose }) {
                   {PLANS.map((p) => <option key={p} value={p}>{p}</option>)}
                 </select>
               </div>
+              {needsLink && (
+                <div>
+                  <label htmlFor="wl-link" style={label}>Website or product link</label>
+                  <input id="wl-link" type="url" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="acme.com" autoComplete="url" style={field} />
+                </div>
+              )}
 
               {status === 'error' && (
                 <p style={{ margin: 0, color: 'var(--danger)', fontSize: 14, fontWeight: 600 }}>{error}</p>
@@ -186,11 +200,11 @@ export function WaitlistModal({ open, plan, onClose }) {
 
               <div style={{ marginTop: 2 }}>
                 <Button type="submit" variant="primary" size="lg" full iconRight="ph-arrow-right" disabled={!canSubmit}>
-                  {status === 'submitting' ? 'Sending…' : 'Apply'}
+                  {status === 'submitting' ? 'Sending…' : needsLink ? 'Request teardown' : 'Apply'}
                 </Button>
               </div>
               <p style={{ margin: 0, textAlign: 'center', fontSize: 12.5, color: 'var(--ink-faint)' }}>
-                No spam. We'll only email you about your spot.
+                {needsLink ? "No spam. We'll only email you about your teardown." : "No spam. We'll only email you about your spot."}
               </p>
             </form>
           </>

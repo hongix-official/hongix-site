@@ -134,7 +134,11 @@ Support design across the startup lifecycle. **Group around customer outcomes, n
   standard rate or a custom agreement. Founding partners agree to a published case study.
 - **1-Week Pilot:** US$499 one-time (one landing page, product flow, or pitch deck),
   fully credited to the first Partner month. Not refundable.
-- **Refund:** 75% of the first Partner month if the first week isn't the right fit.
+- **Refund:** once, for new partners who start directly on Partner (not after a pilot):
+  75% of the first month if requested within 7 days; the client keeps that week's work.
+- **Free design teardown:** a 5–10 minute Loom review of a prospect's site or product
+  (three issues and fixes), within five business days, limited each month. The
+  zero-cost entry point; don't lower the pilot price to compete on cheapness.
 - **Capacity:** two partners at a time (the reason founding spots are limited).
   Once filled, new applications move to a waitlist.
 - **Website development:** Framer and simple websites are included. Complex

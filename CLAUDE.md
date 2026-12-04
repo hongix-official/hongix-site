@@ -17,7 +17,7 @@ Hard rules from the constitution (common violations to avoid):
 - Sell outcomes (momentum, launches, conversion), not deliverables (Figma files, graphics).
 - Pricing (Dec 2026): US$2,999 standard · US$1,999 Founding Partner (locked 6 months,
   2 partners at a time, case study in return) · US$499 1-Week Pilot (credited) ·
-  75% first-week refund on Partner · complex dev from US$1,500/project. USD only.
+  75% first-week refund (new partners who skip the pilot, within 7 days) · free design teardown as the free entry · complex dev from US$1,500/project. USD only.
   A struck-through standard price is fine. Full rules in SPEC.md "Pricing Strategy".
 - Tone: calm, confident, understated (Apple/Linear/Vercel/Stripe) — never loud/salesy/cheap.
 
