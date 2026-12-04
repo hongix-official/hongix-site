@@ -40,12 +40,12 @@ const WORK_CHAPTERS = [
   },
   {
     n: '02', track: 'Launch', tone: 'var(--yellow-500)',
-    client: 'Honey Badger Labs', sector: 'Growth agency · Concept', year: '2025',
+    client: 'Honey Badger Labs', sector: 'Growth agency · Concept, then ongoing client', year: '2025',
     img: CASE_IMG + 'hbl-cover.jpg',
     headline: 'A homepage that earns trust before it asks for a call.',
     problem: 'The homepage did not reflect a confident, data-led agency, and the path from first impression to contact was unclear.',
     move: 'In one week: a sharper headline, social proof up front, calm breathable sections and easy-to-compare pricing leading to one confident invitation.',
-    facts: [['1 week', 'to a clear direction'], ['6 steps', 'from headline to contact'], ['New', 'visual identity']],
+    facts: [['1 week', 'trial that became an ongoing client'], ['6 steps', 'from headline to contact'], ['New', 'visual identity']],
     story: '/blog/honey-badger-labs-homepage/',
   },
   {
