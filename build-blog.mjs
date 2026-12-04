@@ -65,7 +65,7 @@ async function readLocalPosts() {
       date: data.date || '',
       excerpt: data.excerpt || '',
       tags: data.tags || [],
-      author: data.author || 'Hongix',
+      author: data.author || 'Gitta Ayu Putri',
       html: marked.parse(body),
       text: body,
     });

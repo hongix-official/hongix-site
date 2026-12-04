@@ -170,7 +170,7 @@ export async function fetchNotionPosts() {
         date: (pick(pr, 'Date')?.date?.start || row.created_time || '').slice(0, 10),
         excerpt: excerptCol || plain.slice(0, 180),
         tags: tagNames(pick(pr, 'Tags')),
-        author: txt(pick(pr, 'Author')) || 'Hongix',
+        author: txt(pick(pr, 'Author')) || 'Gitta Ayu Putri',
         html,
         text: plain,
       });
