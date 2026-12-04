@@ -83,7 +83,9 @@ Every section should move the visitor closer to: **"This is exactly what we've b
 
 ## Messaging Principles
 
-**Never sell:** unlimited requests · AI · software · Figma files · outputs.
+**Never sell:** AI · software · Figma files · outputs. ("Unlimited requests" is
+acceptable as standard subscription marketing language, but it is never the core
+value proposition.)
 
 **Always sell:** clarity · speed · trust · execution · startup understanding ·
 design thinking · partnership.
@@ -128,8 +130,8 @@ Support design across the startup lifecycle. **Group around customer outcomes, n
 
 - **Public price:** US$3,999 / month
 - **Founding Partner:** US$2,999 / month
-- **Limit:** Final founding partner (1 spot). Once filled, new applications move
-  to a waitlist rather than opening more founding spots.
+- **Limit:** A small, changing number of founding spots (see the live site copy).
+  Once filled, new applications move to a waitlist.
 - **Founding rate locked for the first six months.** After six months the client
   moves to the standard rate or a custom agreement.
 

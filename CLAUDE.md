@@ -12,9 +12,12 @@ more premium, trustworthy, strategic, and founder-friendly?* If a change conflic
 with SPEC.md, **the positioning wins** — flag the conflict, don't ship it.
 
 Hard rules from the constitution (common violations to avoid):
-- Never say "unlimited requests/revisions", "AI-powered", "discount/sale".
+- Never say "AI-powered" or "discount/sale". "Unlimited requests/revisions" is fine as
+  standard design-subscription marketing language (competitors like DesignJoy use it).
 - Sell outcomes (momentum, launches, conversion), not deliverables (Figma files, graphics).
-- Pricing: US$3,999 public · US$2,999 Founding Partner (next 2, locked 6 months). USD only.
+- Pricing: US$3,999 public · US$2,999 Founding Partner (locked 6 months). USD only.
+  The number of open founding spots changes over time — the site copy is the source
+  of truth; don't "correct" it to a fixed number.
 - Tone: calm, confident, understated (Apple/Linear/Vercel/Stripe) — never loud/salesy/cheap.
 
 ## Project
@@ -25,7 +28,11 @@ Built from the Hongix Design System; React is vendored as a global.
 - `npm run build` runs `vite build` **then `node prerender.mjs`** (headless Chromium
   snapshots the rendered app into `dist/index.html` for SEO). Always build before
   deploying so crawlers get rendered content; the client JS still hydrates on load.
-- Deploy: `npx wrangler pages deploy dist --project-name hongix --branch main`
+- Deploy: `git push origin main` — Cloudflare Pages builds and deploys it. (A direct
+  `npx wrangler pages deploy dist --project-name hongix --branch main` also goes live,
+  but the next git build replaces it; use it only as an emergency restore.)
+- Blog posts live in Notion ("Hongix Blog DB", Status = Published); the build fails
+  on CI if Notion can't be reached, so the last good deploy stays live.
 - Config to edit: `src/config.js` (`WAITLIST_ENDPOINT`, `CAL_LINK`).
 - Sections live in `src/sections/Sections1–4.jsx`; page order in `src/main.jsx`.
 - Waitlist backend: `apps-script/Code.gs` (Google Sheet + email notify).
