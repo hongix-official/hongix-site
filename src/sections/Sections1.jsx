@@ -107,7 +107,7 @@ function Header({ onNav }) {
           boxShadow: scrolled ? 'var(--shadow-sm)' : 'var(--shadow-md)', transition: 'all var(--dur-base) var(--ease-out)',
         }}>
           <a href="#top" onClick={(e) => { e.preventDefault(); onNav('top'); }} style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none', marginLeft: 10 }}>
-            <img src="/assets/hongix-logo.svg" alt="Hongix Designs" style={{ height: 34, width: 'auto', display: 'block' }} />
+            <img src="/assets/hongix-logo.svg" alt="Hongix Design Labs" style={{ height: 34, width: 'auto', display: 'block' }} />
           </a>
           <nav style={{ display: 'flex', gap: 4, marginLeft: 8 }} className="hx-hide-md">
             <NavPill href="#how" onClick={(e) => { e.preventDefault(); onNav('how'); }}>How it works</NavPill>

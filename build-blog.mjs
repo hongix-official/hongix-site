@@ -113,14 +113,19 @@ async function tokensCss() {
 const BLOG_CSS = `
   body { background-color:#FDFBF4; background-image:radial-gradient(rgba(70,52,18,.055) 1px, transparent 1.1px); background-size:15px 15px; background-position:-5px -5px; }
   .bx-wrap { max-width:720px; margin:0 auto; padding:0 24px; }
-  .bx-head { position:sticky; top:0; z-index:10; backdrop-filter:blur(10px); background:rgba(255,251,241,.82); border-bottom:1px solid var(--line); }
-  .bx-head .bx-wrap { max-width:1100px; display:flex; align-items:center; justify-content:space-between; height:64px; }
-  .bx-brand { display:inline-flex; align-items:center; gap:5px; text-decoration:none; }
-  .bx-brand .m { display:inline-flex; align-items:center; font-family:var(--font-display); font-weight:800; font-size:22px; letter-spacing:-.04em; color:var(--ink); }
-  .bx-brand .s { font-family:var(--font-mono); font-weight:700; font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-faint); }
-  .bx-nav { display:flex; gap:18px; align-items:center; }
-  .bx-nav a { color:var(--ink); text-decoration:none; font-weight:600; font-size:15px; }
-  .bx-cta { background:var(--yellow-400); border:1px solid var(--line); border-radius:var(--radius-sm); padding:8px 16px; box-shadow:var(--shadow-sm); }
+  /* Header mirrors the site's floating pill header (src/sections/Sections1.jsx Header). */
+  .bx-head { position:sticky; top:0; z-index:10; padding:18px 24px; }
+  .bx-bar { max-width:1100px; margin:0 auto; display:flex; align-items:center; gap:18px; padding:10px 14px 10px 18px; background:rgba(255,251,241,.82); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border:var(--bw) solid var(--line); border-radius:var(--radius-pill); box-shadow:var(--shadow-md); }
+  .bx-brand { display:inline-flex; align-items:center; margin-left:10px; }
+  .bx-brand img { height:34px; width:auto; display:block; }
+  .bx-nav { display:flex; gap:4px; margin-left:8px; }
+  .bx-nav a { color:var(--ink); text-decoration:none; font-weight:600; font-size:15px; padding:8px 14px; border-radius:var(--radius-pill); }
+  .bx-nav a:hover, .bx-nav a[aria-current] { background:var(--cream-deep, rgba(70,52,18,.06)); }
+  .bx-actions { margin-left:auto; display:flex; align-items:center; gap:10px; }
+  .bx-btn-sm { display:inline-flex; align-items:center; gap:7px; font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--ink); text-decoration:none; padding:9px 16px; border-radius:var(--radius-pill); border:var(--bw) solid var(--line); }
+  .bx-btn-sm.ghost { background:var(--paper); }
+  .bx-btn-sm.primary { background:var(--yellow-400); box-shadow:var(--shadow-sm); }
+  @media (max-width:900px){ .bx-nav{display:none;} }
   main { padding:56px 0 88px; }
   .bx-eyebrow { font-family:var(--font-mono); font-weight:700; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--coral-500); }
   article h1 { font-size:var(--text-4xl); line-height:1.1; letter-spacing:-.03em; margin:14px 0 0; }
@@ -161,13 +166,12 @@ const BLOG_CSS = `
   .bx-foot .bx-wrap { max-width:1100px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-top:28px; padding-bottom:28px; font-family:var(--font-mono); font-size:13px; color:var(--ink-faint); }
   @media (max-width:560px){
     article h1,.bx-hero h1{font-size:var(--text-3xl);}
-    .bx-brand .s{display:none;}
-    .bx-nav a:not(.bx-cta){display:none;}
-    .bx-head .bx-wrap{height:58px;}
+    .bx-head{padding:10px 12px;}
+    .bx-btn-sm.ghost{display:none;}
+    .bx-brand img{height:30px;}
   }
 `;
 
-const WORDMARK = `<span class="m">hongi<svg viewBox="0 0 100 100" style="width:20px;height:22px;margin:0 -1px;overflow:visible" role="img" aria-label="x"><defs><linearGradient id="hx" x1="0.1" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#FFA23E"/><stop offset="1" stop-color="#EC5A1A"/></linearGradient></defs><path transform="rotate(45 50 50)" d="M50 13 C55 35 65 45 87 50 C65 55 55 65 50 87 C45 65 35 55 13 50 C35 45 45 35 50 13 Z" fill="url(#hx)" stroke="url(#hx)" stroke-width="10" stroke-linejoin="round"/></svg></span>`;
 
 function shell({ title, description, canonical, jsonld, body, ogType = 'website' }) {
   return `<!doctype html>
@@ -190,9 +194,10 @@ function shell({ title, description, canonical, jsonld, body, ogType = 'website'
 ${jsonld ? `<script type="application/ld+json">${jsonld.replace(/</g, '\\u003c')}</script>` : ''}
 <style>${TOKENS}${BLOG_CSS}</style>
 </head><body>
-<header class="bx-head"><div class="bx-wrap">
-  <a class="bx-brand" href="/">${WORDMARK}<span class="s">Design&nbsp;Labs</span></a>
-  <nav class="bx-nav"><a href="/blog/">Blog</a><a href="/#how">How it works</a><a class="bx-cta" href="/#pricing">See pricing</a></nav>
+<header class="bx-head"><div class="bx-bar">
+  <a class="bx-brand" href="/"><img src="/assets/hongix-logo.svg" alt="Hongix Design Labs"></a>
+  <nav class="bx-nav"><a href="/#how">How it works</a><a href="/work/">Work</a><a href="/#pricing">Pricing</a><a href="/#faq">FAQ</a><a href="/blog/" aria-current="page">Blog</a></nav>
+  <div class="bx-actions"><a class="bx-btn-sm ghost" href="/#pricing"><i class="ph-bold ph-sparkle"></i>Apply</a><a class="bx-btn-sm primary" href="/#call"><i class="ph-bold ph-phone-call"></i>Book a call</a></div>
 </div></header>
 ${body}
 <footer class="bx-foot"><div class="bx-wrap"><span>© 2026 HONGIX DESIGN LABS</span><a href="mailto:hello@hongix.com" style="color:inherit">hello@hongix.com</a></div></footer>
