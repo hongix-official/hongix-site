@@ -7,3 +7,12 @@
 @import url('./tokens/typography.css');
 @import url('./tokens/spacing.css');
 @import url('./tokens/base.css');
+
+/* Work chapters (mockup) */
+.hx-chapter { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.hx-chapter.is-flip .hx-chapter-media { order: 2; }
+.hx-chapter-media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: var(--radius-xl); border: 1px solid var(--line); box-shadow: var(--shadow-lg); background: var(--cream-deep); }
+@media (max-width: 820px) {
+  .hx-chapter { grid-template-columns: 1fr; }
+  .hx-chapter.is-flip .hx-chapter-media { order: 0; }
+}

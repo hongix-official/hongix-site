@@ -127,6 +127,9 @@ const BLOG_CSS = `
   .bx-body .bx-table th, .bx-body .bx-table td { border:1px solid var(--line); padding:14px 16px; text-align:left; vertical-align:top; }
   .bx-body .bx-table th { background:var(--paper); font-weight:700; letter-spacing:-.01em; }
   .bx-body p { margin:0 0 20px; }
+  .bx-body img { display:block; width:100%; height:auto; border-radius:var(--radius-lg); border:1px solid var(--line); box-shadow:var(--shadow-sm); background:var(--paper); margin:8px 0; }
+  .bx-body blockquote { margin:24px 0; padding:4px 0 4px 20px; border-left:3px solid var(--yellow-400); font-family:var(--font-display); font-size:1.15em; line-height:1.5; color:var(--ink); }
+  .bx-body blockquote p { margin:0; }
   .bx-body ul, .bx-body ol { margin:0 0 20px; padding-left:22px; }
   .bx-body li { margin:0 0 8px; }
   .bx-body strong { font-weight:700; }

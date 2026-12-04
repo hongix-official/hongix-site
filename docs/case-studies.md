@@ -1,3 +1,21 @@
+# Case studies — where they live now
+
+> **Status (2026-12-04):** The standalone `/case-study` page was **retired**
+> (`/case-study` 301 → `/work`). Case studies now work in two layers:
+>
+> 1. **`/work`**: one "chapter" per project (`WORK_CHAPTERS` in
+>    `src/sections/Work.jsx`): cover image, problem, our move, 3 facts, and a
+>    "Read the full story" link.
+> 2. **Blog**: the full write-up as a post tagged `Case study`
+>    (local markdown in `src/blog/posts/`, or Notion). Images live in
+>    `public/assets/work/cases/`.
+>
+> To add one: write the post, then add a chapter object whose `story` points at
+> `/blog/<slug>/`. Only use figures the client has cleared; mark concept work
+> as "Concept".
+>
+> The notes below describe the retired page and are kept for history.
+
 # Case studies — format, location, and how to add real ones
 
 > **Status (2026-07-29):** One **sample** case study is live at
