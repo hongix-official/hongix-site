@@ -141,7 +141,7 @@ function MeetGitta({ onNav }) {
           <div style={{ position: 'relative', maxWidth: 420, width: '100%', justifySelf: 'center' }}>
             <div style={{ aspectRatio: '4 / 5', borderRadius: 'var(--radius-xl)', border: 'var(--bw) solid var(--line)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden', background: 'var(--grad-sunrise)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               {GITTA_PHOTO
-                ? <img src={GITTA_PHOTO} alt="Gitta Ayu Putri, founder of Hongix" width="1000" height="1000" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%', display: 'block' }} />
+                ? <img src={GITTA_PHOTO} alt="Gitta Ayu Putri, founder of Hongix" width="1000" height="1000" loading="lazy" decoding="async" style={{ width: '62%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', objectPosition: 'center 30%', display: 'block', borderRadius: '50%', border: '6px solid var(--paper)', boxShadow: 'var(--shadow-lg)', marginBottom: '12%' }} />
                 : <span aria-hidden="true" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 120, letterSpacing: '-.06em', color: 'rgba(255,251,241,.92)' }}>GP</span>}
             </div>
             <div style={{ position: 'absolute', left: 18, bottom: 18, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-md)', padding: '10px 14px' }}>
