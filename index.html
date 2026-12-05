@@ -89,15 +89,15 @@
   @keyframes td-progress { from { width: 0%; } to { width: 100%; } }
   @keyframes td-issue1 { 0%, 14% { background: transparent; } 20%, 86% { background: rgba(255, 99, 72, .12); } 94%, 100% { background: transparent; } }
   @keyframes td-issue3 { 0%, 46% { background: transparent; } 52%, 86% { background: rgba(255, 99, 72, .12); } 94%, 100% { background: transparent; } }
-  /* How it works: 3 steps in a row, board + Figma below; interleaved on mobile. */
-  .hx-how { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); }
-  .hx-how > .hx-how__s1, .hx-how > .hx-how__s2, .hx-how > .hx-how__s3 { grid-column: span 2; }
-  .hx-how > .hx-how__v1, .hx-how > .hx-how__v2 { grid-column: span 3; margin-top: var(--space-3) !important; }
-  @media (max-width: 900px) {
-    .hx-how { display: flex; flex-direction: column; }
-    .hx-how__s1 { order: 1; } .hx-how__v1 { order: 2; margin-top: 0 !important; } .hx-how__s2 { order: 3; } .hx-how__v2 { order: 4; margin-top: 0 !important; } .hx-how__s3 { order: 5; }
-    .hx-how__figma { min-height: 340px !important; }
+  /* How it works: three columns, each = animation on top + step card below. */
+  .hx-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .hx-how__col { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+  .hx-how__col > .hx-card, .hx-how__col > :last-child { flex: 1 1 auto; }
+  .hx-how__col figure > div:first-child { height: 430px !important; min-height: 0 !important; }
+  @media (max-width: 1000px) {
+    .hx-how { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); max-width: 560px; margin: 0 auto; }
   }
+  @media (max-width: 480px) { .hx-how__col figure > .hx-how__figma { height: 360px !important; } }
   .hx-ww-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: var(--bw) solid var(--line); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); }
   .hx-ww { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; background: var(--paper); color: var(--ink); text-decoration: none; min-height: 150px; transition: background var(--dur-base, .2s) var(--ease-out, ease); }
   .hx-ww__bar { position: absolute; left: 0; top: 0; height: 4px; width: 36px; background: var(--ww-tone); transition: width .45s var(--ease-out, ease); }
@@ -239,8 +239,23 @@
   @keyframes fig-el1 { 0%, 6% { opacity: 0; transform: translateY(8px); } 14%, 88% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; transform: translateY(8px); } }
   @keyframes fig-el2 { 0%, 24% { opacity: 0; transform: translateY(8px); } 32%, 88% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; transform: translateY(8px); } }
   @keyframes fig-el3 { 0%, 44% { opacity: 0; transform: translateY(8px); } 52%, 88% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; transform: translateY(8px); } }
-  @keyframes fig-cur1 { 0% { transform: translate(55px, 208px); } 25% { transform: translate(270px, 76px); } 50% { transform: translate(470px, 146px); } 75% { transform: translate(175px, 246px); } 100% { transform: translate(55px, 208px); } }
-  @keyframes fig-cur2 { 0% { transform: translate(430px, 56px); } 33% { transform: translate(120px, 128px); } 66% { transform: translate(370px, 238px); } 100% { transform: translate(430px, 56px); } }
+  @keyframes fig-cur1 { 0%, 100% { left: 10%; top: 50%; } 25% { left: 46%; top: 17%; } 50% { left: 66%; top: 36%; } 75% { left: 30%; top: 60%; } }
+  @keyframes fig-cur2 { 0%, 100% { left: 64%; top: 12%; } 33% { left: 20%; top: 30%; } 66% { left: 60%; top: 58%; } }
+  /* How it works step 3 — delivered, resolved, approved, shipped (reduced motion = finished state). */
+  @media (prefers-reduced-motion: no-preference) {
+    .dl-badge    { animation: dl-badge 6.5s ease-in-out infinite; }
+    .dl-comment  { animation: dl-comment 6.5s ease-in-out infinite; }
+    .dl-resolved { animation: dl-pop-30 6.5s ease-in-out infinite; }
+    .dl-approved { animation: dl-approved 6.5s ease-in-out infinite; }
+    .dl-ship     { animation: dl-ship 6.5s ease-in-out infinite; }
+    .dl-cur      { animation: dl-cur 6.5s ease-in-out infinite; }
+  }
+  @keyframes dl-badge { 0%, 6% { opacity: 0; transform: translateY(-6px) scale(.8); } 11% { opacity: 1; transform: translateY(0) scale(1.08); } 14%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes dl-comment { 0%, 30% { opacity: 1; text-decoration: none; } 34%, 92% { opacity: .5; text-decoration: line-through; } 100% { opacity: 1; } }
+  @keyframes dl-pop-30 { 0%, 28% { opacity: 0; transform: scale(.5); } 32% { opacity: 1; transform: scale(1.15); } 35%, 90% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; } }
+  @keyframes dl-approved { 0%, 57% { opacity: 0; } 60%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+  @keyframes dl-ship { 0%, 66% { opacity: 0; transform: rotate(-8deg) scale(1.6); } 70% { opacity: 1; transform: rotate(-8deg) scale(.92); } 73%, 90% { opacity: 1; transform: rotate(-8deg) scale(1); } 97%, 100% { opacity: 0; } }
+  @keyframes dl-cur { 0%, 36% { left: 78%; top: 40%; transform: scale(1); } 54% { left: 18%; top: 86%; transform: scale(1); } 57% { left: 18%; top: 86%; transform: scale(.82); } 60%, 88% { left: 18%; top: 86%; transform: scale(1); } 100% { left: 78%; top: 40%; } }
 </style>
 </head>
 <body>

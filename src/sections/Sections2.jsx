@@ -72,8 +72,8 @@ function KanbanArt() {
 /* Animated Figma workspace — a design being built, with multiplayer cursors (loops) */
 function FigmaCanvas() {
   const cur = { position: 'absolute', top: 0, left: 0, display: 'flex', alignItems: 'flex-start', gap: 2, pointerEvents: 'none' };
-  const Cursor = ({ cls, name, tone }) => (
-    <div className={cls} style={cur}>
+  const Cursor = ({ cls, name, tone, pos }) => (
+    <div className={cls} style={{ ...cur, ...pos }}>
       <svg viewBox="0 0 24 24" style={{ width: 27, height: 27, flex: 'none', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.22))' }}>
         <path d="M5 2.4 L19.2 11.8 L12.3 12.7 L16.1 20.2 L13 21.6 L9.2 14 L5 17.8 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth={1.7} strokeLinejoin="round" />
       </svg>
@@ -83,7 +83,7 @@ function FigmaCanvas() {
   return (
     <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
       {/* artboard being designed */}
-      <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: '64%', minWidth: 230, background: 'var(--paper)', border: '1px solid rgba(28,22,6,.16)', borderRadius: 12, boxShadow: '0 18px 38px rgba(18,52,60,.22)', padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', width: '72%', minWidth: 220, background: 'var(--paper)', border: '1px solid rgba(28,22,6,.16)', borderRadius: 12, boxShadow: '0 18px 38px rgba(18,52,60,.22)', padding: 18, display: 'flex', flexDirection: 'column', gap: 12 }}>
         <span style={{ position: 'absolute', top: -22, left: 2, fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,.92)' }}>Hero / v3</span>
         <div className="fig-el1" style={{ height: 72, borderRadius: 8, background: 'var(--grad-sunrise)' }} />
         <div className="fig-el2" style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
@@ -96,45 +96,104 @@ function FigmaCanvas() {
         </div>
       </div>
       {/* multiplayer cursors */}
-      <Cursor cls="fig-cur1" name="Gitta" tone="var(--coral-400)" />
-      <Cursor cls="fig-cur2" name="You" tone="var(--lilac-400)" />
+      <Cursor cls="fig-cur1" name="Gitta" tone="var(--coral-400)" pos={{ left: '12%', top: '50%' }} />
+      <Cursor cls="fig-cur2" name="You" tone="var(--lilac-400)" pos={{ left: '64%', top: '14%' }} />
     </div>
   );
 }
 
 
+/* Step 3 — the delivery moment: delivered in 48h, a comment resolved, the client approves,
+   shipped. Loops; with reduced motion it shows the finished, approved state. */
+function DeliveredArt() {
+  const mono = { fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 10.5, letterSpacing: '.04em' };
+  return (
+    <div style={{ position: 'relative', minHeight: 430, height: '100%', background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
+      <img src="/assets/spark.svg" alt="" style={{ position: 'absolute', top: '8%', left: '10%', width: 26, transform: 'rotate(-10deg)', opacity: .9 }} />
+      <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-50%)', width: '82%', maxWidth: 360 }}>
+        <span className="dl-badge" style={{ position: 'absolute', top: -14, right: 14, zIndex: 2, ...mono, display: 'inline-flex', alignItems: 'center', gap: 6, background: 'var(--ink)', color: 'var(--cream)', padding: '6px 11px', borderRadius: 999, boxShadow: 'var(--shadow-md)' }}>
+          <span style={{ width: 7, height: 7, borderRadius: 9, background: 'var(--mint-400)' }} />Delivered · 48h
+        </span>
+        <div style={{ position: 'relative', background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-lg)', padding: 16 }}>
+          <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 16, color: 'var(--ink)', marginBottom: 12 }}>Landing page · v2</div>
+          {/* thumbnail of the Figma hero, for continuity with step 2 */}
+          <div style={{ border: '1px solid var(--line)', borderRadius: 10, padding: 10, display: 'flex', flexDirection: 'column', gap: 6, background: 'var(--paper-2)' }}>
+            <div style={{ height: 38, borderRadius: 6, background: 'var(--grad-sunrise)' }} />
+            <span style={{ height: 7, width: '70%', borderRadius: 9, background: 'var(--cream-deep)' }} />
+            <span style={{ height: 7, width: '48%', borderRadius: 9, background: 'var(--cream-deep)' }} />
+          </div>
+          {/* review comment, resolved */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 9, marginTop: 12, padding: '8px 10px', border: '1px solid var(--line)', borderRadius: 10 }}>
+            <span style={{ width: 22, height: 22, flex: 'none', borderRadius: 999, background: 'var(--lilac-400)', color: '#fff', ...mono, fontSize: 10, display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}>Y</span>
+            <span className="dl-comment" style={{ fontSize: 13, color: 'var(--ink-soft)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', flex: 1, minWidth: 0 }}>Make the CTA a bit bolder?</span>
+            <span className="dl-resolved" style={{ ...mono, fontSize: 10, color: 'var(--mint-500)', display: 'inline-flex', alignItems: 'center', gap: 3, flex: 'none' }}>
+              <svg viewBox="0 0 20 20" style={{ width: 12, height: 12 }}><path d="M4 10.5 L8.5 15 L16 5.5" fill="none" stroke="var(--mint-500)" strokeWidth={2.8} strokeLinecap="round" strokeLinejoin="round" /></svg>
+              Resolved
+            </span>
+          </div>
+          {/* approve → approved */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 14 }}>
+            <span style={{ position: 'relative', display: 'inline-flex' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minWidth: 124, height: 34, padding: '0 16px', borderRadius: 999, background: 'var(--ink)', color: 'var(--cream)', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 13.5 }}>Approve</span>
+              <span className="dl-approved" style={{ position: 'absolute', inset: 0, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 5, borderRadius: 999, background: 'var(--mint-400)', color: 'var(--ink)', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 13.5, whiteSpace: 'nowrap' }}>Approved ✓</span>
+            </span>
+            <span style={{ fontSize: 12.5, color: 'var(--ink-faint)' }}>or request a revision</span>
+          </div>
+          <span className="dl-ship" style={{ position: 'absolute', right: 14, bottom: 14, ...mono, fontSize: 12, color: 'var(--coral-400)', border: '2px solid var(--coral-400)', borderRadius: 6, padding: '4px 9px', transform: 'rotate(-8deg)', background: 'var(--paper)' }}>SHIPPED</span>
+          {/* the client's pointer */}
+          <div className="dl-cur" style={{ position: 'absolute', left: '18%', top: '86%', display: 'flex', alignItems: 'flex-start', gap: 2, pointerEvents: 'none' }}>
+            <svg viewBox="0 0 24 24" style={{ width: 24, height: 24, flex: 'none', filter: 'drop-shadow(0 2px 3px rgba(0,0,0,.22))' }}>
+              <path d="M5 2.4 L19.2 11.8 L12.3 12.7 L16.1 20.2 L13 21.6 L9.2 14 L5 17.8 Z" fill="var(--paper)" stroke="var(--ink)" strokeWidth={1.7} strokeLinejoin="round" />
+            </svg>
+            <span style={{ background: 'var(--lilac-400)', color: '#fff', ...mono, padding: '3px 8px', borderRadius: 6, marginTop: 12, whiteSpace: 'nowrap' }}>You</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Steps({ refEl }) {
-  /* How the partnership runs day to day. One grid: on desktop the three steps sit in a row
-     with the board and the Figma file below; on mobile each visual follows its step
-     (step 1 → board → step 2 → Figma → step 3) via the order classes in index.html. */
+  /* How the partnership runs day to day: three columns, each step paired with its own
+     animation (visual on top, step card below). Stacks to one column under 1000px. */
   const fig = { margin: 0, display: 'flex', flexDirection: 'column', gap: 12 };
-  const cap = { fontSize: 14, color: 'var(--ink-soft)', textAlign: 'center' };
-  const capStep = { fontFamily: 'var(--font-mono)', fontSize: 11.5, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginRight: 8 };
+  const cap = { fontSize: 14, color: 'var(--ink-soft)', textAlign: 'center', minHeight: 42 };
+  const panel = { position: 'relative', minHeight: 430, height: '100%', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' };
   return (
     <section id="how" ref={refEl} className="hx-section">
       <div className="hx-container">
         <SectionHead align="center" eyebrow="How it works" title={<>Request, review, <span className="hx-serif">ship</span>.</>}
           titleMaxw="none" maxw="none" sub="No meetings required. Everything happens on your board and in a shared Figma file." />
         <div className="hx-how">
-          <StepCard className="hx-how__s1" step="1" icon="ph-kanban" iconTone="sky" title="Add a request">
-            Queue unlimited requests on your board, with all the context you want: briefs, links, Loom videos.
-          </StepCard>
-          <StepCard className="hx-how__s2" step="2" icon="ph-figma-logo" iconTone="coral" title="Watch it take shape">
-            One active request at a time, designed in a shared Figma file you can open anytime. No meetings required.
-          </StepCard>
-          <StepCard className="hx-how__s3" step="3" icon="ph-rocket-launch" iconTone="yellow" title="Review and ship">
-            Delivered in 48 hours on average, with revisions built in. Pause or cancel anytime.
-          </StepCard>
-          <figure className="hx-how__v1" style={fig}>
-            <KanbanArt />
-            <figcaption style={cap}><span style={capStep}>Step 1</span>Your board: one request at a time, crafted step by step.</figcaption>
-          </figure>
-          <figure className="hx-how__v2" style={fig}>
-            <div className="hx-how__figma" style={{ position: 'relative', minHeight: 430, height: '100%', background: 'var(--grad-sky)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
-              <FigmaCanvas />
-            </div>
-            <figcaption style={cap}><span style={capStep}>Step 2</span>Work in Figma together. Watch it take shape, no meetings required.</figcaption>
-          </figure>
+          <div className="hx-how__col">
+            <figure style={fig}>
+              <KanbanArt />
+              <figcaption style={cap}>Your board: one request at a time, crafted step by step.</figcaption>
+            </figure>
+            <StepCard step="1" icon="ph-kanban" iconTone="sky" title="Add a request">
+              Queue unlimited requests on your board, with all the context you want: briefs, links, Loom videos.
+            </StepCard>
+          </div>
+          <div className="hx-how__col">
+            <figure style={fig}>
+              <div className="hx-how__figma" style={{ ...panel, background: 'var(--grad-sky)' }}>
+                <FigmaCanvas />
+              </div>
+              <figcaption style={cap}>Work in Figma together. Watch it take shape, no meetings required.</figcaption>
+            </figure>
+            <StepCard step="2" icon="ph-figma-logo" iconTone="coral" title="Watch it take shape">
+              One active request at a time, designed in a shared Figma file you can open anytime. No meetings required.
+            </StepCard>
+          </div>
+          <div className="hx-how__col">
+            <figure style={fig}>
+              <DeliveredArt />
+              <figcaption style={cap}>Review, approve, ship. Revisions built in.</figcaption>
+            </figure>
+            <StepCard step="3" icon="ph-rocket-launch" iconTone="yellow" title="Review and ship">
+              Delivered in 48 hours on average, with revisions built in. Pause or cancel anytime.
+            </StepCard>
+          </div>
         </div>
       </div>
     </section>
