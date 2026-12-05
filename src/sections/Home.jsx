@@ -18,7 +18,7 @@ const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, le
 /* Names, not logos: logos need each company's permission. Clients and past
    employers are labelled separately so nothing implies a client relationship
    that didn't exist. Swap in logo files once approved. */
-const CLIENTS = ['Swedish Door Co.', 'U7 Solutions', 'Honey Badger Labs', 'LRBrained', 'Creaba'];
+const CLIENTS = ['Swedish Door Co.', 'U7 Solutions', 'Honey Badger Labs', 'Creaba'];
 const EMPLOYERS = ['Nokia', 'beepnow Systems (Tokyo)'];
 
 function NameRow({ label, names }) {
