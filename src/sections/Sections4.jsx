@@ -9,7 +9,7 @@ const SH4 = window.SectionHead;
 /* Shared eyebrow above each price — a full-width row so the big number below it
    lands on the same baseline across the Sprint and Partner cards. */
 const PRICE_EYEBROW = { width: '100%', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
-const DESC_MINH = 66;
+const DESC_MINH = 66; // reserve ~3 lines so both card descriptions align
 
 /* Step label above each rung, so the three options read as an optional sequence
    (teardown → pilot → partner) without turning the section into anything but pricing. */
@@ -23,7 +23,7 @@ function StepLabel({ n, text, extra }) {
       {extra}
     </div>
   );
-} // reserve ~3 lines so both card descriptions align
+}
 
 const SPRINT_FEATURES = [
   'One landing page, product flow, or pitch deck',
@@ -152,9 +152,9 @@ const FAQS = [
   ["What exactly is the 1-Week Pilot?",
    "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 hours on average, revisions within the week, Figma file and Loom walkthrough included. One pilot per company. If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made."],
   ["How does the queue work, and how fast will I get designs?",
-   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. On average, most requests are delivered within 48 hours. Larger builds like a full website are split into milestones, so you keep getting new work every 48 hours or so."],
+   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. Requests are delivered in 48 hours on average. Larger builds like a full website are split into milestones, so you keep getting new work every 48 hours or so."],
   ["Do you take small one-off projects?",
-   "Yes. Most single requests fit the 1-Week Pilot. For anything smaller, email hello@hongix.com with a short brief and you'll get a quote, no call needed. If you'd rather talk it through, book a call."],
+   <>Yes. Most single requests fit the 1-Week Pilot. For anything smaller, email <a href="mailto:hello@hongix.com" style={{ color: 'var(--ink)', fontWeight: 600 }}>hello@hongix.com</a> with a short brief and you'll get a quote, no call needed. If you'd rather talk it through, book a call.</>],
   ["Do you charge hourly?",
    "No. Flat monthly rate, or a flat pilot fee. No timesheets."],
   ["How exactly does the pause feature work?",
@@ -176,11 +176,13 @@ function Faq({ refEl }) {
      and on resize so the open answer always shows at its real height. */
   const [, remeasure] = React.useState(0);
   React.useEffect(() => {
-    const bump = () => remeasure((n) => n + 1);
+    let alive = true, raf = 0;
+    const bump = () => { if (alive) remeasure((n) => n + 1); };
+    const onResize = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(bump); };
     bump();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(bump);
-    window.addEventListener('resize', bump);
-    return () => window.removeEventListener('resize', bump);
+    window.addEventListener('resize', onResize);
+    return () => { alive = false; cancelAnimationFrame(raf); window.removeEventListener('resize', onResize); };
   }, []);
   return (
     <section id="faq" ref={refEl} className="hx-section" style={{ background: 'var(--cream-deep)' }}>

@@ -97,7 +97,7 @@
   @media (max-width: 1000px) {
     .hx-how { grid-template-columns: minmax(0, 1fr); gap: var(--space-7); max-width: 560px; margin: 0 auto; }
   }
-  @media (max-width: 480px) { .hx-how__col figure > .hx-how__figma { height: 360px !important; } }
+  @media (max-width: 480px) { .hx-how__col figure > div.hx-how__figma:first-child { height: 360px !important; } }
   .hx-ww-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: var(--bw) solid var(--line); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); }
   .hx-ww { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; background: var(--paper); color: var(--ink); text-decoration: none; min-height: 150px; transition: background var(--dur-base, .2s) var(--ease-out, ease); }
   .hx-ww__bar { position: absolute; left: 0; top: 0; height: 4px; width: 36px; background: var(--ww-tone); transition: width .45s var(--ease-out, ease); }
@@ -134,14 +134,25 @@
     .hx-hdr-cta i { display: none !important; }
   }
   @media (max-width: 560px) { .hx-hide-sm { display: none !important; } }
-  /* Header: drop the secondary CTA on narrow phones so the pill never overflows */
+  /* Pricing at 901–980px: the Partner description runs a line longer, so reserve 4 lines to keep the prices aligned. */
+  @media (min-width: 901px) and (max-width: 980px) { .hx-price__desc { min-height: 88px !important; } }
+  /* Small phones: tighten the header pill so logo + CTA + menu always fit. */
+  @media (max-width: 420px) { .hx-hdr .hx-container > div { gap: 10px !important; } }
+  /* Services: three groups get narrow at 901–1100px, so their tags go one per row. */
   @media (min-width: 901px) and (max-width: 1100px) { .hx-svc-items { grid-template-columns: minmax(0, 1fr) !important; } }
-  @media (max-width: 640px), (min-width: 901px) and (max-width: 1000px) { .hx-hide-hdrcta { display: none !important; } }
+  /* Header: drop the secondary CTA on narrow phones so the pill never overflows */
+  @media (max-width: 640px) { .hx-hide-hdrcta { display: none !important; } }
   /* 901–1140px: full nav + both header buttons don't fit; tighten spacing and drop the phone icon. */
   @media (min-width: 901px) and (max-width: 1140px) {
     .hx-hdr nav.hx-hide-md { gap: 0 !important; margin-left: 0 !important; }
     .hx-hdr nav.hx-hide-md a { padding-left: 10px !important; padding-right: 10px !important; }
     .hx-hdr .hx-hide-hdrcta i, .hx-hdr-cta i { display: none !important; }
+  }
+  @media (min-width: 901px) and (max-width: 1000px) {
+    .hx-hdr nav.hx-hide-md a { padding-left: 7px !important; padding-right: 7px !important; font-size: 14.5px !important; }
+    .hx-hdr img { height: 28px !important; }
+    .hx-hdr .hx-container > div { gap: 10px !important; }
+    .hx-hdr .hx-btn { padding-left: 12px !important; padding-right: 12px !important; }
   }
 
   /* Hero sub-headline stamp — "stamped down" wobble on load; always visible (transform-only, no fade) */

@@ -162,7 +162,7 @@ function Steps({ refEl }) {
     <section id="how" ref={refEl} className="hx-section">
       <div className="hx-container">
         <SectionHead align="center" eyebrow="How it works" title={<>Request, review, <span className="hx-serif">ship</span>.</>}
-          titleMaxw="none" maxw="none" sub="No meetings required. Everything happens on your board and in a shared Figma file." />
+          titleMaxw="none" maxw="none" sub="No meetings required. You see progress as it happens, and every step moves your launch forward." />
         <div className="hx-how">
           <div className="hx-how__col">
             <figure style={fig}>
@@ -179,7 +179,7 @@ function Steps({ refEl }) {
               </div>
             </figure>
             <StepCard step="2" icon="ph-figma-logo" iconTone="coral" title="Watch it take shape">
-              One active request at a time, designed in a shared Figma file you can open anytime. No meetings required.
+              One active request at a time, with progress you can follow live, anytime. No meetings required.
             </StepCard>
           </div>
           <div className="hx-how__col">

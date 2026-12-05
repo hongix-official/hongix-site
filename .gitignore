@@ -12,3 +12,6 @@ pwblog.mjs
 verify-notion.mjs
 migrate-to-notion.mjs
 .wrangler/
+
+# local screenshot scripts
+.shot*.mjs

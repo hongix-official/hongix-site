@@ -5,8 +5,8 @@
 const { Button: BtnH, Badge: BadgeH } = window.HongixDesignSystem_ffb926;
 const SHH = window.SectionHead;
 
-// Drop a photo at public/assets/gitta.jpg and set this to '/assets/gitta.jpg'.
-// Until then the card shows a monogram placeholder.
+// Gitta's photo (About circle + Teardown camera bubble). Set to '' to fall back to a
+// monogram / gradient circle.
 const GITTA_PHOTO = '/assets/people/gitta.jpg';
 
 // Website-design portfolio (Gitta's Figma prototype). Shared with Work.jsx via window.
@@ -232,7 +232,12 @@ function Teardown({ onNav }) {
                 <span style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 4, background: 'rgba(26,22,13,.12)' }}>
                   <span className="td-progress" style={{ display: 'block', height: '100%', width: '40%', background: 'var(--coral-400)' }} />
                 </span>
-                <img src={GITTA_PHOTO} alt="" width="1000" height="1000" loading="lazy" decoding="async" style={{ position: 'absolute', left: 10, bottom: 10, width: 'clamp(40px, 13%, 56px)', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', objectPosition: 'center 30%', borderRadius: 999, border: '3px solid var(--paper)', boxShadow: 'var(--shadow-md)' }} />
+                {(() => {
+                  const bubble = { position: 'absolute', left: 10, bottom: 10, width: 'clamp(40px, 13%, 56px)', height: 'auto', aspectRatio: '1 / 1', borderRadius: 999, border: '3px solid var(--paper)', boxShadow: 'var(--shadow-md)' };
+                  return GITTA_PHOTO
+                    ? <img src={GITTA_PHOTO} alt="" width="1000" height="1000" loading="lazy" decoding="async" style={{ ...bubble, objectFit: 'cover', objectPosition: 'center 30%' }} />
+                    : <span style={{ ...bubble, background: 'var(--grad-sunrise)' }} />;
+                })()}
                 <span style={{ position: 'absolute', right: 12, bottom: 12, ...MONO, fontSize: 10.5, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 999, padding: '4px 10px' }}>7:42</span>
               </div>
               <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>
