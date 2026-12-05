@@ -38,7 +38,9 @@ function Audience() {
 
 const WHY = [
   ['ph-user-focus', 'Founder-led, start to finish', 'You work directly with Gitta. No account managers, no handoffs to juniors, and only two partners at a time.'],
-  ['ph-gauge', 'Avg. 48-hour delivery', 'Momentum you can plan around: most requests are delivered within 48 hours, for one flat monthly fee with no hourly billing or long contracts.'],
+  ['ph-gauge', 'Avg. 48-hour delivery', 'Momentum you can plan around: most requests are delivered within 48 hours, for one flat monthly fee with no hourly billing.'],
+  ['ph-pause-circle', 'The pause feature', 'No need to pay for idle time. Pause your 31-day billing cycle anytime and bank your remaining days for later.'],
+  ['ph-arrows-out-cardinal', 'Complete flexibility', 'No long-term contracts, no retainer minimums. You are only committed for the exact month you pay for. Cancel anytime.'],
 ];
 
 function WhyHongix() {
