@@ -226,7 +226,17 @@ function Hero({ onNav }) {
             <h1 style={{ fontSize: 'clamp(2.5rem, 1.5rem + 3.4vw, 4rem)', margin: 0, lineHeight: 1.04 }}>
               Your <span className="hx-serif">design&nbsp;partner</span> for founders &amp; growing brands
             </h1>
-            <p style={{ fontSize: 'var(--text-lg, 1.2rem)', lineHeight: 1.5, color: 'var(--ink-soft)', margin: '22px 0 0', maxWidth: '46ch' }}>
+            <p style={{ margin: '22px 0 0' }}>
+              <span className="hx-stamp" style={{
+                display: 'inline-block', fontFamily: 'var(--font-display)', fontWeight: 800,
+                fontSize: 'var(--text-xl)', letterSpacing: '-.01em', lineHeight: 1.1,
+                color: 'var(--cream)', background: 'var(--coral-400)',
+                padding: '9px 20px 10px', borderRadius: 'var(--radius-sm)',
+                transform: 'rotate(-2.5deg)', transformOrigin: 'left center',
+                boxShadow: 'var(--shadow-md)',
+              }}>In one subscription</span>
+            </p>
+            <p style={{ fontSize: 'var(--text-lg, 1.2rem)', lineHeight: 1.5, color: 'var(--ink-soft)', margin: '26px 0 0', maxWidth: '46ch' }}>
               Senior product, launch and growth design from one founder-led partner, before you build an in-house team. Most requests delivered within 48 hours, with only two partners at a time.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 34 }}>
