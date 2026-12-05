@@ -66,6 +66,25 @@ function CaseCard({ c }) {
   );
 }
 
+/* Big, obviously clickable tile: icon, title, one line, arrow. */
+function WorkLink({ href, external, icon, tone, title, sub }) {
+  return (
+    <a href={href} className="hx-track" {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+      style={{ display: 'flex', alignItems: 'center', gap: 16, textDecoration: 'none', color: 'var(--ink)', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)', padding: '18px 20px' }}>
+      <span style={{ width: 52, height: 52, flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: tone, border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', fontSize: 24 }}>
+        <i className={`ph-bold ${icon}`} />
+      </span>
+      <span style={{ flex: 1, minWidth: 0 }}>
+        <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, letterSpacing: '-.01em', lineHeight: 1.2 }}>{title}</span>
+        <span style={{ display: 'block', fontSize: 14, color: 'var(--ink-soft)', marginTop: 3 }}>{sub}</span>
+      </span>
+      <span className="hx-track__arrow" style={{ width: 40, height: 40, flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, background: 'var(--ink)', color: 'var(--cream)', fontSize: 18 }}>
+        <i className={`ph-bold ${external ? 'ph-arrow-up-right' : 'ph-arrow-right'}`} />
+      </span>
+    </a>
+  );
+}
+
 function SelectedWork() {
   const chapters = window.WORK_CHAPTERS || [];
   return (
@@ -76,9 +95,9 @@ function SelectedWork() {
         <div className="hx-case-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)' }}>
           {chapters.map((c) => <CaseCard key={c.n} c={c} />)}
         </div>
-        <div style={{ marginTop: 'var(--space-6)', display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <BtnH variant="ghost" size="lg" iconRight="ph-arrow-right" onClick={() => { window.location.href = '/work/'; }}>See all work</BtnH>
-          <BtnH variant="ghost" size="lg" iconRight="ph-arrow-up-right" onClick={() => window.open(PORTFOLIO_URL, '_blank', 'noopener')}>Website design portfolio</BtnH>
+        <div className="hx-track-grid" style={{ marginTop: 'var(--space-6)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-5)' }}>
+          <WorkLink href="/work/" icon="ph-app-window" tone="var(--coral-300)" title="All case studies & our products" sub="Full stories, plus Logbill and Reamly, live now" />
+          <WorkLink href={PORTFOLIO_URL} external icon="ph-browser" tone="var(--yellow-300)" title="Website design portfolio" sub="Brands, sites and landing pages in Figma" />
         </div>
       </div>
     </section>
