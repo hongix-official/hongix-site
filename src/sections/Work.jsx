@@ -147,6 +147,9 @@ function WorkShowcase({ onNav }) {
         <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', margin: '18px 0 0', maxWidth: '44rem' }}>
           Selected projects led by Gitta, Hongix's founder, across product, launch and growth for teams in Tokyo, the US and Canada. Each one starts with a business problem, not a deliverable.
         </p>
+        <a href="https://www.figma.com/proto/7Rn1FZK5whghhOnShJGn7A/Gitta-s-workspace?node-id=1318-853&viewport=-591%2C-196%2C0.07&t=mF2lSkMwVZlL5euj-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 18, fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--ink)', textDecoration: 'none' }}>
+          <span style={{ borderBottom: '2px solid var(--yellow-400)', paddingBottom: 2 }}>View the website design portfolio (Figma)</span> <span aria-hidden="true">↗</span>
+        </a>
 
         <div style={{ marginTop: 'var(--space-8)', display: 'flex', flexDirection: 'column', gap: 'clamp(72px, 10vw, 128px)' }}>
           {WORK_CHAPTERS.map((c, i) => <WorkChapter key={c.n} c={c} flip={i % 2 === 1} />)}

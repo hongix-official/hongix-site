@@ -9,6 +9,10 @@ const SHH = window.SectionHead;
 // Until then the card shows a monogram placeholder.
 const GITTA_PHOTO = '';
 
+// Website-design portfolio (Gitta's Figma prototype). Shared with Work.jsx via window.
+const PORTFOLIO_URL = 'https://www.figma.com/proto/7Rn1FZK5whghhOnShJGn7A/Gitta-s-workspace?node-id=1318-853&viewport=-591%2C-196%2C0.07&t=mF2lSkMwVZlL5euj-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1';
+window.PORTFOLIO_URL = PORTFOLIO_URL;
+
 const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '.14em', textTransform: 'uppercase' };
 
 /* Names, not logos: logos need each company's permission. Clients and past
@@ -30,7 +34,7 @@ function NameRow({ label, names }) {
 
 function ExperienceStrip() {
   return (
-    <section style={{ padding: '0 0 var(--space-8)' }}>
+    <section style={{ padding: '0 0 var(--space-7)' }}>
       <div className="hx-container">
         <div style={{ borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '22px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
           <NameRow label="Clients" names={CLIENTS} />
@@ -65,15 +69,16 @@ function CaseCard({ c }) {
 function SelectedWork() {
   const chapters = window.WORK_CHAPTERS || [];
   return (
-    <section id="work" className="hx-section" style={{ paddingTop: 'var(--space-6)' }}>
+    <section id="work" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
         <SHH eyebrow="Selected work" titleMaxw="none" maxw="56ch" title={<>Work that moved <span className="hx-serif">the business forward</span>.</>}
           sub="Real projects across product, launch and growth. Each one started with a business problem, not a deliverable." />
         <div className="hx-case-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)' }}>
           {chapters.map((c) => <CaseCard key={c.n} c={c} />)}
         </div>
-        <div style={{ marginTop: 'var(--space-6)', display: 'flex', justifyContent: 'center' }}>
-          <BtnH variant="ghost" size="lg" iconRight="ph-arrow-right" onClick={() => { window.location.href = '/work/'; }}>See all work, including our own products</BtnH>
+        <div style={{ marginTop: 'var(--space-6)', display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
+          <BtnH variant="ghost" size="lg" iconRight="ph-arrow-right" onClick={() => { window.location.href = '/work/'; }}>See all work</BtnH>
+          <BtnH variant="ghost" size="lg" iconRight="ph-arrow-up-right" onClick={() => window.open(PORTFOLIO_URL, '_blank', 'noopener')}>Website design portfolio</BtnH>
         </div>
       </div>
     </section>
@@ -89,7 +94,7 @@ const BACKGROUND = [
 
 function MeetGitta({ onNav }) {
   return (
-    <section id="about" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
+    <section id="about" className="hx-section">
       <div className="hx-container">
         <div className="hx-about-grid" style={{ display: 'grid', gridTemplateColumns: '.8fr 1.2fr', gap: 'var(--space-8)', alignItems: 'center' }}>
           <div style={{ position: 'relative', maxWidth: 420, width: '100%', justifySelf: 'center' }}>
@@ -138,7 +143,7 @@ function MeetGitta({ onNav }) {
 
 function Teardown({ onNav }) {
   return (
-    <section id="teardown" className="hx-section">
+    <section id="teardown" className="hx-section" style={{ background: 'var(--ink)' }}>
       <div className="hx-container">
         <div className="hx-about-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 'var(--space-8)', alignItems: 'center', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-lg)', padding: 'var(--space-8)' }}>
           <div>
