@@ -105,9 +105,9 @@ function PartnerCard({ onNav }) {
 /* Slim first rung: the free teardown, spanning both cards. */
 function TeardownRow({ onNav }) {
   return (
-    <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '20px 26px' }}>
+    <div className="hx-td-row" style={{ gridColumn: '1 / -1', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '20px 26px' }}>
       <span style={{ flex: 'none', width: 46, height: 46, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--yellow-300)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', fontSize: 22 }}><i className="ph-bold ph-video-camera" /></span>
-      <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+      <div style={{ minWidth: 0 }}>
         <div style={{ marginBottom: 6 }}><StepLabel n="1" text="Free" /></div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <h3 className="hx-price__name" style={{ margin: 0 }}>Free design teardown</h3>
@@ -115,7 +115,7 @@ function TeardownRow({ onNav }) {
         </div>
         <p style={{ margin: '4px 0 0', fontSize: 14.5, color: 'var(--ink-soft)' }}>A 5 to 10 minute video on the three things holding your site or product back, and how to fix them.</p>
       </div>
-      <Btn4 variant="ghost" size="md" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</Btn4>
+      <div className="hx-td-row__cta"><Btn4 variant="ghost" size="md" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</Btn4></div>
     </div>
   );
 }
