@@ -9,7 +9,21 @@ const SH4 = window.SectionHead;
 /* Shared eyebrow above each price — a full-width row so the big number below it
    lands on the same baseline across the Sprint and Partner cards. */
 const PRICE_EYEBROW = { width: '100%', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
-const DESC_MINH = 66; // reserve ~3 lines so both card descriptions align
+const DESC_MINH = 66;
+
+/* Step label above each rung, so the three options read as an optional sequence
+   (teardown → pilot → partner) without turning the section into anything but pricing. */
+function StepLabel({ n, text, extra }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, flexWrap: 'wrap', width: '100%' }}>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' }}>
+        <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 22, height: 22, borderRadius: '50%', background: 'var(--ink)', color: 'var(--cream)', fontSize: 11, letterSpacing: 0 }}>{n}</span>
+        Step {n} · {text}
+      </span>
+      {extra}
+    </div>
+  );
+} // reserve ~3 lines so both card descriptions align
 
 const SPRINT_FEATURES = [
   'One landing page, product flow, or pitch deck',
@@ -22,6 +36,7 @@ const SPRINT_FEATURES = [
 function SprintCard({ onNav }) {
   return (
     <div className="hx-price">
+      <StepLabel n="2" text="One week" />
       <Badge4 tone="coral" dot>Best for first-time clients</Badge4>
       <div>
         <h3 className="hx-price__name">1-Week Pilot</h3>
@@ -63,6 +78,7 @@ const PARTNER_FEATURES = [
 function PartnerCard({ onNav }) {
   return (
     <div className="hx-price hx-price--feature">
+      <StepLabel n="3" text="Ongoing" extra={<span style={{ fontSize: 13, fontWeight: 600, color: 'var(--ink)' }}>Already sure? Start here.</span>} />
       <Badge4 tone="ink" dot>Founding Partner · 2 spots</Badge4>
       <div>
         <h3 className="hx-price__name">Hongix Partner</h3>
@@ -92,6 +108,7 @@ function TeardownRow({ onNav }) {
     <div style={{ gridColumn: '1 / -1', display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '20px 26px' }}>
       <span style={{ flex: 'none', width: 46, height: 46, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--yellow-300)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', fontSize: 22 }}><i className="ph-bold ph-video-camera" /></span>
       <div style={{ flex: '1 1 200px', minWidth: 0 }}>
+        <div style={{ marginBottom: 6 }}><StepLabel n="1" text="Free" /></div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <h3 className="hx-price__name" style={{ margin: 0 }}>Free design teardown</h3>
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: 'var(--ink-soft)' }}>$0 · no call needed</span>
@@ -107,12 +124,14 @@ function Pricing({ refEl, onNav }) {
   return (
     <section id="pricing" ref={refEl} className="hx-section">
       <div className="hx-container">
-        <SH4 align="center" eyebrow="Pricing" title={<>Three ways to <span className="hx-serif">start</span>.</>}
-          maxw="none" sub="Start with a free teardown, try a one-week pilot, or bring on a dedicated design partner for ongoing product, launch, and growth." />
-        <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)', maxWidth: 980, margin: '0 auto', alignItems: 'stretch' }}>
+        <SH4 align="center" eyebrow="Pricing" title={<>Start small, <span className="hx-serif">then go further</span>.</>}
+          maxw="none" sub="Three steps, each one optional. Move on only when the work has earned it." />
+        <div className="hx-price-grid" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)', maxWidth: 980, margin: '0 auto', alignItems: 'stretch' }}>
           <TeardownRow onNav={onNav} />
           <SprintCard onNav={onNav} />
           <PartnerCard onNav={onNav} />
+          {/* Desktop-only arrow between step 2 and step 3. */}
+          <span className="hx-price-arrow" aria-hidden="true"><i className="ph-bold ph-arrow-right" /></span>
         </div>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 560 }}>
           Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. After six months, founding partners move to the standard $2,999 rate or a custom agreement.

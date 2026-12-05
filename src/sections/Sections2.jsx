@@ -104,33 +104,36 @@ function FigmaCanvas() {
 
 
 function Steps({ refEl }) {
+  /* How the partnership runs day to day. One grid: on desktop the three steps sit in a row
+     with the board and the Figma file below; on mobile each visual follows its step
+     (step 1 → board → step 2 → Figma → step 3) via the order classes in index.html. */
+  const fig = { margin: 0, display: 'flex', flexDirection: 'column', gap: 12 };
+  const cap = { fontSize: 14, color: 'var(--ink-soft)', textAlign: 'center' };
+  const capStep = { fontFamily: 'var(--font-mono)', fontSize: 11.5, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-faint)', marginRight: 8 };
   return (
     <section id="how" ref={refEl} className="hx-section">
       <div className="hx-container">
-        <SectionHead align="center" eyebrow="How it works" title={<>Start small, <span className="hx-serif">then go further</span>.</>}
-          titleMaxw="none" maxw="none" sub="Three simple steps, each one optional. Move on only when the work has earned it." />
-        <div className="hx-steps-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)' }}>
-          <StepCard step="1" icon="ph-video-camera" iconTone="yellow" title="Free teardown">
-            Send your website or product. Get a short video on the three things holding it back, and how to fix them. No call, no obligation.
+        <SectionHead align="center" eyebrow="How it works" title={<>Request, review, <span className="hx-serif">ship</span>.</>}
+          titleMaxw="none" maxw="none" sub="No meetings required. Everything happens on your board and in a shared Figma file." />
+        <div className="hx-how">
+          <StepCard className="hx-how__s1" step="1" icon="ph-kanban" iconTone="sky" title="Add a request">
+            Queue unlimited requests on your board, with all the context you want: briefs, links, Loom videos.
           </StepCard>
-          <StepCard step="2" icon="ph-paint-brush-broad" iconTone="coral" title="1-Week Pilot">
-            One clear goal, one week of senior work: a landing page, a product flow, or a pitch deck. $499, fully credited if you continue.
+          <StepCard className="hx-how__s2" step="2" icon="ph-figma-logo" iconTone="coral" title="Watch it take shape">
+            One active request at a time, designed in a shared Figma file you can open anytime. No meetings required.
           </StepCard>
-          <StepCard step="3" icon="ph-kanban" iconTone="sky" title="Ongoing partnership">
-            Queue unlimited requests on your board, with all the context you want: briefs, links, Loom videos. No meetings required. One active request at a time, delivered in 48 hours on average, with revisions built in. Pause or cancel anytime.
+          <StepCard className="hx-how__s3" step="3" icon="ph-rocket-launch" iconTone="yellow" title="Review and ship">
+            Delivered in 48 hours on average, with revisions built in. Pause or cancel anytime.
           </StepCard>
-        </div>
-        {/* What the partnership looks like: the request board and the shared Figma file. */}
-        <div className="hx-how-visual" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 'var(--space-5)', marginTop: 'var(--space-6)' }}>
-          <figure style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <figure className="hx-how__v1" style={fig}>
             <KanbanArt />
-            <figcaption style={{ fontSize: 14, color: 'var(--ink-soft)', textAlign: 'center' }}>Your board: one request at a time, crafted step by step.</figcaption>
+            <figcaption style={cap}><span style={capStep}>Step 1</span>Your board: one request at a time, crafted step by step.</figcaption>
           </figure>
-          <figure style={{ margin: 0, display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div style={{ position: 'relative', minHeight: 430, height: '100%', background: 'var(--grad-sky)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
+          <figure className="hx-how__v2" style={fig}>
+            <div className="hx-how__figma" style={{ position: 'relative', minHeight: 430, height: '100%', background: 'var(--grad-sky)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
               <FigmaCanvas />
             </div>
-            <figcaption style={{ fontSize: 14, color: 'var(--ink-soft)', textAlign: 'center' }}>Work in Figma together. Watch it take shape, no meetings required.</figcaption>
+            <figcaption style={cap}><span style={capStep}>Step 2</span>Work in Figma together. Watch it take shape, no meetings required.</figcaption>
           </figure>
         </div>
       </div>

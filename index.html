@@ -61,13 +61,24 @@
   @media (max-width: 900px) {
     .hx-hide-md { display: none !important; }
     .hx-hero-grid, .hx-about-grid, .hx-book-grid, .hx-foot-grid { grid-template-columns: 1fr !important; }
-    .hx-steps-grid, .hx-work-grid, .hx-why-grid, .hx-price-grid, .hx-trust-grid, .hx-portfolio, .hx-svc-grid, .hx-how-visual { grid-template-columns: 1fr !important; }
+    .hx-steps-grid, .hx-work-grid, .hx-why-grid, .hx-price-grid, .hx-trust-grid, .hx-portfolio, .hx-svc-grid { grid-template-columns: 1fr !important; }
     /* Book-a-call: on mobile, detach the calendar from the gradient box so it gets full width */
     .hx-book-card { background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; gap: var(--space-5) !important; }
     .hx-book-embed { box-shadow: var(--shadow-lg) !important; }
   }
   /* Homepage: case cards, founder background, mobile menu */
   /* "Brands and teams I've designed for" index grid (Home.jsx) */
+  .hx-price-arrow { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); border: var(--bw) solid var(--line); box-shadow: var(--shadow-sm); font-size: 18px; color: var(--ink); }
+  @media (max-width: 900px) { .hx-price-arrow { display: none; } }
+  /* How it works: 3 steps in a row, board + Figma below; interleaved on mobile. */
+  .hx-how { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); }
+  .hx-how > .hx-how__s1, .hx-how > .hx-how__s2, .hx-how > .hx-how__s3 { grid-column: span 2; }
+  .hx-how > .hx-how__v1, .hx-how > .hx-how__v2 { grid-column: span 3; margin-top: var(--space-3) !important; }
+  @media (max-width: 900px) {
+    .hx-how { display: flex; flex-direction: column; }
+    .hx-how__s1 { order: 1; } .hx-how__v1 { order: 2; margin-top: 0 !important; } .hx-how__s2 { order: 3; } .hx-how__v2 { order: 4; margin-top: 0 !important; } .hx-how__s3 { order: 5; }
+    .hx-how__figma { min-height: 340px !important; }
+  }
   .hx-ww-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: var(--bw) solid var(--line); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); }
   .hx-ww { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; background: var(--paper); color: var(--ink); text-decoration: none; min-height: 150px; transition: background var(--dur-base, .2s) var(--ease-out, ease); }
   .hx-ww__bar { position: absolute; left: 0; top: 0; height: 4px; width: 36px; background: var(--ww-tone); transition: width .45s var(--ease-out, ease); }
