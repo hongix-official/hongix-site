@@ -70,6 +70,25 @@
   /* "Brands and teams I've designed for" index grid (Home.jsx) */
   .hx-price-arrow { position: absolute; left: 50%; top: 58%; transform: translate(-50%, -50%); z-index: 2; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); border: var(--bw) solid var(--line); box-shadow: var(--shadow-sm); font-size: 18px; color: var(--ink); }
   @media (max-width: 900px) { .hx-price-arrow { display: none; } }
+  /* Teardown mock: a playing Loom-style review. Static (reduced motion) = both rings drawn. */
+  @media (max-width: 480px) { .td-screen { padding: 7% 8% 0 22% !important; gap: 5px !important; } }
+  @media (max-width: 480px) and (prefers-reduced-motion: no-preference) { .td-cursor { animation-name: td-cursor-sm !important; } }
+  @keyframes td-cursor-sm { 0% { left: 80%; top: 70%; } 12% { left: 74%; top: 14%; } 30% { left: 26%; top: 20%; } 42%, 56% { left: 38%; top: 48%; } 66% { left: 44%; top: 54%; } 92%, 100% { left: 80%; top: 70%; } }
+  .td-issue { border-radius: 6px; margin: 0 -6px; padding: 2px 6px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .td-cursor { animation: td-cursor 7s ease-in-out infinite; }
+    .td-ring--1 { animation: td-ring1 7s ease-in-out infinite; }
+    .td-ring--2 { animation: td-ring2 7s ease-in-out infinite; }
+    .td-progress { animation: td-progress 7s linear infinite; }
+    .td-issue--1 { animation: td-issue1 7s ease-in-out infinite; }
+    .td-issue--3 { animation: td-issue3 7s ease-in-out infinite; }
+  }
+  @keyframes td-cursor { 0% { left: 80%; top: 70%; } 12% { left: 70%; top: 17%; } 30% { left: 16%; top: 23%; } 42%, 56% { left: 27%; top: 41%; } 66% { left: 34%; top: 47%; } 92%, 100% { left: 80%; top: 70%; } }
+  @keyframes td-ring1 { 0%, 12% { clip-path: inset(0 0 0 100%); opacity: 1; } 30%, 86% { clip-path: inset(0 0 0 0); opacity: 1; } 94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+  @keyframes td-ring2 { 0%, 44% { clip-path: inset(0 100% 0 0); opacity: 1; } 58%, 86% { clip-path: inset(0 0 0 0); opacity: 1; } 94%, 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+  @keyframes td-progress { from { width: 0%; } to { width: 100%; } }
+  @keyframes td-issue1 { 0%, 14% { background: transparent; } 20%, 86% { background: rgba(255, 99, 72, .12); } 94%, 100% { background: transparent; } }
+  @keyframes td-issue3 { 0%, 46% { background: transparent; } 52%, 86% { background: rgba(255, 99, 72, .12); } 94%, 100% { background: transparent; } }
   /* How it works: 3 steps in a row, board + Figma below; interleaved on mobile. */
   .hx-how { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5); }
   .hx-how > .hx-how__s1, .hx-how > .hx-how__s2, .hx-how > .hx-how__s3 { grid-column: span 2; }
