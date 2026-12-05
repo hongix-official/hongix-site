@@ -7,7 +7,7 @@ const SHH = window.SectionHead;
 
 // Drop a photo at public/assets/gitta.jpg and set this to '/assets/gitta.jpg'.
 // Until then the card shows a monogram placeholder.
-const GITTA_PHOTO = '';
+const GITTA_PHOTO = '/assets/people/gitta.jpg';
 
 // Website-design portfolio (Gitta's Figma prototype). Shared with Work.jsx via window.
 const PORTFOLIO_URL = 'https://www.figma.com/proto/7Rn1FZK5whghhOnShJGn7A/Gitta-s-workspace?node-id=1318-853&viewport=-591%2C-196%2C0.07&t=mF2lSkMwVZlL5euj-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1';
@@ -141,7 +141,7 @@ function MeetGitta({ onNav }) {
           <div style={{ position: 'relative', maxWidth: 420, width: '100%', justifySelf: 'center' }}>
             <div style={{ aspectRatio: '4 / 5', borderRadius: 'var(--radius-xl)', border: 'var(--bw) solid var(--line)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden', background: 'var(--grad-sunrise)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               {GITTA_PHOTO
-                ? <img src={GITTA_PHOTO} alt="Gitta Ayu Putri, founder of Hongix" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                ? <img src={GITTA_PHOTO} alt="Gitta Ayu Putri, founder of Hongix" width="1000" height="1000" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 35%', display: 'block' }} />
                 : <span aria-hidden="true" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 120, letterSpacing: '-.06em', color: 'rgba(255,251,241,.92)' }}>GP</span>}
             </div>
             <div style={{ position: 'absolute', left: 18, bottom: 18, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-md)', padding: '10px 14px' }}>
