@@ -154,7 +154,7 @@ const FAQS = [
   ["How does the queue work, and how fast will I get designs?",
    "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. On average, most requests are delivered within 48 hours. Larger builds like a full website are split into milestones, so you keep getting new work every 48 hours or so."],
   ["Do you take small one-off projects?",
-   "Yes. Most single requests fit the 1-Week Pilot. For anything smaller, book a call and we'll scope it."],
+   "Yes. Most single requests fit the 1-Week Pilot. For anything smaller, email hello@hongix.com with a short brief and you'll get a quote, no call needed. If you'd rather talk it through, book a call."],
   ["Do you charge hourly?",
    "No. Flat monthly rate, or a flat pilot fee. No timesheets."],
   ["How exactly does the pause feature work?",

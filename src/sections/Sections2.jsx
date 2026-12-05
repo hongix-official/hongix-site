@@ -96,8 +96,8 @@ function FigmaCanvas() {
         </div>
       </div>
       {/* multiplayer cursors */}
-      <Cursor cls="fig-cur1" name="Gitta" tone="var(--coral-400)" pos={{ left: '12%', top: '50%' }} />
-      <Cursor cls="fig-cur2" name="You" tone="var(--lilac-400)" pos={{ left: '64%', top: '14%' }} />
+      <Cursor cls="fig-cur1" name="Gitta" tone="var(--coral-400)" pos={{ left: '30%', top: '62%' }} />
+      <Cursor cls="fig-cur2" name="You" tone="var(--lilac-400)" pos={{ left: '56%', top: '34%' }} />
     </div>
   );
 }
@@ -157,7 +157,6 @@ function Steps({ refEl }) {
   /* How the partnership runs day to day: three columns, each step paired with its own
      animation (visual on top, step card below). Stacks to one column under 1000px. */
   const fig = { margin: 0, display: 'flex', flexDirection: 'column', gap: 12 };
-  const cap = { fontSize: 14, color: 'var(--ink-soft)', textAlign: 'center', minHeight: 42 };
   const panel = { position: 'relative', minHeight: 430, height: '100%', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' };
   return (
     <section id="how" ref={refEl} className="hx-section">
@@ -168,7 +167,6 @@ function Steps({ refEl }) {
           <div className="hx-how__col">
             <figure style={fig}>
               <KanbanArt />
-              <figcaption style={cap}>Your board: one request at a time, crafted step by step.</figcaption>
             </figure>
             <StepCard step="1" icon="ph-kanban" iconTone="sky" title="Add a request">
               Queue unlimited requests on your board, with all the context you want: briefs, links, Loom videos.
@@ -179,7 +177,6 @@ function Steps({ refEl }) {
               <div className="hx-how__figma" style={{ ...panel, background: 'var(--grad-sky)' }}>
                 <FigmaCanvas />
               </div>
-              <figcaption style={cap}>Work in Figma together. Watch it take shape, no meetings required.</figcaption>
             </figure>
             <StepCard step="2" icon="ph-figma-logo" iconTone="coral" title="Watch it take shape">
               One active request at a time, designed in a shared Figma file you can open anytime. No meetings required.
@@ -188,7 +185,6 @@ function Steps({ refEl }) {
           <div className="hx-how__col">
             <figure style={fig}>
               <DeliveredArt />
-              <figcaption style={cap}>Review, approve, ship. Revisions built in.</figcaption>
             </figure>
             <StepCard step="3" icon="ph-rocket-launch" iconTone="yellow" title="Review and ship">
               Delivered in 48 hours on average, with revisions built in. Pause or cancel anytime.
@@ -223,7 +219,7 @@ function Services({ refEl }) {
       <div className="hx-container">
         <SectionHead size="sm" eyebrow="Services" titleMaxw="none" maxw="none" title={<>What you can drop in your <span className="hx-serif">queue</span>.</>}
           sub="One subscription covers the full range of creative work your brand needs." />
-        <div className="hx-svc-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-6)' }}>
+        <div className="hx-svc-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--space-6)' }}>
           {SERVICE_GROUPS.map(([group, gic, tone, items], i) => (
             <div key={i}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>

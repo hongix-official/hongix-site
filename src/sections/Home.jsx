@@ -19,6 +19,9 @@ const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, le
    employers are labelled separately so nothing implies a client relationship
    that didn't exist. Each entry can later carry a `quote` ({ text, by }) —
    it renders at the bottom of that company's tile. */
+// Current senior public-sector role: shown without naming the employer (kept private on purpose).
+const WORKED_NOW = { name: 'A Canadian municipality', kind: 'Public sector · Now', what: 'Senior lead for visual brand governance: campaigns, guidelines and external agencies', tone: 'var(--ink)', wide: true };
+
 const WORKED_WITH = [
   { name: 'Swedish Door Co.', kind: 'Client', what: 'Story-led campaign videos', tone: 'var(--coral-400)', href: '/blog/swedish-door-storytelling-campaign/' },
   { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & motion', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
@@ -31,10 +34,10 @@ const WORKED_WITH = [
 function WorkedTile({ w, i }) {
   const Tag = w.href ? 'a' : 'div';
   return (
-    <Tag {...(w.href ? { href: w.href } : {})} className={'hx-ww' + (w.href ? ' hx-ww--link' : '')} style={{ '--ww-tone': w.tone }}>
+    <Tag {...(w.href ? { href: w.href } : {})} className={'hx-ww' + (w.href ? ' hx-ww--link' : '') + (w.wide ? ' hx-ww--wide' : '')} style={{ '--ww-tone': w.tone }}>
       <span className="hx-ww__bar" aria-hidden="true" />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-        <span className="hx-ww__num" style={{ ...MONO, fontSize: 10.5, color: 'var(--ink-faint)' }}>{String(i + 1).padStart(2, '0')}</span>
+        <span className="hx-ww__num" style={{ ...MONO, fontSize: 10.5, color: 'var(--ink-faint)' }}>{w.wide ? 'Today' : String(i + 1).padStart(2, '0')}</span>
         <span className="hx-ww__kind" style={{ ...MONO, fontSize: 10, letterSpacing: '.12em' }}>{w.kind}</span>
       </div>
       <div className="hx-ww__name">{w.name}</div>
@@ -57,10 +60,11 @@ function ExperienceStrip() {
           <h2 style={{ fontSize: 'clamp(1.5rem, 1.1rem + 1.2vw, 2rem)', margin: 0, letterSpacing: '-.02em', lineHeight: 1.15 }}>
             Brands and teams I've <span className="hx-serif">designed for</span>
           </h2>
-          <span style={{ ...MONO, color: 'var(--ink-faint)' }}>Clients · In-house · 8+ years</span>
+          <span style={{ ...MONO, color: 'var(--ink-faint)' }}>Clients · In-house · Public sector · 8+ years</span>
         </div>
         <div className="hx-ww-grid">
           {WORKED_WITH.map((w, i) => <WorkedTile key={w.name} w={w} i={i} />)}
+          <WorkedTile w={WORKED_NOW} i={-1} />
         </div>
       </div>
     </section>

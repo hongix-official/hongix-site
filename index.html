@@ -105,6 +105,10 @@
   .hx-ww__name { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 1rem + .9vw, 1.7rem); letter-spacing: -.03em; line-height: 1.05; margin-top: 10px; }
   .hx-ww__what { font-size: 17px; color: var(--ink-soft); line-height: 1.3; }
   .hx-ww__more { margin-top: auto; padding-top: 8px; font-family: var(--font-display); font-weight: 700; font-size: 14px; opacity: .55; transition: opacity .2s, transform .2s; }
+  .hx-ww--wide { grid-column: 1 / -1; min-height: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 28px; }
+  .hx-ww--wide > div:first-of-type { grid-column: 1 / -1; }
+  .hx-ww--wide .hx-ww__name { margin-top: 2px; }
+  @media (max-width: 640px) { .hx-ww--wide { display: flex; align-items: stretch; } }
   .hx-ww:hover .hx-ww__bar { width: 100%; }
   .hx-ww--link:hover { background: var(--cream); }
   .hx-ww--link:hover .hx-ww__more { opacity: 1; transform: translateX(3px); }
@@ -131,7 +135,14 @@
   }
   @media (max-width: 560px) { .hx-hide-sm { display: none !important; } }
   /* Header: drop the secondary CTA on narrow phones so the pill never overflows */
-  @media (max-width: 640px) { .hx-hide-hdrcta { display: none !important; } }
+  @media (min-width: 901px) and (max-width: 1100px) { .hx-svc-items { grid-template-columns: minmax(0, 1fr) !important; } }
+  @media (max-width: 640px), (min-width: 901px) and (max-width: 1000px) { .hx-hide-hdrcta { display: none !important; } }
+  /* 901–1140px: full nav + both header buttons don't fit; tighten spacing and drop the phone icon. */
+  @media (min-width: 901px) and (max-width: 1140px) {
+    .hx-hdr nav.hx-hide-md { gap: 0 !important; margin-left: 0 !important; }
+    .hx-hdr nav.hx-hide-md a { padding-left: 10px !important; padding-right: 10px !important; }
+    .hx-hdr .hx-hide-hdrcta i, .hx-hdr-cta i { display: none !important; }
+  }
 
   /* Hero sub-headline stamp — "stamped down" wobble on load; always visible (transform-only, no fade) */
   @media (prefers-reduced-motion: no-preference) {
@@ -239,8 +250,8 @@
   @keyframes fig-el1 { 0%, 6% { opacity: 0; transform: translateY(8px); } 14%, 88% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; transform: translateY(8px); } }
   @keyframes fig-el2 { 0%, 24% { opacity: 0; transform: translateY(8px); } 32%, 88% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; transform: translateY(8px); } }
   @keyframes fig-el3 { 0%, 44% { opacity: 0; transform: translateY(8px); } 52%, 88% { opacity: 1; transform: translateY(0); } 96%, 100% { opacity: 0; transform: translateY(8px); } }
-  @keyframes fig-cur1 { 0%, 100% { left: 10%; top: 50%; } 25% { left: 46%; top: 17%; } 50% { left: 66%; top: 36%; } 75% { left: 30%; top: 60%; } }
-  @keyframes fig-cur2 { 0%, 100% { left: 64%; top: 12%; } 33% { left: 20%; top: 30%; } 66% { left: 60%; top: 58%; } }
+  @keyframes fig-cur1 { 0%, 100% { left: 22%; top: 56%; } 25% { left: 44%; top: 34%; } 50% { left: 58%; top: 48%; } 75% { left: 30%; top: 62%; } }
+  @keyframes fig-cur2 { 0%, 100% { left: 58%; top: 32%; } 33% { left: 24%; top: 40%; } 66% { left: 52%; top: 60%; } }
   /* How it works step 3 — delivered, resolved, approved, shipped (reduced motion = finished state). */
   @media (prefers-reduced-motion: no-preference) {
     .dl-badge    { animation: dl-badge 6.5s ease-in-out infinite; }
