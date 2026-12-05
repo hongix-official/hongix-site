@@ -127,7 +127,6 @@
   }
   @media (max-width: 640px) { .hx-bg-grid { grid-template-columns: 1fr !important; } }
   @media (max-width: 900px) { .hx-price-grid, .hx-case-grid, .hx-track-grid { grid-template-columns: minmax(0, 1fr) !important; } }
-  @media (max-width: 480px) { .hx-svc-items { grid-template-columns: 1fr !important; } }
   @media (max-width: 380px) { .hx-hdr img { height: 28px !important; } .hx-hdr .hx-btn { padding-left: 12px !important; padding-right: 12px !important; } }
   @media (max-width: 560px) {
     .hx-hdr { padding-left: 10px !important; padding-right: 10px !important; }
@@ -138,8 +137,6 @@
   @media (min-width: 901px) and (max-width: 980px) { .hx-price__desc { min-height: 88px !important; } }
   /* Small phones: tighten the header pill so logo + CTA + menu always fit. */
   @media (max-width: 420px) { .hx-hdr .hx-container > div { gap: 10px !important; } }
-  /* Services: three groups get narrow at 901–1100px, so their tags go one per row. */
-  @media (min-width: 901px) and (max-width: 1100px) { .hx-svc-items { grid-template-columns: minmax(0, 1fr) !important; } }
   /* Header: drop the secondary CTA on narrow phones so the pill never overflows */
   @media (max-width: 640px) { .hx-hide-hdrcta { display: none !important; } }
   /* 901–1140px: full nav + both header buttons don't fit; tighten spacing and drop the phone icon. */

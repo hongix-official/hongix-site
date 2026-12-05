@@ -12,7 +12,7 @@ import './sections/Home.jsx';
 import { WaitlistModal } from './waitlist.jsx';
 
 const {
-  Header, Hero, Steps, Services, Audience, WhyHongix, Pricing, Faq, BookCall, Footer, WorkShowcase,
+  Header, Hero, Steps, Services, WhyHongix, Pricing, Faq, BookCall, Footer, WorkShowcase,
   ExperienceStrip, SelectedWork, MeetGitta, Teardown,
 } = window;
 
@@ -47,7 +47,7 @@ function App() {
     <React.Fragment>
       <Header onNav={onNav} />
       <main>
-        {/* Order: promise → proof → person → free first step → how → fit → pricing.
+        {/* Order: promise → proof → person → free first step → how → what (with who it's for) → why it's safe → pricing.
             TrustBar (stats) and Testimonials stay off until there are real numbers and quotes. */}
         <Hero onNav={onNav} />
         <ExperienceStrip />
@@ -55,9 +55,8 @@ function App() {
         <MeetGitta onNav={onNav} />
         <Teardown onNav={onNav} />
         <Steps />
-        <WhyHongix />
-        <Audience />
         <Services />
+        <WhyHongix />
         <Pricing onNav={onNav} />
         <Faq />
         <BookCall onNav={onNav} />

@@ -160,7 +160,7 @@ const FAQS = [
   ["How exactly does the pause feature work?",
    "Subscriptions run on a 31-day cycle. If you use 20 days and don't need more work that month, you can pause. The remaining 11 days are banked for up to 90 days. Give us five business days' notice when you're ready to restart."],
   ["Are there any creative services you do not cover?",
-   "To keep speed and quality high, Hongix stays focused on core design. That means no 3D modeling, heavy document typesetting, complex custom app architecture, or non-design work like copywriting, strategy, and SEO research."],
+   "To keep speed and quality high, Hongix stays focused on core design. That means no 3D modeling, heavy document typesetting, complex custom app architecture, or non-design work like copywriting, standalone business strategy, and SEO research."],
   ["Is website development included?",
    "Yes, for most sites. Gitta designs and builds marketing sites and landing pages in Framer or Webflow as part of your plan. What decides extra cost is complexity, not the platform: custom code or plugins, third-party integrations, site migrations, e-commerce or complex CMS architecture are scoped separately. You get a fixed quote before any work starts, so there are never surprise charges."],
   ["Do you offer refunds?",

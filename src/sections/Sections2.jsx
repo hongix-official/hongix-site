@@ -196,18 +196,19 @@ function Steps({ refEl }) {
   );
 }
 
-/* Services grouped around startup outcomes, not a flat checklist. */
+/* Services grouped around startup outcomes, not a flat checklist. Each group names who it is for
+   (the former Audience personas). */
 const SERVICE_GROUPS = [
-  ['Product', 'ph-cube', 'var(--sky-300)', [
+  ['Product', 'ph-cube', 'var(--sky-300)', 'For teams that need senior hands, not more headcount.', [
     ['ph-app-window', 'SaaS UI'], ['ph-device-mobile', 'Mobile apps'], ['ph-chart-line', 'Dashboards'],
     ['ph-cursor-click', 'UX improvements'], ['ph-flow-arrow', 'User flows'], ['ph-squares-four', 'Design systems'],
   ]],
-  ['Launch', 'ph-rocket-launch', 'var(--yellow-300)', [
+  ['Launch', 'ph-rocket-launch', 'var(--yellow-300)', 'For founders getting off the ground, with a pitch and a site that match the vision.', [
     ['ph-browser', 'Landing pages'], ['ph-globe', 'Marketing websites'],
     ['ph-flag', 'Product launches'], ['ph-pen-nib', 'Brand identity'],
     ['ph-film-strip', 'Video editing'], ['ph-video', 'Motion & video'],
   ]],
-  ['Growth', 'ph-trend-up', 'var(--coral-300)', [
+  ['Growth', 'ph-trend-up', 'var(--coral-300)', 'For startups pushing for growth, with pages and campaigns built to convert.', [
     ['ph-megaphone', 'Campaign assets'], ['ph-palette', 'Marketing design'], ['ph-file-text', 'Sales collateral'],
     ['ph-cards', 'Presentation design'], ['ph-instagram-logo', 'Social assets'],
   ]],
@@ -218,16 +219,17 @@ function Services({ refEl }) {
     <section id="services" ref={refEl} className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
         <SectionHead size="sm" eyebrow="Services" titleMaxw="none" maxw="none" title={<>What you can drop in your <span className="hx-serif">queue</span>.</>}
-          sub="One subscription covers the full range of creative work your brand needs." />
-        <div className="hx-svc-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: 'var(--space-6)' }}>
-          {SERVICE_GROUPS.map(([group, gic, tone, items], i) => (
+          sub="One subscription, built for wherever your startup is right now." />
+        <div className="hx-svc-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-6)' }}>
+          {SERVICE_GROUPS.map(([group, gic, tone, forWho, items], i) => (
             <div key={i}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                 <span style={{ width: 40, height: 40, flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: tone, border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-xs)', fontSize: 20 }}><i className={`ph-bold ${gic}`} /></span>
                 <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, letterSpacing: '-.02em' }}>{group}</span>
               </div>
-              <div className="hx-svc-items" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: 10 }}>
-                {items.map(([ic, l], j) => <Tag key={j} icon={ic} style={{ width: '100%' }}>{l}</Tag>)}
+              <p style={{ fontSize: 14.5, lineHeight: 1.5, color: 'var(--ink-soft)', margin: '-4px 0 16px', maxWidth: '36ch' }}>{forWho}</p>
+              <div className="hx-svc-items" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                {items.map(([ic, l], j) => <Tag key={j} icon={ic}>{l}</Tag>)}
               </div>
             </div>
           ))}
