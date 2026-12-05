@@ -17,28 +17,50 @@ const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, le
 
 /* Names, not logos: logos need each company's permission. Clients and past
    employers are labelled separately so nothing implies a client relationship
-   that didn't exist. Swap in logo files once approved. */
-const CLIENTS = ['Swedish Door Co.', 'U7 Solutions', 'Honey Badger Labs', 'Creaba'];
-const EMPLOYERS = ['Nokia', 'beepnow Systems (Tokyo)'];
+   that didn't exist. Each entry can later carry a `quote` ({ text, by }) —
+   it renders at the bottom of that company's tile. */
+const WORKED_WITH = [
+  { name: 'Swedish Door Co.', kind: 'Client', what: 'Story-led campaign videos', tone: 'var(--coral-400)', href: '/blog/swedish-door-storytelling-campaign/' },
+  { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & motion', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
+  { name: 'U7 Solutions', kind: 'Client', what: 'Campaigns & websites', tone: 'var(--mint-400)' },
+  { name: 'Creaba', kind: 'Client', what: 'A brand character, Mokumo', tone: 'var(--lilac-400)' },
+  { name: 'Nokia', kind: 'In-house', what: 'UX research', tone: 'var(--sky-400)' },
+  { name: 'beepnow Systems', kind: 'In-house', what: 'Product UI · Tokyo', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
+];
 
-function NameRow({ label, names }) {
+function WorkedTile({ w, i }) {
+  const Tag = w.href ? 'a' : 'div';
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '10px 32px', flexWrap: 'wrap', justifyContent: 'center' }}>
-      <span style={{ ...MONO, color: 'var(--ink-faint)', minWidth: 120, textAlign: 'center' }}>{label}</span>
-      {names.map((n) => (
-        <span key={n} style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 19, letterSpacing: '-.02em', color: 'var(--ink-soft)', opacity: .82, whiteSpace: 'nowrap' }}>{n}</span>
-      ))}
-    </div>
+    <Tag {...(w.href ? { href: w.href } : {})} className={'hx-ww' + (w.href ? ' hx-ww--link' : '')} style={{ '--ww-tone': w.tone }}>
+      <span className="hx-ww__bar" aria-hidden="true" />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+        <span className="hx-ww__num" style={{ ...MONO, fontSize: 10.5, color: 'var(--ink-faint)' }}>{String(i + 1).padStart(2, '0')}</span>
+        <span className="hx-ww__kind" style={{ ...MONO, fontSize: 10, letterSpacing: '.12em' }}>{w.kind}</span>
+      </div>
+      <div className="hx-ww__name">{w.name}</div>
+      <div className="hx-ww__what hx-serif">{w.what}</div>
+      {w.quote && (
+        <blockquote style={{ margin: '6px 0 0', paddingTop: 12, borderTop: '1px dashed var(--line)', fontSize: 14.5, lineHeight: 1.5, color: 'var(--ink-soft)' }}>
+          “{w.quote.text}”<cite style={{ display: 'block', marginTop: 6, fontStyle: 'normal', ...MONO, fontSize: 10, color: 'var(--ink-faint)' }}>{w.quote.by}</cite>
+        </blockquote>
+      )}
+      {w.href && <span className="hx-ww__more">Case study <span aria-hidden="true">→</span></span>}
+    </Tag>
   );
 }
 
 function ExperienceStrip() {
   return (
-    <section style={{ padding: '0 0 var(--space-7)' }}>
+    <section style={{ padding: 'var(--space-5) 0 var(--space-8)' }}>
       <div className="hx-container">
-        <div style={{ borderTop: '1px solid var(--line)', borderBottom: '1px solid var(--line)', padding: '22px 0', display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <NameRow label="Clients" names={CLIENTS} />
-          <NameRow label="Previously at" names={EMPLOYERS} />
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px 24px', flexWrap: 'wrap', marginBottom: 18 }}>
+          <h2 style={{ fontSize: 'clamp(1.5rem, 1.1rem + 1.2vw, 2rem)', margin: 0, letterSpacing: '-.02em', lineHeight: 1.15 }}>
+            Brands and teams I've <span className="hx-serif">designed for</span>
+          </h2>
+          <span style={{ ...MONO, color: 'var(--ink-faint)' }}>Clients · In-house · 8+ years</span>
+        </div>
+        <div className="hx-ww-grid">
+          {WORKED_WITH.map((w, i) => <WorkedTile key={w.name} w={w} i={i} />)}
         </div>
       </div>
     </section>

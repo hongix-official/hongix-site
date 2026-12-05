@@ -67,6 +67,19 @@
     .hx-book-embed { box-shadow: var(--shadow-lg) !important; }
   }
   /* Homepage: case cards, founder background, mobile menu */
+  /* "Brands and teams I've designed for" index grid (Home.jsx) */
+  .hx-ww-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: var(--bw) solid var(--line); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); }
+  .hx-ww { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; background: var(--paper); color: var(--ink); text-decoration: none; min-height: 150px; transition: background var(--dur-base, .2s) var(--ease-out, ease); }
+  .hx-ww__bar { position: absolute; left: 0; top: 0; height: 4px; width: 36px; background: var(--ww-tone); transition: width .45s var(--ease-out, ease); }
+  .hx-ww__kind { padding: 4px 8px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink-soft); background: var(--cream); }
+  .hx-ww__name { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.25rem, 1rem + .9vw, 1.7rem); letter-spacing: -.03em; line-height: 1.05; margin-top: 10px; }
+  .hx-ww__what { font-size: 17px; color: var(--ink-soft); line-height: 1.3; }
+  .hx-ww__more { margin-top: auto; padding-top: 8px; font-family: var(--font-display); font-weight: 700; font-size: 14px; opacity: .55; transition: opacity .2s, transform .2s; }
+  .hx-ww:hover .hx-ww__bar { width: 100%; }
+  .hx-ww--link:hover { background: var(--cream); }
+  .hx-ww--link:hover .hx-ww__more { opacity: 1; transform: translateX(3px); }
+  @media (max-width: 900px) { .hx-ww-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .hx-ww { padding: 18px 16px 18px; min-height: 0; } .hx-ww__what { font-size: 15px; } .hx-ww__kind { font-size: 9px !important; padding: 3px 6px; } .hx-ww__num { display: none; } }
   .hx-case-card { transition: transform var(--dur-base, .2s) var(--ease-out, ease), box-shadow var(--dur-base, .2s) var(--ease-out, ease); }
   .hx-case-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
   .hx-track { transition: transform var(--dur-base, .2s) var(--ease-out, ease), box-shadow var(--dur-base, .2s) var(--ease-out, ease); }
