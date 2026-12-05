@@ -188,7 +188,7 @@ export function WaitlistModal({ open, plan, onClose }) {
               {needsLink && (
                 <div>
                   <label htmlFor="wl-link" style={label}>Website or product link</label>
-                  <input id="wl-link" type="url" inputMode="url" value={link} onChange={(e) => setLink(e.target.value)} placeholder="acme.com" autoComplete="url" style={field} />
+                  <input id="wl-link" type="text" inputMode="url" autoCapitalize="off" spellCheck={false} value={link} onChange={(e) => setLink(e.target.value)} placeholder="acme.com" autoComplete="url" style={field} />
                 </div>
               )}
 
