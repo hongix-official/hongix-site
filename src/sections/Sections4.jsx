@@ -134,6 +134,8 @@ const FAQS = [
    "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 hours on average, revisions within the week, Figma file and Loom walkthrough included. One pilot per company. If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made."],
   ["How does the queue work, and how fast will I get designs?",
    "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. On average, most requests are delivered within 48 hours. Larger builds like a full website are split into milestones, so you keep getting new work every 48 hours or so."],
+  ["Do you take small one-off projects?",
+   "Yes. Most single requests fit the 1-Week Pilot. For anything smaller, book a call and we'll scope it."],
   ["Do you charge hourly?",
    "No. Flat monthly rate, or a flat pilot fee. No timesheets."],
   ["How exactly does the pause feature work?",
