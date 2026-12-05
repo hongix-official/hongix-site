@@ -20,7 +20,7 @@ const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, le
    that didn't exist. Each entry can later carry a `quote` ({ text, by }) —
    it renders at the bottom of that company's tile. */
 // Current senior public-sector role: shown without naming the employer (kept private on purpose).
-const WORKED_NOW = { name: 'A Canadian municipality', kind: 'Public sector · Now', what: 'Senior lead for visual brand governance: campaigns, guidelines and external agencies', tone: 'var(--ink)', wide: true };
+const WORKED_NOW = { name: 'A Canadian municipality', kind: 'Public sector · Now', what: 'Leading visual brand governance: campaigns, guidelines and external agencies', tone: 'var(--ink)', wide: true };
 
 const WORKED_WITH = [
   { name: 'Swedish Door Co.', kind: 'Client', what: 'Story-led campaign videos', tone: 'var(--coral-400)', href: '/blog/swedish-door-storytelling-campaign/' },

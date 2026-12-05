@@ -36,7 +36,7 @@ Built from the Hongix Design System; React is vendored as a global.
   on CI if Notion can't be reached, so the last good deploy stays live.
 - Config to edit: `src/config.js` (`WAITLIST_ENDPOINT`, `CAL_LINK`).
 - Sections live in `src/sections/Sections1–4.jsx`; page order in `src/main.jsx`.
-- Waitlist backend: `apps-script/Code.gs` (Google Sheet + email notify).
+- Waitlist backend: `functions/api/waitlist.js` (Pages Function → Notion "Hongix Waitlist" DB + Resend email; secrets in CF Pages). `apps-script/` is retired.
 
 ## Architecture note
 `public/vendor/` holds React/ReactDOM UMD + the design-system bundle, loaded as
