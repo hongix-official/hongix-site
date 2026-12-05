@@ -202,9 +202,25 @@ function Teardown({ onNav }) {
           </div>
           <div aria-hidden="true" style={{ background: 'var(--grad-sky)', border: '1px solid var(--line)', borderRadius: 'var(--radius-xl)', padding: 20 }}>
             <div style={{ background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>
-              <div style={{ aspectRatio: '16 / 10', background: 'var(--cream-deep)', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <span style={{ width: 62, height: 62, borderRadius: 999, background: 'var(--ink)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--cream)', fontSize: 26, boxShadow: 'var(--shadow-lg)' }}><i className="ph-bold ph-play" /></span>
-                <span style={{ position: 'absolute', left: 12, bottom: 12, width: 44, height: 44, borderRadius: 999, background: 'var(--grad-sunrise)', border: '2px solid var(--paper)' }} />
+              {/* A Loom-style recording: the client's site on screen, an issue circled, Gitta in the camera bubble. */}
+              <div style={{ aspectRatio: '16 / 10', background: 'var(--cream-deep)', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                <div style={{ position: 'absolute', inset: '10% 8% 0', background: 'var(--paper)', border: '1px solid var(--line)', borderBottom: 'none', borderRadius: '10px 10px 0 0', padding: '9% 10% 0', display: 'flex', flexDirection: 'column', gap: 7 }}>
+                  <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 14, borderBottom: '1px solid var(--line)', display: 'flex', alignItems: 'center', gap: 4, paddingLeft: 8 }}>
+                    {[0, 1, 2].map((d) => <span key={d} style={{ width: 5, height: 5, borderRadius: 9, background: 'var(--line)' }} />)}
+                  </div>
+                  <div style={{ position: 'relative', width: '78%' }}>
+                    <div style={{ height: 9, borderRadius: 4, background: 'rgba(26,22,13,.22)', width: '100%' }} />
+                    <div style={{ height: 9, borderRadius: 4, background: 'rgba(26,22,13,.22)', width: '64%', marginTop: 5 }} />
+                    <span style={{ position: 'absolute', left: '-7%', top: -9, width: '114%', height: 40, border: '2.5px solid var(--coral-400)', borderRadius: '50%', transform: 'rotate(-3deg)' }} />
+                  </div>
+                  <div style={{ height: 6, borderRadius: 3, background: 'rgba(26,22,13,.1)', width: '58%', marginTop: 4 }} />
+                  <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
+                    <span style={{ width: 46, height: 14, borderRadius: 7, background: 'var(--yellow-400)' }} />
+                    <span style={{ width: 46, height: 14, borderRadius: 7, border: '1px solid var(--line)' }} />
+                  </div>
+                </div>
+                <span style={{ position: 'relative', width: 56, height: 56, borderRadius: 999, background: 'var(--ink)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: 'var(--cream)', fontSize: 24, boxShadow: 'var(--shadow-lg)' }}><i className="ph-bold ph-play" /></span>
+                <img src={GITTA_PHOTO} alt="" width="1000" height="1000" loading="lazy" decoding="async" style={{ position: 'absolute', left: 10, bottom: 10, width: 'clamp(40px, 13%, 56px)', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', objectPosition: 'center 30%', borderRadius: 999, border: '3px solid var(--paper)', boxShadow: 'var(--shadow-md)' }} />
                 <span style={{ position: 'absolute', right: 12, bottom: 12, ...MONO, fontSize: 10.5, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 999, padding: '4px 10px' }}>7:42</span>
               </div>
               <div style={{ padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: 8 }}>

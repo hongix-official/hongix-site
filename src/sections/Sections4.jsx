@@ -171,6 +171,17 @@ const FAQS = [
 
 function Faq({ refEl }) {
   const [open, setOpen] = React.useState(0);
+  /* FaqItem measures its answer's height from a ref during render, so the item that
+     starts open measures 0 on the first pass. Re-render once mounted, after fonts load,
+     and on resize so the open answer always shows at its real height. */
+  const [, remeasure] = React.useState(0);
+  React.useEffect(() => {
+    const bump = () => remeasure((n) => n + 1);
+    bump();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(bump);
+    window.addEventListener('resize', bump);
+    return () => window.removeEventListener('resize', bump);
+  }, []);
   return (
     <section id="faq" ref={refEl} className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container" style={{ maxWidth: 820 }}>
