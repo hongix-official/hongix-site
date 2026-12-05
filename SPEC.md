@@ -141,8 +141,12 @@ Support design across the startup lifecycle. **Group around customer outcomes, n
   zero-cost entry point; don't lower the pilot price to compete on cheapness.
 - **Capacity:** two partners at a time (the reason founding spots are limited).
   Once filled, new applications move to a waitlist.
-- **Website development:** Framer and simple websites are included. Complex
-  Webflow/WordPress work is quoted from US$1,500 per project before work starts.
+- **Website development:** split by complexity, not platform. Marketing sites and
+  landing pages in Framer or Webflow (built by Gitta) are included. Heavier builds
+  (custom code/plugins, integrations, migrations, e-commerce, complex CMS) get a
+  fixed quote before work starts. No public number at launch: US$1,500 is the
+  internal floor; publish a named add-on price after 3–5 paying partners and 2+
+  real dev quotes.
 - **Cadence:** "Avg. 48-hour delivery" — always framed as an average, like DesignJoy
   (pilot: first draft in 48 hours on average). Capacity is
   capped at two partners precisely so this promise holds; don't take a third partner.

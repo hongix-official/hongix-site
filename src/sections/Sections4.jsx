@@ -51,7 +51,7 @@ function SprintCard({ onNav }) {
    line up, plus the featured gradient to make it the visual anchor. */
 const PARTNER_FEATURES = [
   'Product, launch & growth design',
-  'Framer & simple website builds included',
+  'Website builds included (Framer, Webflow)',
   'Avg. 48-hour delivery',
   'Work directly with the founder',
   'Request as much as you need',
@@ -118,7 +118,7 @@ function Pricing({ refEl, onNav }) {
           Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. After six months, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 560 }}>
-          Framer and simple websites are included. Complex Webflow or WordPress development is quoted from $1,500 per project before work starts.
+          Marketing sites and landing pages in Framer or Webflow are included. Heavier builds (custom code, integrations, migrations or e-commerce) are scoped together and quoted before any work starts.
         </p>
       </div>
     </section>
@@ -143,7 +143,7 @@ const FAQS = [
   ["Are there any creative services you do not cover?",
    "To keep speed and quality high, Hongix stays focused on core design. That means no 3D modeling, heavy document typesetting, complex custom app architecture, or non-design work like copywriting, strategy, and SEO research."],
   ["Is website development included?",
-   "Yes, for most sites. Framer builds and simple websites are part of your plan. Webflow or WordPress projects that need advanced CMS architecture, integrations, custom functionality, or migrations are quoted separately, from $1,500 per project, before any work starts."],
+   "Yes, for most sites. Gitta designs and builds marketing sites and landing pages in Framer or Webflow as part of your plan. What decides extra cost is complexity, not the platform: custom code or plugins, third-party integrations, site migrations, e-commerce or complex CMS architecture are scoped separately. You get a fixed quote before any work starts, so there are never surprise charges."],
   ["Do you offer refunds?",
    "Yes, once. If you start directly on a Partner plan and the first week isn't the right fit, tell us within 7 days and we'll refund 75% of your first month. You keep everything delivered that week. If you started with a 1-Week Pilot, the pilot was your trial week, so this refund doesn't apply, and the pilot fee is still credited to your first month."],
   ["What is the founding rate?",
