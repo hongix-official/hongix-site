@@ -97,7 +97,7 @@ function PartnerCard({ onNav }) {
         ))}
       </ul>
       <Btn4 variant="ink" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', 'Hongix Partner')}>Apply for a founding spot</Btn4>
-      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Founding rate locked for 6 months, then $2,999 · two partners at a time</p>
+      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Founding rate held for six months from your start date, then $2,999 · two partners at a time</p>
     </div>
   );
 }
@@ -134,7 +134,7 @@ function Pricing({ refEl, onNav }) {
           <span className="hx-price-arrow" aria-hidden="true"><i className="ph-bold ph-arrow-right" /></span>
         </div>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 560 }}>
-          Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. After six months, founding partners move to the standard $2,999 rate or a custom agreement.
+          Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. Six months after their start date, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 560 }}>
           Marketing sites and landing pages in Framer or Webflow are included. Heavier builds (custom code, integrations, migrations or e-commerce) are scoped together and quoted before any work starts.
@@ -166,7 +166,7 @@ const FAQS = [
   ["Do you offer refunds?",
    "Yes, once. If you start directly on a Partner plan and the first week isn't the right fit, tell us within 7 days and we'll refund 75% of your first month. You keep everything delivered that week. If you started with a 1-Week Pilot, the pilot was your trial week, so this refund doesn't apply, and the pilot fee is still credited to your first month."],
   ["What is the founding rate?",
-   "Our first two partners pay $1,999 a month instead of $2,999, locked for six months. In return, we ask to publish a short case study of our work together. After six months, the standard rate applies, or we agree a custom plan."],
+   "Our first two partners pay $1,999 a month instead of $2,999, held for six months from their start date. In return, we ask to publish a short case study of our work together. The six months run on the calendar, so pausing doesn't extend them, and the rate ends if you cancel. After that, the standard rate applies, or we agree a custom plan."],
 ];
 
 function Faq({ refEl }) {

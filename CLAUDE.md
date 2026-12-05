@@ -15,7 +15,7 @@ Hard rules from the constitution (common violations to avoid):
 - Never say "AI-powered" or "discount/sale". "Unlimited requests/revisions" is fine as
   standard design-subscription marketing language (competitors like DesignJoy use it).
 - Sell outcomes (momentum, launches, conversion), not deliverables (Figma files, graphics).
-- Pricing (Dec 2026): US$2,999 standard · US$1,999 Founding Partner (locked 6 months,
+- Pricing (Dec 2026): US$2,999 standard · US$1,999 Founding Partner (6 calendar months from start; pause doesn't extend, cancel ends it;
   2 partners at a time, case study in return) · US$499 1-Week Pilot (credited) ·
   75% first-week refund (new partners who skip the pilot, within 7 days) · free design teardown as the free entry · website builds (Framer/Webflow) included, complex dev quoted per project (no public price; US$1,500 internal floor). USD only.
   A struck-through standard price is fine. Full rules in SPEC.md "Pricing Strategy".

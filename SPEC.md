@@ -130,8 +130,10 @@ Support design across the startup lifecycle. **Group around customer outcomes, n
 ## Pricing Strategy
 
 - **Standard price:** US$2,999 / month
-- **Founding Partner:** US$1,999 / month, locked for the first six months, then the
-  standard rate or a custom agreement. Founding partners agree to a published case study.
+- **Founding Partner:** US$1,999 / month for six calendar months from the start
+  date, then the standard rate or a custom agreement. Pausing doesn't extend the six months;
+  cancelling ends the founding rate (rejoining is at the standard rate). Founding partners
+  agree to a published case study, written into the contract as a condition of the rate.
 - **1-Week Pilot:** US$499 one-time (one landing page, product flow, or pitch deck),
   fully credited to the first Partner month. Not refundable.
 - **Refund:** once, for new partners who start directly on Partner (not after a pilot):
