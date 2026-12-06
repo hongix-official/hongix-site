@@ -25,10 +25,10 @@ const WORKED_NOW = { name: 'A Canadian municipality', kind: 'Public sector · No
 const WORKED_WITH = [
   { name: 'Swedish Door Co.', kind: 'Client', what: 'Story-led campaign videos', tone: 'var(--coral-400)', href: '/blog/swedish-door-storytelling-campaign/' },
   { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & motion', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
-  { name: 'U7 Solutions', kind: 'Client', what: 'Campaigns & websites', tone: 'var(--mint-400)' },
-  { name: 'Creaba', kind: 'Client', what: 'A brand character, Mokumo', tone: 'var(--lilac-400)' },
+  { name: 'U7 Solutions', kind: 'Client', what: 'Marketing graphics & web design', tone: 'var(--mint-400)' },
+  { name: 'Creaba', kind: 'Client', what: 'Brand identity & guidelines, social graphics', tone: 'var(--lilac-400)' },
   { name: 'Nokia', kind: 'In-house', what: 'UX research', tone: 'var(--sky-400)' },
-  { name: 'beepnow Systems', kind: 'In-house', what: 'Product UI · Tokyo', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
+  { name: 'beepnow Systems', kind: 'In-house', what: 'UI design', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
 ];
 
 function WorkedTile({ w, i }) {
@@ -57,10 +57,9 @@ function ExperienceStrip() {
     <section style={{ padding: 'var(--space-5) 0 var(--space-8)' }}>
       <div className="hx-container">
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px 24px', flexWrap: 'wrap', marginBottom: 18 }}>
-          <h2 style={{ fontSize: 'clamp(1.5rem, 1.1rem + 1.2vw, 2rem)', margin: 0, letterSpacing: '-.02em', lineHeight: 1.15 }}>
-            Brands and teams I've <span className="hx-serif">designed for</span>
+          <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, letterSpacing: '-.02em', lineHeight: 1.15 }}>
+            Brands and teams I've designed for
           </h2>
-          <span style={{ ...MONO, color: 'var(--ink-faint)' }}>Clients · In-house · Public sector · 8+ years</span>
         </div>
         <div className="hx-ww-grid">
           {WORKED_WITH.map((w, i) => <WorkedTile key={w.name} w={w} i={i} />)}
@@ -77,9 +76,8 @@ function CaseCard({ c }) {
     <a href={c.story} className="hx-case-card" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>
       <img src={c.img} alt={c.client + ' project'} loading="lazy" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block', borderBottom: '1px solid var(--line)', background: 'var(--cream-deep)' }} />
       <div style={{ padding: '20px 22px 24px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
-        <span style={{ ...MONO, fontSize: 10.5, color: 'var(--ink-faint)' }}>{c.track} · {c.sector}</span>
         <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--ink)' }}>{c.client}</div>
-        <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, lineHeight: 1.2, letterSpacing: '-.02em', margin: 0, textWrap: 'balance' }}>{c.headline}</h3>
+        <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22, lineHeight: 1.2, letterSpacing: '-.02em', margin: 0, textWrap: 'balance' }}>{c.headline}</h3>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 'auto', paddingTop: 8 }}>
           <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: '-.02em', color: c.tone }}>{v}</span>
           <span style={{ fontSize: 13, color: 'var(--ink-soft)' }}>{l}</span>
@@ -102,7 +100,7 @@ function WorkLink({ href, external, icon, tone, title, sub }) {
       </span>
       <span style={{ flex: 1, minWidth: 0 }}>
         <span style={{ display: 'block', fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 18, letterSpacing: '-.01em', lineHeight: 1.2 }}>{title}</span>
-        <span style={{ display: 'block', fontSize: 14, color: 'var(--ink-soft)', marginTop: 3 }}>{sub}</span>
+        {sub && <span style={{ display: 'block', fontSize: 14, color: 'var(--ink-soft)', marginTop: 3 }}>{sub}</span>}
       </span>
       <span className="hx-track__arrow" style={{ width: 40, height: 40, flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: 999, background: 'var(--ink)', color: 'var(--cream)', fontSize: 18 }}>
         <i className={`ph-bold ${external ? 'ph-arrow-up-right' : 'ph-arrow-right'}`} />
@@ -116,14 +114,13 @@ function SelectedWork() {
   return (
     <section id="work" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
-        <SHH eyebrow="Selected work" titleMaxw="none" maxw="56ch" title={<>Work that moved <span className="hx-serif">the business forward</span>.</>}
-          sub="Real projects across product, launch and growth. Each one started with a business problem, not a deliverable." />
+        <SHH size="xl" titleMaxw="none" title="Work that moved the business forward" />
         <div className="hx-case-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)' }}>
           {chapters.map((c) => <CaseCard key={c.n} c={c} />)}
         </div>
         <div className="hx-track-grid" style={{ marginTop: 'var(--space-6)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-5)' }}>
-          <WorkLink href="/work/" icon="ph-app-window" tone="var(--coral-300)" title="All case studies & our products" sub="Full stories, plus Logbill and Reamly, live now" />
-          <WorkLink href={PORTFOLIO_URL} external icon="ph-browser" tone="var(--yellow-300)" title="Website design portfolio" sub="Brands, sites and landing pages in Figma" />
+          <WorkLink href="/work/" icon="ph-app-window" tone="var(--coral-300)" title="All case studies & our products" />
+          <WorkLink href={PORTFOLIO_URL} external icon="ph-browser" tone="var(--yellow-300)" title="Website design portfolio" />
         </div>
       </div>
     </section>
@@ -131,10 +128,10 @@ function SelectedWork() {
 }
 
 const BACKGROUND = [
-  ['ph-device-mobile', 'Product UI in Tokyo', '4.5 years as a UI designer at beepnow Systems, designing web and mobile apps.'],
-  ['ph-magnifying-glass', 'UX research at Nokia', 'Research for a design system and network software: surveys, tree tests, card sorts and interviews.'],
-  ['ph-megaphone', 'Brand, web and growth', 'Campaigns and websites for U7 Solutions and Swedish Door; graphics, web, video and motion for Honey Badger Labs; a brand character for Creaba.'],
-  ['ph-buildings', 'Brand governance today', 'Leading visual brand standards for a Canadian municipality, from campaigns to guidelines.'],
+  ['ph-device-mobile', 'Product UI design', '4 years as an in-house UI designer at a startup, designing web and mobile apps for HR and food delivery'],
+  ['ph-magnifying-glass', 'UX research', 'User research for design systems and network software through surveys, tree testing, card sorting and interviews.'],
+  ['ph-megaphone', 'Brand & marketing design', 'Creative design for businesses, spanning visual identities, websites, marketing graphics and video content.'],
+  ['ph-buildings', 'Municipal brand design', 'In-house graphic design for a Canadian municipality, creating campaign visuals, social content and marketing collateral.'],
 ];
 
 function MeetGitta({ onNav }) {
@@ -154,9 +151,9 @@ function MeetGitta({ onNav }) {
             </div>
           </div>
           <div>
-            <SHH size="sm" eyebrow="Meet the founder" titleMaxw="none" title={<>Hi, I'm <span className="hx-serif hx-serif--accent">Gitta</span>.</>} />
-            <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '58ch', margin: 0 }}>
-              I've spent 8+ years designing products, brands and campaigns for teams in Tokyo, the US and Canada. I started Hongix to be the partner I wish early teams had: someone senior who understands the business first, then designs.
+            <SHH size="xl" titleMaxw="none" title="Hi, I'm Gitta!" />
+            <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: 638, margin: 0 }}>
+              I've spent 6+ years designing products, brands and marketing for teams in Japan, the US and Canada. I started Hongix to be the partner I wish early teams had: someone who understands the business first, then designs.
             </p>
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '58ch', margin: '14px 0 0' }}>
               Every project is designed by me, start to finish. I work with only two partners at a time, so yours gets my full attention.
@@ -166,15 +163,12 @@ function MeetGitta({ onNav }) {
                 <div key={t} style={{ display: 'flex', gap: 12, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', padding: '14px 16px' }}>
                   <i className={`ph-bold ${ic}`} style={{ fontSize: 20, color: 'var(--coral-500)', marginTop: 2 }} />
                   <div>
-                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15 }}>{t}</div>
-                    <div style={{ fontSize: 13.5, lineHeight: 1.45, color: 'var(--ink-soft)', marginTop: 2 }}>{d}</div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22 }}>{t}</div>
+                    <div style={{ fontSize: 16, lineHeight: 1.45, color: 'var(--ink-soft)', marginTop: 2 }}>{d}</div>
                   </div>
                 </div>
               ))}
             </div>
-            <p style={{ ...MONO, fontSize: 10.5, letterSpacing: '.08em', color: 'var(--ink-faint)', margin: '18px 0 0', lineHeight: 1.7 }}>
-              BA Design &amp; Visual Communications, ITB · Kyoto University (JASSO scholar) · Postgraduate, Human-Centred Design, Algonquin College
-            </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 'var(--space-6)' }}>
               <BtnH variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</BtnH>
               <BtnH variant="ghost" size="lg" iconLeft="ph-linkedin-logo" onClick={() => window.open('https://www.linkedin.com/in/gittaputri/', '_blank', 'noopener')}>LinkedIn</BtnH>
@@ -192,17 +186,15 @@ function Teardown({ onNav }) {
       <div className="hx-container">
         <div className="hx-about-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 'var(--space-8)', alignItems: 'center', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-lg)', padding: 'var(--space-8)' }}>
           <div>
-            <BadgeH tone="coral" dot>Free design teardown</BadgeH>
-            <h2 style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 0', lineHeight: 1.12, textWrap: 'balance', maxWidth: '22ch' }}>
-              See what's holding your site back, <span className="hx-serif">before you spend anything</span>.
+            <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: '22ch' }}>
+              See what's holding your site back, before you spend anything
             </h2>
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '48ch', margin: '14px 0 0' }}>
-              Send your website or product. I'll record a 5 to 10 minute video on the three issues costing you the most, and how to fix them. Usually within five business days. No call, no obligation.
+              Send your website or product. I'll record a 5-10 minute video on the three issues costing you the most, and how to fix them. Usually within five business days. No call, no obligation.
             </p>
             <div style={{ marginTop: 'var(--space-6)' }}>
               <BtnH variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</BtnH>
             </div>
-            <p style={{ fontSize: 13, color: 'var(--ink-faint)', margin: '12px 0 0' }}>A limited number each month, reviewed personally by Gitta.</p>
           </div>
           <div aria-hidden="true" style={{ background: 'var(--grad-sky)', border: '1px solid var(--line)', borderRadius: 'var(--radius-xl)', padding: 20 }}>
             <div style={{ background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>

@@ -6,7 +6,7 @@ function SectionHead({ eyebrow, title, sub, align = 'left', maxw = '32ch', size 
   return (
     <div style={{ textAlign: align, marginBottom: 'var(--space-7)' }}>
       {eyebrow && <div style={{ marginBottom: 14 }}><Badge2 tone="coral" dot>{eyebrow}</Badge2></div>}
-      <h2 style={{ fontSize: size === 'sm' ? 'var(--text-3xl)' : 'var(--text-4xl)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: titleMaxw, marginLeft: cen ? 'auto' : undefined, marginRight: cen ? 'auto' : undefined }}>{title}</h2>
+      <h2 style={{ fontSize: size === 'xl' ? 'clamp(2rem, 1.2rem + 2.6vw, 50px)' : size === 'sm' ? 'var(--text-3xl)' : 'var(--text-4xl)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: titleMaxw, marginLeft: cen ? 'auto' : undefined, marginRight: cen ? 'auto' : undefined }}>{title}</h2>
       {sub && <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', margin: '14px 0 0', maxWidth: maxw, marginLeft: cen ? 'auto' : 0, marginRight: cen ? 'auto' : 0 }}>{sub}</p>}
     </div>
   );
@@ -161,8 +161,7 @@ function Steps({ refEl }) {
   return (
     <section id="how" ref={refEl} className="hx-section">
       <div className="hx-container">
-        <SectionHead align="center" eyebrow="How it works" title={<>Request, review, <span className="hx-serif">ship</span>.</>}
-          titleMaxw="none" maxw="none" sub="No meetings required. You see progress as it happens, and every step moves your launch forward." />
+        <SectionHead align="center" size="xl" title="Request, review, ship" titleMaxw="none" />
         <div className="hx-how">
           <div className="hx-how__col">
             <figure style={fig}>
@@ -218,16 +217,15 @@ function Services({ refEl }) {
   return (
     <section id="services" ref={refEl} className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
-        <SectionHead size="sm" eyebrow="Services" titleMaxw="none" maxw="none" title={<>What you can drop in your <span className="hx-serif">queue</span>.</>}
-          sub="One subscription, built for wherever your startup is right now." />
+        <SectionHead align="center" size="xl" titleMaxw="none" title="What you can drop in your queue" />
         <div className="hx-svc-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-6)' }}>
           {SERVICE_GROUPS.map(([group, gic, tone, forWho, items], i) => (
             <div key={i}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
                 <span style={{ width: 40, height: 40, flex: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: tone, border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-xs)', fontSize: 20 }}><i className={`ph-bold ${gic}`} /></span>
-                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 20, letterSpacing: '-.02em' }}>{group}</span>
+                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: '-.02em' }}>{group}</span>
               </div>
-              <p style={{ fontSize: 14.5, lineHeight: 1.5, color: 'var(--ink-soft)', margin: '-4px 0 16px', maxWidth: '36ch' }}>{forWho}</p>
+              <p style={{ fontSize: 18, lineHeight: 1.5, color: 'var(--ink-soft)', margin: '-4px 0 16px', maxWidth: '36ch' }}>{forWho}</p>
               <div className="hx-svc-items" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
                 {items.map(([ic, l], j) => <Tag key={j} icon={ic}>{l}</Tag>)}
               </div>

@@ -91,6 +91,8 @@
   @keyframes td-issue3 { 0%, 46% { background: transparent; } 52%, 86% { background: rgba(255, 99, 72, .12); } 94%, 100% { background: transparent; } }
   /* How it works: three columns, each = animation on top + step card below. */
   .hx-how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .hx-how .hx-step__title { font-size: 24px; }
+  .hx-how .hx-step__body { font-size: 18px; }
   .hx-how__col { display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
   .hx-how__col > .hx-card, .hx-how__col > :last-child { flex: 1 1 auto; }
   .hx-how__col figure > div:first-child { height: 430px !important; min-height: 0 !important; }

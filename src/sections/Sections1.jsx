@@ -223,8 +223,8 @@ function Hero({ onNav }) {
       <div className="hx-container" style={{ position: 'relative', zIndex: 1 }}>
         <div className="hx-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 'var(--space-8)', alignItems: 'center' }}>
           <div>
-            <h1 style={{ fontSize: 'clamp(2.5rem, 1.5rem + 3.4vw, 4rem)', margin: 0, lineHeight: 1.04 }}>
-              Your <span className="hx-serif">design&nbsp;partner</span> for founders &amp; growing brands
+            <h1 style={{ fontSize: 'clamp(2.5rem, 1.5rem + 3.4vw, 4rem)', margin: 0, lineHeight: 1.04, maxWidth: 582 }}>
+              Your design&nbsp;partner for founders &amp; growing brands
             </h1>
             <p style={{ margin: '22px 0 0' }}>
               <span className="hx-stamp" style={{
@@ -243,9 +243,6 @@ function Hero({ onNav }) {
               <Button variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</Button>
               <Button variant="ghost" size="lg" onClick={() => onNav('work')}>See the work</Button>
             </div>
-            <p style={{ fontSize: 13.5, color: 'var(--ink-faint)', margin: '14px 0 0' }}>
-              A short video review of your site or product. Free, no call needed.
-            </p>
           </div>
           <div style={{ position: 'relative' }}>
             <Illus grad="var(--grad-sunrise)" h={468} label="Hero illustration">

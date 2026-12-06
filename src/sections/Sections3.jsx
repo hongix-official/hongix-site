@@ -12,11 +12,7 @@ function WhyHongix() {
     <section className="hx-section" style={{ background: 'var(--ink)' }}>
       <div className="hx-container">
         <div style={{ textAlign: 'center', marginBottom: 'var(--space-7)' }}>
-          <div style={{ marginBottom: 14, display: 'flex', justifyContent: 'center' }}><Badge3 tone="yellow" dot>Why Hongix</Badge3></div>
-          <h2 style={{ fontSize: 'clamp(2rem, 1.1rem + 3vw, 3.4rem)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: 'none', marginLeft: 'auto', marginRight: 'auto', color: 'var(--cream)' }}>Design shouldn't be the <span className="hx-serif" style={{ color: 'var(--yellow-400)' }}>bottleneck.</span></h2>
-          <p style={{ fontSize: 'var(--text-md)', color: 'rgba(255,246,226,.72)', margin: '14px auto 0', maxWidth: '52ch' }}>
-            Senior judgment on every request, on terms that fit how startups actually work. Pause when it's quiet, and stay only as long as it's useful.
-          </p>
+          <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: 'none', marginLeft: 'auto', marginRight: 'auto', color: 'var(--cream)' }}>Design shouldn't be the bottleneck</h2>
         </div>
         {/* Substance differentiator — leads the "why" with design judgment, before the operational perks below. */}
         <div style={{ display: 'flex', gap: 18, background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)', padding: 'var(--space-6)', marginBottom: 'var(--space-5)' }}>
@@ -24,8 +20,8 @@ function WhyHongix() {
             <i className="ph-bold ph-compass" />
           </span>
           <div>
-            <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 21, letterSpacing: '-.02em', margin: '2px 0 6px' }}>Design that thinks first</h3>
-            <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--ink-soft)', margin: 0, maxWidth: '70ch' }}>Great design starts with the right questions, not just a brief. Every decision is informed by a real understanding of your users and your goals, so the work does its job instead of only looking good.</p>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: '-.02em', margin: '2px 0 6px' }}>Design that thinks first</h3>
+            <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--ink-soft)', margin: 0, maxWidth: 767 }}>Great design starts with the right questions, not just a brief. Every decision is informed by a real understanding of your users and your goals, so the work does its job instead of only looking good.</p>
           </div>
         </div>
         <div className="hx-why-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--space-5)' }}>
@@ -35,8 +31,8 @@ function WhyHongix() {
                 <i className={`ph-bold ${ic}`} />
               </span>
               <div>
-                <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 21, letterSpacing: '-.02em', margin: '2px 0 6px' }}>{title}</h3>
-                <p style={{ fontSize: 15, lineHeight: 1.55, color: 'var(--ink-soft)', margin: 0 }}>{body}</p>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: '-.02em', margin: '2px 0 6px' }}>{title}</h3>
+                <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--ink-soft)', margin: 0 }}>{body}</p>
               </div>
             </div>
           ))}

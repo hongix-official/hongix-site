@@ -40,7 +40,7 @@ function SprintCard({ onNav }) {
       <Badge4 tone="coral" dot>Best for first-time clients</Badge4>
       <div>
         <h3 className="hx-price__name">1-Week Pilot</h3>
-        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>One clear goal and one week of senior partner work: a landing page, a product flow, or a pitch deck. No retainer required.</p>
+        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>One week of partner work: a landing page, a product flow, or a pitch deck, etc. No retainer required.</p>
       </div>
       <div className="hx-price__amount">
         <span style={PRICE_EYEBROW}>One-time</span>
@@ -82,7 +82,7 @@ function PartnerCard({ onNav }) {
       <Badge4 tone="ink" dot>Founding Partner · 2 spots</Badge4>
       <div>
         <h3 className="hx-price__name">Hongix Partner</h3>
-        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>Your dedicated senior design partner for product, launch, and growth. <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>No hiring, no management. Just senior design when you need it.</strong></p>
+        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>Your dedicated design partner for product, launch, and growth. <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>No hiring, no management.</strong></p>
       </div>
       <div className="hx-price__amount">
         <span style={PRICE_EYEBROW}>Founding rate</span>
@@ -97,7 +97,7 @@ function PartnerCard({ onNav }) {
         ))}
       </ul>
       <Btn4 variant="ink" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', 'Hongix Partner')}>Apply for a founding spot</Btn4>
-      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Founding rate held for six months from your start date, then $2,999 · two partners at a time</p>
+      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#731500' }}>Founding rate held for six months from your start date, then $2,999 · Two partners at a time</p>
     </div>
   );
 }
@@ -111,9 +111,8 @@ function TeardownRow({ onNav }) {
         <div style={{ marginBottom: 6 }}><StepLabel n="1" text="Free" /></div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
           <h3 className="hx-price__name" style={{ margin: 0 }}>Free design teardown</h3>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, color: 'var(--ink-soft)' }}>$0 · no call needed</span>
         </div>
-        <p style={{ margin: '4px 0 0', fontSize: 14.5, color: 'var(--ink-soft)' }}>A 5 to 10 minute video on the three things holding your site or product back, and how to fix them.</p>
+        <p style={{ margin: '4px 0 0', fontSize: 15, color: 'var(--ink-soft)' }}>A 5–10 minute video highlighting three things holding your website or product back, with actionable recommendations on how to fix them.</p>
       </div>
       <div className="hx-td-row__cta"><Btn4 variant="ghost" size="md" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</Btn4></div>
     </div>
@@ -124,8 +123,8 @@ function Pricing({ refEl, onNav }) {
   return (
     <section id="pricing" ref={refEl} className="hx-section">
       <div className="hx-container">
-        <SH4 align="center" eyebrow="Pricing" title={<>Start small, <span className="hx-serif">then go further</span>.</>}
-          maxw="none" sub="Three steps, each one optional. Move on only when the work has earned it." />
+        <SH4 align="center" title="Start small, then go further"
+          maxw="none" sub={<>Three steps, each one <u>optional</u>. Move on only when the work has earned it.</>} />
         <div className="hx-price-grid" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)', maxWidth: 980, margin: '0 auto', alignItems: 'stretch' }}>
           <TeardownRow onNav={onNav} />
           <SprintCard onNav={onNav} />
@@ -133,7 +132,7 @@ function Pricing({ refEl, onNav }) {
           {/* Desktop-only arrow between step 2 and step 3. */}
           <span className="hx-price-arrow" aria-hidden="true"><i className="ph-bold ph-arrow-right" /></span>
         </div>
-        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 560 }}>
+        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 681 }}>
           Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. Six months after their start date, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 560 }}>
@@ -187,7 +186,7 @@ function Faq({ refEl }) {
   return (
     <section id="faq" ref={refEl} className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container" style={{ maxWidth: 820 }}>
-        <SH4 align="center" eyebrow="FAQ" title={<>Questions, <span className="hx-serif">answered</span>.</>} />
+        <SH4 align="center" title="Questions, answered" />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {FAQS.map(([q, a], i) => (
             <FaqItem key={i} question={q} open={open === i} onToggle={(n) => setOpen(n ? i : -1)}>{a}</FaqItem>
