@@ -37,6 +37,8 @@ Built from the Hongix Design System; React is vendored as a global.
   but the next git build replaces it; use it only as an emergency restore.)
 - Blog posts live in Notion ("Hongix Blog DB", Status = Published); the build fails
   on CI if Notion can't be reached, so the last good deploy stays live.
+- IndexNow (Bing, Yandex, Naver): after a deploy is live, run `npm run indexnow` to submit every
+  sitemap URL. The key file is `public/<key>.txt`; the key is public by design. Google doesn't use it.
 - Config to edit: `src/config.js` (`WAITLIST_ENDPOINT`, `CAL_LINK`).
 - Sections live in `src/sections/Sections1–4.jsx`; page order in `src/main.jsx`.
 - Waitlist backend: `functions/api/waitlist.js` (Pages Function → Notion "Hongix Waitlist" DB + Resend email; secrets in CF Pages). `apps-script/` is retired.
