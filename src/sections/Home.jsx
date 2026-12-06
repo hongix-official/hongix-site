@@ -19,29 +19,46 @@ const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, le
    employers are labelled separately so nothing implies a client relationship
    that didn't exist. Each entry can later carry a `quote` ({ text, by }) —
    it renders at the bottom of that company's tile. */
-// Current senior public-sector role: shown without naming the employer (kept private on purpose).
-const WORKED_NOW = { name: 'A Canadian municipality', kind: 'Public sector · Now', what: 'Leading visual brand governance: campaigns, guidelines and external agencies', tone: 'var(--ink)', wide: true };
+// Most recent first. The current public-sector role is shown without naming the employer (kept private on purpose).
+const WORKED_WITH = [
+  { name: 'A Canadian municipality', kind: 'Public sector · Now', what: 'Leading visual brand governance: campaigns, guidelines and external agencies', tone: 'var(--ink)' },
+  { name: 'U7 Solutions', kind: 'Client', what: 'Marketing graphics & web design', tone: 'var(--mint-400)' },
+  { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & motion', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
+  { name: 'Creaba', kind: 'Pro bono', what: 'Brand identity & guidelines, social graphics', tone: 'var(--lilac-400)', href: '/blog/creaba-brand-strategy/' },
+  { name: 'Nokia', kind: 'In-house', what: 'UX research', tone: 'var(--sky-400)' },
+  { name: 'beepnow Systems', kind: 'In-house', what: 'UI design', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
+];
 
-// "…and more" line under the grid: real clients with a case study on the blog.
+// Last, full-width tile: more brands, each linking to its case study.
 const MORE_WORK = [
+  ['Swedish Door Co.', '/blog/swedish-door-storytelling-campaign/'],
   ['CAF-FCA Alberta', '/blog/caf-fca-alberta-skillscheck-campaign/'],
   ["St. Patrick's Home of Ottawa", '/blog/st-patricks-home-website/'],
   ['Q-Square Business Intelligence', '/blog/q2bi-brand-guidelines/'],
 ];
 
-const WORKED_WITH = [
-  { name: 'Swedish Door Co.', kind: 'Client', what: 'Story-led campaign videos', tone: 'var(--coral-400)', href: '/blog/swedish-door-storytelling-campaign/' },
-  { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & motion', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
-  { name: 'U7 Solutions', kind: 'Client', what: 'Marketing graphics & web design', tone: 'var(--mint-400)' },
-  { name: 'Creaba', kind: 'Client', what: 'Brand identity & guidelines, social graphics', tone: 'var(--lilac-400)', href: '/blog/creaba-brand-strategy/' },
-  { name: 'Nokia', kind: 'In-house', what: 'UX research', tone: 'var(--sky-400)' },
-  { name: 'beepnow Systems', kind: 'In-house', what: 'UI design', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
-];
+function MoreTile() {
+  return (
+    <div className="hx-ww hx-ww--more" style={{ "--ww-tone": "var(--coral-400)" }}>
+      <span className="hx-ww__bar" aria-hidden="true" />
+      <div className="hx-ww__name">…and more</div>
+      <div className="hx-ww__what">
+        Including{' '}
+        {MORE_WORK.map(([name, href], i) => (
+          <React.Fragment key={name}>
+            <a href={href} style={{ color: 'var(--ink)', fontWeight: 600, textDecorationColor: 'var(--line-strong)', textUnderlineOffset: 3 }}>{name}</a>
+            {i < MORE_WORK.length - 2 ? ', ' : i === MORE_WORK.length - 2 ? ' and ' : '.'}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function WorkedTile({ w, i }) {
   const Tag = w.href ? 'a' : 'div';
   return (
-    <Tag {...(w.href ? { href: w.href } : {})} className={'hx-ww' + (w.href ? ' hx-ww--link' : '') + (w.wide ? ' hx-ww--wide' : '')} style={{ '--ww-tone': w.tone }}>
+    <Tag {...(w.href ? { href: w.href } : {})} className={'hx-ww' + (w.href ? ' hx-ww--link' : '')} style={{ '--ww-tone': w.tone }}>
       <span className="hx-ww__bar" aria-hidden="true" />
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 10 }}>
         <span className="hx-ww__kind" style={{ ...MONO, fontSize: 10, letterSpacing: '.12em' }}>{w.kind}</span>
@@ -69,17 +86,8 @@ function ExperienceStrip() {
         </div>
         <div className="hx-ww-grid">
           {WORKED_WITH.map((w, i) => <WorkedTile key={w.name} w={w} i={i} />)}
-          <WorkedTile w={WORKED_NOW} i={-1} />
+          <MoreTile />
         </div>
-        <p className="hx-ww-more" style={{ margin: '16px 0 0', fontSize: 15.5, lineHeight: 1.55, color: 'var(--ink-soft)' }}>
-          …and more, including{' '}
-          {MORE_WORK.map(([name, href], i) => (
-            <React.Fragment key={name}>
-              <a href={href} style={{ color: 'var(--ink)', fontWeight: 600, textDecorationColor: 'var(--line-strong)', textUnderlineOffset: 3 }}>{name}</a>
-              {i < MORE_WORK.length - 2 ? ', ' : i === MORE_WORK.length - 2 ? ' and ' : '.'}
-            </React.Fragment>
-          ))}
-        </p>
       </div>
     </section>
   );
