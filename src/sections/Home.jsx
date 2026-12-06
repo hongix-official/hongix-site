@@ -41,7 +41,7 @@ function WorkedTile({ w, i }) {
         <span className="hx-ww__kind" style={{ ...MONO, fontSize: 10, letterSpacing: '.12em' }}>{w.kind}</span>
       </div>
       <div className="hx-ww__name">{w.name}</div>
-      <div className="hx-ww__what hx-serif">{w.what}</div>
+      <div className="hx-ww__what">{w.what}</div>
       {w.quote && (
         <blockquote style={{ margin: '6px 0 0', paddingTop: 12, borderTop: '1px dashed var(--line)', fontSize: 14.5, lineHeight: 1.5, color: 'var(--ink-soft)' }}>
           “{w.quote.text}”<cite style={{ display: 'block', marginTop: 6, fontStyle: 'normal', ...MONO, fontSize: 10, color: 'var(--ink-faint)' }}>{w.quote.by}</cite>
