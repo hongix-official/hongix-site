@@ -36,8 +36,7 @@ function WorkedTile({ w, i }) {
   return (
     <Tag {...(w.href ? { href: w.href } : {})} className={'hx-ww' + (w.href ? ' hx-ww--link' : '') + (w.wide ? ' hx-ww--wide' : '')} style={{ '--ww-tone': w.tone }}>
       <span className="hx-ww__bar" aria-hidden="true" />
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
-        <span className="hx-ww__num" style={{ ...MONO, fontSize: 10.5, color: 'var(--ink-faint)' }}>{w.wide ? 'Today' : String(i + 1).padStart(2, '0')}</span>
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start', gap: 10 }}>
         <span className="hx-ww__kind" style={{ ...MONO, fontSize: 10, letterSpacing: '.12em' }}>{w.kind}</span>
       </div>
       <div className="hx-ww__name">{w.name}</div>
