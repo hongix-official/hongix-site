@@ -39,7 +39,27 @@ const WORK_CHAPTERS = [
     story: '/blog/swedish-door-storytelling-campaign/',
   },
   {
-    n: '02', track: 'Launch', tone: 'var(--yellow-500)',
+    n: '02', track: 'Growth', tone: 'var(--mint-500)',
+    client: 'CAF-FCA Alberta', sector: 'Skilled trades · Canada · via U7 Solutions',
+    img: CASE_IMG + 'caf-cover.jpg',
+    headline: 'Campaigns that speak to the reader, not the product.',
+    problem: 'Three campaigns for two audiences, and a first draft that led with a platform nobody knew yet, so people had no reason to care or click.',
+    move: 'Audience-first ads and landing pages: clearly for Alberta, built around each reader\'s problem, in plain language, on brand across all three campaigns.',
+    facts: [['3', 'campaigns for tradespeople & employers'], ['Ahead', 'of schedule, launch-ready'], ['2', 'audiences, one visual identity']],
+    story: '/blog/caf-fca-alberta-skillscheck-campaign/',
+  },
+  {
+    n: '03', track: 'Launch', tone: 'var(--lilac-400)',
+    client: "St. Patrick's Home of Ottawa", sector: 'Long-term care · Canada · via U7 Solutions',
+    img: CASE_IMG + 'stp-cover.jpg',
+    headline: "A care home website that answers families' questions first.",
+    problem: 'A 14-year-old site with low contrast, twelve top-level menu items and key information buried several clicks deep.',
+    move: 'A warmer, accessible look, navigation agreed with staff through a card sort, and care, admissions and contact details brought to the front.',
+    facts: [['50%', 'fewer main menu items'], ['12 → 6', 'top-level menu'], ['Card sort', 'navigation agreed with staff']],
+    story: '/blog/st-patricks-home-website/',
+  },
+  {
+    n: '04', track: 'Launch', tone: 'var(--yellow-500)',
     client: 'Honey Badger Labs', sector: 'Growth agency · Concept, then ongoing client', year: '2025',
     img: CASE_IMG + 'hbl-cover.jpg',
     headline: 'A homepage that earns trust before it asks for a call.',
@@ -49,7 +69,7 @@ const WORK_CHAPTERS = [
     story: '/blog/honey-badger-labs-homepage/',
   },
   {
-    n: '03', track: 'Product', tone: 'var(--sky-400)',
+    n: '05', track: 'Product', tone: 'var(--sky-400)',
     client: 'beepDelivery', sector: 'Food delivery · Tokyo · In-house at beepnow Systems', year: '2021',
     img: CASE_IMG + 'bd-cover.jpg',
     headline: 'Making the busiest hour of a restaurant feel calm.',
@@ -70,7 +90,7 @@ function WorkChapter({ c, flip }) {
       <div className="hx-chapter-body">
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
           <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: '2.6rem', lineHeight: 1, color: c.tone, letterSpacing: '-.04em' }}>{c.n}</span>
-          <span style={{ ...mono, color: 'var(--ink-faint)' }}>{c.track} · {c.sector} · {c.year}</span>
+          <span style={{ ...mono, color: 'var(--ink-faint)' }}>{[c.track, c.sector, c.year].filter(Boolean).join(' · ')}</span>
         </div>
         <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: '1rem', marginTop: 18 }}>{c.client}</div>
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-.025em', lineHeight: 1.15, fontSize: 'clamp(1.45rem, 1rem + 1.6vw, 2rem)', margin: '6px 0 0', textWrap: 'balance' }}>{c.headline}</h2>

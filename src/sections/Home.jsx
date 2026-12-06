@@ -41,7 +41,7 @@ function MoreTile() {
   return (
     <div className="hx-ww hx-ww--more" style={{ "--ww-tone": "var(--coral-400)" }}>
       <span className="hx-ww__bar" aria-hidden="true" />
-      <div className="hx-ww__name">…and more</div>
+      <div className="hx-ww__name">… And more</div>
       <div className="hx-ww__what">
         Including{' '}
         {MORE_WORK.map(([name, href], i) => (
@@ -133,7 +133,7 @@ function WorkLink({ href, external, icon, tone, title, sub }) {
 }
 
 function SelectedWork() {
-  const chapters = window.WORK_CHAPTERS || [];
+  const chapters = (window.WORK_CHAPTERS || []).slice(0, 3); // Swedish Door, CAF-FCA, St. Patrick's Home
   return (
     <section id="work" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
