@@ -21,7 +21,7 @@ function WhyHongix() {
           </span>
           <div>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: '-.02em', margin: '2px 0 6px' }}>Design that thinks first</h3>
-            <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--ink-soft)', margin: 0, maxWidth: 767 }}>Great design starts with the right questions, not just a brief. Every decision is informed by a real understanding of your users and your goals, so the work does its job instead of only looking good.</p>
+            <p style={{ fontSize: 18, lineHeight: 1.55, color: 'var(--ink-soft)', margin: 0 }}>Great design starts with the right questions, not just a brief. Every decision is informed by a real understanding of your users and your goals, so the work does its job instead of only looking good.</p>
           </div>
         </div>
         <div className="hx-why-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 'var(--space-5)' }}>

@@ -237,7 +237,7 @@ function Hero({ onNav }) {
               }}>In one subscription</span>
             </p>
             <p style={{ fontSize: 'var(--text-lg, 1.2rem)', lineHeight: 1.5, color: 'var(--ink-soft)', margin: '26px 0 0', maxWidth: '46ch' }}>
-              Senior product, launch and growth design from one founder-led partner, before you build an in-house team. Requests delivered in <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>48 hours on average</strong>, with <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>only two partners at a time</strong>.
+              Senior product, launch and growth design from a single founder-led studio. Requests completed in <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>48 hours on average</strong>, with <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>only two partners at a time</strong>.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 34 }}>
               <Button variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</Button>

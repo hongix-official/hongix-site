@@ -25,6 +25,19 @@ trustworthy, more strategic, and easier to work with.
 
 ---
 
+## Current Setup (Dec 2026)
+
+Hongix is currently a one-person, founder-led studio. **Gitta Ayu Putri does all
+the design and builds herself**, and she is the only person the site, socials and
+contracts show. Nobody else is named, pictured or implied as part of Hongix.
+
+- Founder-led copy ("a single founder-led studio", "every project is designed by
+  me") is correct and takes precedence over wording that implies a team.
+- The positioning sentence below steers the whole site, but it doesn't have to
+  appear word for word in every section, the hero included.
+- Gitta's own edits to her background, titles and copy are the source of truth
+  for facts about her.
+
 ## Business Objective
 
 Hongix provides ongoing design support for **Product · Launch · Growth** through

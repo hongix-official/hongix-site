@@ -11,6 +11,9 @@ Before shipping any change, run the positioning test: *does this make Hongix fee
 more premium, trustworthy, strategic, and founder-friendly?* If a change conflicts
 with SPEC.md, **the positioning wins** — flag the conflict, don't ship it.
 
+Hongix is currently a one-person studio: Gitta designs and builds everything and is the
+only person shown anywhere (SPEC.md "Current Setup"). Founder-led, solo wording is correct.
+
 Hard rules from the constitution (common violations to avoid):
 - Never say "AI-powered" or "discount/sale". "Unlimited requests/revisions" is fine as
   standard design-subscription marketing language (competitors like DesignJoy use it).
