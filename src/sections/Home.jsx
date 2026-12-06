@@ -142,7 +142,7 @@ function SelectedWork() {
           {chapters.map((c) => <CaseCard key={c.n} c={c} />)}
         </div>
         <div className="hx-track-grid" style={{ marginTop: 'var(--space-6)', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-5)' }}>
-          <WorkLink href="/work/" icon="ph-app-window" tone="var(--coral-300)" title="All case studies & our products" />
+          <WorkLink href="/work/" icon="ph-app-window" tone="var(--coral-300)" title="All case studies & products" />
           <WorkLink href={PORTFOLIO_URL} external icon="ph-browser" tone="var(--yellow-300)" title="Website design portfolio" />
         </div>
       </div>

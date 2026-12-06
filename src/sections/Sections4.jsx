@@ -40,7 +40,7 @@ function SprintCard({ onNav }) {
       <Badge4 tone="coral" dot>Best for first-time clients</Badge4>
       <div>
         <h3 className="hx-price__name">1-Week Pilot</h3>
-        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>One week of partner work: a landing page, a product flow, or a pitch deck, etc. No retainer required.</p>
+        <p className="hx-price__desc" style={{ minHeight: DESC_MINH }}>One clear goal and one week of partner work: a landing page, a product flow, or a pitch deck. No retainer required.</p>
       </div>
       <div className="hx-price__amount">
         <span style={PRICE_EYEBROW}>One-time</span>
@@ -133,7 +133,7 @@ function Pricing({ refEl, onNav }) {
           <span className="hx-price-arrow" aria-hidden="true"><i className="ph-bold ph-arrow-right" /></span>
         </div>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 840 }}>
-          Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. Six months after their start date, founding partners move to the standard $2,999 rate or a custom agreement.
+          Submit as many requests as you like. I work on one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. Six months after their start date, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 840 }}>
           Marketing sites and landing pages in Framer or Webflow are included. Heavier builds (custom code, integrations, migrations or e-commerce) are scoped together and quoted before any work starts.
@@ -147,25 +147,25 @@ const FAQS = [
   ["Why shouldn't I just hire a full-time designer?",
    "Hiring a senior in-house designer means salary, tools, onboarding, and downtime. Hongix gives you that same strategic eye on demand, so you only pay for the design support you actually need."],
   ["What is the free design teardown?",
-   "Share your website or product and Gitta records a short video (5–10 minutes) on the three things holding it back, and how to fix them. It usually arrives within five business days. Free, with no obligation. We do a limited number each month."],
+   "Share your website or product and I'll record a short video (5–10 minutes) on the three things holding it back, and how to fix them. It usually arrives within five business days. Free, with no obligation. I do a limited number each month."],
   ["What exactly is the 1-Week Pilot?",
-   "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 hours on average, revisions within the week, Figma file and Loom walkthrough included. One pilot per company. If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made."],
+   "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 hours on average, revisions within the week, Figma file and Loom walkthrough included. One pilot per company. If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything I made."],
   ["How does the queue work, and how fast will I get designs?",
-   "You queue as much as you like, and we work one active request at a time so every deliverable gets senior focus. Requests are delivered in 48 hours on average. Larger builds like a full website are split into milestones, so you keep getting new work every 48 hours or so."],
+   "You queue as much as you like, and I work on one active request at a time so every deliverable gets senior focus. Requests are delivered in 48 hours on average. Larger builds like a full website are split into milestones, so you keep getting new work every 48 hours or so."],
   ["Do you take small one-off projects?",
    <>Yes. Most single requests fit the 1-Week Pilot. For anything smaller, email <a href="mailto:hello@hongix.com" style={{ color: 'var(--ink)', fontWeight: 600 }}>hello@hongix.com</a> with a short brief and you'll get a quote, no call needed. If you'd rather talk it through, book a call.</>],
   ["Do you charge hourly?",
    "No. Flat monthly rate, or a flat pilot fee. No timesheets."],
   ["How exactly does the pause feature work?",
-   "Subscriptions run on a 31-day cycle. If you use 20 days and don't need more work that month, you can pause. The remaining 11 days are banked for up to 90 days. Give us five business days' notice when you're ready to restart."],
+   "Subscriptions run on a 31-day cycle. If you use 20 days and don't need more work that month, you can pause. The remaining 11 days are banked for up to 90 days. Give me five business days' notice when you're ready to restart."],
   ["Are there any creative services you do not cover?",
    "To keep speed and quality high, Hongix stays focused on core design. That means no 3D modeling, heavy document typesetting, complex custom app architecture, or non-design work like copywriting, standalone business strategy, and SEO research."],
   ["Is website development included?",
-   "Yes, for most sites. Gitta designs and builds marketing sites and landing pages in Framer or Webflow as part of your plan. What decides extra cost is complexity, not the platform: custom code or plugins, third-party integrations, site migrations, e-commerce or complex CMS architecture are scoped separately. You get a fixed quote before any work starts, so there are never surprise charges."],
+   "Yes, for most sites. I design and build marketing sites and landing pages in Framer or Webflow as part of your plan. What decides extra cost is complexity, not the platform: custom code or plugins, third-party integrations, site migrations, e-commerce or complex CMS architecture are scoped separately. You get a fixed quote before any work starts, so there are never surprise charges."],
   ["Do you offer refunds?",
-   "Yes, once. If you start directly on a Partner plan and the first week isn't the right fit, tell us within 7 days and we'll refund 75% of your first month. You keep everything delivered that week. If you started with a 1-Week Pilot, the pilot was your trial week, so this refund doesn't apply, and the pilot fee is still credited to your first month."],
+   "Yes, once. If you start directly on a Partner plan and the first week isn't the right fit, tell me within 7 days and I'll refund 75% of your first month. You keep everything delivered that week. If you started with a 1-Week Pilot, the pilot was your trial week, so this refund doesn't apply, and the pilot fee is still credited to your first month."],
   ["What is the founding rate?",
-   "Our first two partners pay $1,999 a month instead of $2,999, held for six months from their start date. In return, we ask to publish a short case study of our work together. The six months run on the calendar, so pausing doesn't extend them, and the rate ends if you cancel. After that, the standard rate applies, or we agree a custom plan."],
+   "The first two partners pay $1,999 a month instead of $2,999, held for six months from their start date. In return, I ask to publish a short case study of our work together. The six months run on the calendar, so pausing doesn't extend them, and the rate ends if you cancel. After that, the standard rate applies, or we agree on a custom plan."],
 ];
 
 function Faq({ refEl }) {

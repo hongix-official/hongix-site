@@ -23,7 +23,7 @@ function loadTurnstile() {
   return turnstileReady;
 }
 
-const FALLBACK_MSG = 'Something went wrong sending your details. Please email hello@hongix.com and we will get back to you.';
+const FALLBACK_MSG = 'Something went wrong sending your details. Please email hello@hongix.com and I will get back to you.';
 
 const TEARDOWN = 'Free design teardown';
 const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Development', TEARDOWN, 'Not sure yet'];
@@ -32,23 +32,23 @@ const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Deve
 const PLAN_COPY = {
   '1-Week Pilot': {
     title: 'Start a pilot',
-    sub: "Tell us about your goal and we'll set up a quick kickoff call to scope your pilot week.",
+    sub: "Tell me about your goal and I'll set up a quick kickoff call to scope your pilot week.",
   },
   'Hongix Partner': {
     title: 'Apply for a founding spot',
-    sub: "Two founding spots at $1,999/month. Tell us a little about you and we'll be in touch.",
+    sub: "Two founding spots at $1,999/month. Tell me a little about you and I'll be in touch.",
   },
   'Hongix Partner + Advanced Development': {
     title: 'Apply for a founding spot',
-    sub: "Two founding spots at $1,999/month. Tell us about your project and we'll be in touch.",
+    sub: "Two founding spots at $1,999/month. Tell me about your project and I'll be in touch.",
   },
   [TEARDOWN]: {
     title: 'Get a free design teardown',
-    sub: "Share your website or product. Gitta records a short video on the three things holding it back, and how to fix them. Free, no strings.",
+    sub: "Share your website or product. I'll record a short video on the three things holding it back, and how to fix them. Free, no strings.",
   },
   'Not sure yet': {
     title: "Let's work together",
-    sub: "Tell us a little about what you're building and we'll point you to the right fit.",
+    sub: "Tell me a little about what you're building and I'll point you to the right fit.",
   },
 };
 
@@ -158,7 +158,7 @@ export function WaitlistModal({ open, plan, onClose }) {
             <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 64, height: 64, background: 'var(--mint-300)', border: '1px solid var(--line)', borderRadius: 999, fontSize: 32, marginBottom: 14 }}><i className="ph-bold ph-check-circle" /></span>
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, margin: '0 0 8px' }}>Application received</h3>
             <p style={{ color: 'var(--ink-soft)', margin: '0 0 20px' }}>
-              Thanks{name.trim() ? `, ${name.trim().split(' ')[0]}` : ''}. We'll be in touch about your <strong style={{ color: 'var(--ink)' }}>{choice}</strong> shortly.
+              Thanks{name.trim() ? `, ${name.trim().split(' ')[0]}` : ''}. I'll be in touch about your <strong style={{ color: 'var(--ink)' }}>{choice}</strong> shortly.
             </p>
             <Button variant="primary" size="lg" full onClick={onClose}>Done</Button>
           </div>
@@ -204,7 +204,7 @@ export function WaitlistModal({ open, plan, onClose }) {
                 </Button>
               </div>
               <p style={{ margin: 0, textAlign: 'center', fontSize: 12.5, color: 'var(--ink-faint)' }}>
-                {needsLink ? "No spam. We'll only email you about your teardown." : "No spam. We'll only email you about your spot."}
+                {needsLink ? "No spam. I'll only email you about your teardown." : "No spam. I'll only email you about your spot."}
               </p>
             </form>
           </>

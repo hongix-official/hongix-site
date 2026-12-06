@@ -34,7 +34,7 @@ const WORK_CHAPTERS = [
     img: CASE_IMG + 'sd-cover.jpg',
     headline: 'Turning finished kitchens into stories homeowners could see themselves in.',
     problem: 'Great product, strong presence, but the ads only showed cabinets. Homeowners worried about cost never saw why people chose it.',
-    move: 'We rebuilt the campaign around real customer stories: short story-led ads into a focused landing page with no distractions and one clear next step.',
+    move: 'I rebuilt the campaign around real customer stories: short story-led ads into a focused landing page with no distractions and one clear next step.',
     facts: [['5.4%', 'click-through, best story ad'], ['4,327', 'link clicks, best story ad'], ['10', 'campaign videos, 9 customer stories']],
     story: '/blog/swedish-door-storytelling-campaign/',
   },
@@ -96,7 +96,7 @@ function WorkChapter({ c, flip }) {
         <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-.025em', lineHeight: 1.15, fontSize: 'clamp(1.45rem, 1rem + 1.6vw, 2rem)', margin: '6px 0 0', textWrap: 'balance' }}>{c.headline}</h2>
         <div style={{ display: 'grid', gap: 14, marginTop: 22 }}>
           <p style={{ margin: 0, fontSize: '.98rem', lineHeight: 1.6, color: 'var(--ink-soft)' }}><span style={{ ...mono, color: 'var(--ink)', marginRight: 8 }}>The problem</span>{c.problem}</p>
-          <p style={{ margin: 0, fontSize: '.98rem', lineHeight: 1.6, color: 'var(--ink-soft)' }}><span style={{ ...mono, color: 'var(--ink)', marginRight: 8 }}>Our move</span>{c.move}</p>
+          <p style={{ margin: 0, fontSize: '.98rem', lineHeight: 1.6, color: 'var(--ink-soft)' }}><span style={{ ...mono, color: 'var(--ink)', marginRight: 8 }}>My move</span>{c.move}</p>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 24 }}>
           {c.facts.map(([v, l]) => (
@@ -177,7 +177,7 @@ function WorkShowcase({ onNav }) {
 
         <div style={{ marginTop: 'clamp(80px, 11vw, 140px)', borderTop: '1px solid var(--line)', paddingTop: 'var(--space-7)' }}>
           <div style={{ fontFamily: 'var(--font-mono)', fontWeight: 700, fontSize: 12, letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--ink-faint)' }}>Also built by Hongix</div>
-          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-.02em', fontSize: 'var(--text-xl)', margin: '10px 0 0' }}>Our own products, live right now.</h2>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-.02em', fontSize: 'var(--text-xl)', margin: '10px 0 0' }}>My own products, live right now.</h2>
           <div className="hx-work-grid" style={{ marginTop: 'var(--space-6)' }}>
             {WORK_APPS.map((app, i) => <WorkCard key={i} app={app} />)}
           </div>
