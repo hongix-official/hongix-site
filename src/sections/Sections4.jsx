@@ -135,7 +135,7 @@ function Pricing({ refEl, onNav }) {
         <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 840 }}>
           Submit as many requests as you like. We work one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. Six months after their start date, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
-        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 560 }}>
+        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 840 }}>
           Marketing sites and landing pages in Framer or Webflow are included. Heavier builds (custom code, integrations, migrations or e-commerce) are scoped together and quoted before any work starts.
         </p>
       </div>
