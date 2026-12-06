@@ -21,9 +21,9 @@ const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, le
    it renders at the bottom of that company's tile. */
 // Most recent first. The current public-sector role is shown without naming the employer (kept private on purpose).
 const WORKED_WITH = [
-  { name: 'A Canadian municipality', kind: 'Public sector · Now', what: 'Leading visual brand governance: campaigns, guidelines and external agencies', tone: 'var(--ink)' },
+  { name: 'Canadian municipality', kind: 'Public sector · Now', what: 'Visual brand governance: social media & campaign graphics, brand identity, marketing collateral', tone: 'var(--ink)' },
   { name: 'U7 Solutions', kind: 'Client', what: 'Marketing graphics & web design', tone: 'var(--mint-400)' },
-  { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & motion', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
+  { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & AI-assisted design', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
   { name: 'Creaba', kind: 'Pro bono', what: 'Brand identity & guidelines, social graphics', tone: 'var(--lilac-400)', href: '/blog/creaba-brand-strategy/' },
   { name: 'Nokia', kind: 'In-house', what: 'UX research', tone: 'var(--sky-400)' },
   { name: 'beepnow Systems', kind: 'In-house', what: 'UI design', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
@@ -43,7 +43,7 @@ function MoreTile() {
       <span className="hx-ww__bar" aria-hidden="true" />
       <div className="hx-ww__name">… And more</div>
       <div className="hx-ww__what">
-        Including{' '}
+        Including projects for{'\u00a0'}
         {MORE_WORK.map(([name, href], i) => (
           <React.Fragment key={name}>
             <a href={href} style={{ color: 'var(--ink)', fontWeight: 600, textDecorationColor: 'var(--line-strong)', textUnderlineOffset: 3 }}>{name}</a>
