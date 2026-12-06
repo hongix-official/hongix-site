@@ -142,7 +142,7 @@ function WorkShowcase({ onNav }) {
   // Set the page's own head metadata (captured by the prerender snapshot).
   React.useEffect(() => {
     const title = 'Selected work · Case studies | Hongix Design Labs';
-    const desc = 'Selected product, launch and growth work led by Hongix founder Gitta: Swedish Door, Honey Badger Labs and beepDelivery, plus Logbill and Reamly.';
+    const desc = 'Selected product, launch and growth work led by Hongix founder Gitta: Swedish Door, CAF-FCA Alberta, St. Patrick\'s Home of Ottawa, Honey Badger Labs and beepDelivery, plus Logbill and Reamly.';
     document.title = title;
     const upd = (sel, attr, val) => { const el = document.head.querySelector(sel); if (el) el.setAttribute(attr, val); };
     upd('meta[name="description"]', 'content', desc);
@@ -165,7 +165,7 @@ function WorkShowcase({ onNav }) {
           Work that moved <span className="hx-serif">the business forward.</span>
         </h1>
         <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', margin: '18px 0 0', maxWidth: '44rem' }}>
-          Selected projects led by Gitta, Hongix's founder, across product, launch and growth for teams in Tokyo, the US and Canada. Each one starts with a business problem, not a deliverable.
+          Selected projects led by Gitta, Hongix's founder, across product, launch and growth for teams in Japan, the US and Canada. Each one starts with a business problem, not a deliverable.
         </p>
         <a href="https://www.figma.com/proto/7Rn1FZK5whghhOnShJGn7A/Gitta-s-workspace?node-id=1318-853&viewport=-591%2C-196%2C0.07&t=mF2lSkMwVZlL5euj-1&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1" target="_blank" rel="noopener" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 18, fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--ink)', textDecoration: 'none' }}>
           <span style={{ borderBottom: '2px solid var(--yellow-400)', paddingBottom: 2 }}>View the website design portfolio (Figma)</span> <span aria-hidden="true">↗</span>
@@ -186,7 +186,7 @@ function WorkShowcase({ onNav }) {
         <div style={{ marginTop: 'var(--space-8)', background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'var(--space-8)', textAlign: 'center' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'var(--text-2xl)', letterSpacing: '-.02em', margin: 0, textWrap: 'balance' }}>Curious what I'd change on yours?</h2>
           <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', margin: '12px auto 0', maxWidth: '46ch' }}>
-            Send your website or product and get a free 5 to 10 minute video teardown: the three things holding it back, and how to fix them.
+            Send your website or product and get a free 5–10 minute video teardown: the three things holding it back, and how to fix them.
           </p>
           <div style={{ marginTop: 22, display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <BtnW variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</BtnW>

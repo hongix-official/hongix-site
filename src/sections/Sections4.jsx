@@ -123,7 +123,7 @@ function Pricing({ refEl, onNav }) {
   return (
     <section id="pricing" ref={refEl} className="hx-section">
       <div className="hx-container">
-        <SH4 align="center" title="Start small, then go further"
+        <SH4 align="center" size="xl" title="Start small, then go further"
           maxw="none" sub={<>Three steps, each one <u>optional</u>. Move on only when the work has earned it.</>} />
         <div className="hx-price-grid" style={{ position: 'relative', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)', maxWidth: 980, margin: '0 auto', alignItems: 'stretch' }}>
           <TeardownRow onNav={onNav} />
@@ -147,7 +147,7 @@ const FAQS = [
   ["Why shouldn't I just hire a full-time designer?",
    "Hiring a senior in-house designer means salary, tools, onboarding, and downtime. Hongix gives you that same strategic eye on demand, so you only pay for the design support you actually need."],
   ["What is the free design teardown?",
-   "Share your website or product and Gitta records a short video (5 to 10 minutes) on the three things holding it back, and how to fix them. It usually arrives within five business days. Free, with no obligation. We do a limited number each month."],
+   "Share your website or product and Gitta records a short video (5–10 minutes) on the three things holding it back, and how to fix them. It usually arrives within five business days. Free, with no obligation. We do a limited number each month."],
   ["What exactly is the 1-Week Pilot?",
    "One design request (a landing page, a product flow, or a pitch deck), scoped in a kickoff call and delivered within a week. First draft in 48 hours on average, revisions within the week, Figma file and Loom walkthrough included. One pilot per company. If you continue as a Partner, the full $499 is credited to your first month. If not, you keep everything we made."],
   ["How does the queue work, and how fast will I get designs?",
@@ -186,7 +186,7 @@ function Faq({ refEl }) {
   return (
     <section id="faq" ref={refEl} className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container" style={{ maxWidth: 820 }}>
-        <SH4 align="center" title="Questions, answered" />
+        <SH4 align="center" size="xl" title="Questions, answered" />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
           {FAQS.map(([q, a], i) => (
             <FaqItem key={i} question={q} open={open === i} onToggle={(n) => setOpen(n ? i : -1)}>{a}</FaqItem>

@@ -1,5 +1,5 @@
 /* Hongix website — WhyHongix, Testimonials. (Audience personas now live in Services.) */
-const { Card: Card3, Badge: Badge3, Avatar: Avatar3 } = window.HongixDesignSystem_ffb926;
+const { Card: Card3, Avatar: Avatar3 } = window.HongixDesignSystem_ffb926;
 const SH3 = window.SectionHead;
 
 const WHY = [

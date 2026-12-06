@@ -2,7 +2,7 @@
    ExperienceStrip (who Gitta has worked with), SelectedWork (real case studies),
    MeetGitta (the founder), Teardown (the free first step).
    Data for SelectedWork comes from Work.jsx (window.WORK_CHAPTERS). */
-const { Button: BtnH, Badge: BadgeH } = window.HongixDesignSystem_ffb926;
+const { Button: BtnH } = window.HongixDesignSystem_ffb926;
 const SHH = window.SectionHead;
 
 // Gitta's photo (About circle + Teardown camera bubble). Set to '' to fall back to a
@@ -55,7 +55,7 @@ function MoreTile() {
   );
 }
 
-function WorkedTile({ w, i }) {
+function WorkedTile({ w }) {
   const Tag = w.href ? 'a' : 'div';
   return (
     <Tag {...(w.href ? { href: w.href } : {})} className={'hx-ww' + (w.href ? ' hx-ww--link' : '')} style={{ '--ww-tone': w.tone }}>
@@ -85,7 +85,7 @@ function ExperienceStrip() {
           </h2>
         </div>
         <div className="hx-ww-grid">
-          {WORKED_WITH.map((w, i) => <WorkedTile key={w.name} w={w} i={i} />)}
+          {WORKED_WITH.map((w) => <WorkedTile key={w.name} w={w} />)}
           <MoreTile />
         </div>
       </div>
@@ -151,7 +151,7 @@ function SelectedWork() {
 }
 
 const BACKGROUND = [
-  ['ph-device-mobile', 'Product UI design', '4 years as an in-house UI designer at a startup, designing web and mobile apps for HR and food delivery'],
+  ['ph-device-mobile', 'Product UI design', '4 years as an in-house UI designer at a startup, designing web and mobile apps for HR and food delivery.'],
   ['ph-magnifying-glass', 'UX research', 'User research for design systems and network software through surveys, tree testing, card sorting and interviews.'],
   ['ph-megaphone', 'Brand & marketing design', 'Creative design for businesses, spanning visual identities, websites, marketing graphics and video content.'],
   ['ph-buildings', 'Municipal brand design', 'In-house graphic design for a Canadian municipality, creating campaign visuals, social content and marketing collateral.'],
@@ -213,7 +213,7 @@ function Teardown({ onNav }) {
               See what's holding your site back, before you spend anything
             </h2>
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '48ch', margin: '14px 0 0' }}>
-              Send your website or product. I'll record a 5-10 minute video on the three issues costing you the most, and how to fix them. Usually within five business days. No call, no obligation.
+              Send your website or product. I'll record a 5–10 minute video on the three issues costing you the most, and how to fix them. Usually within five business days. No call, no obligation.
             </p>
             <div style={{ marginTop: 'var(--space-6)' }}>
               <BtnH variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</BtnH>
