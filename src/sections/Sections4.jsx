@@ -105,14 +105,11 @@ function PartnerCard({ onNav }) {
 /* Slim first rung: the free teardown, spanning both cards. */
 function TeardownRow({ onNav }) {
   return (
-    <div className="hx-td-row" style={{ gridColumn: '1 / -1', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '20px 26px' }}>
-      <span style={{ flex: 'none', width: 46, height: 46, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'var(--yellow-300)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', fontSize: 22 }}><i className="ph-bold ph-video-camera" /></span>
-      <div style={{ minWidth: 0 }}>
-        <div style={{ marginBottom: 6 }}><StepLabel n="1" text="Free" /></div>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-          <h3 className="hx-price__name" style={{ margin: 0 }}>Free design teardown</h3>
-        </div>
-        <p style={{ margin: '4px 0 0', fontSize: 15, color: 'var(--ink-soft)' }}>A 5–10 minute video highlighting three things holding your website or product back, with actionable recommendations on how to fix them.</p>
+    <div className="hx-td-row" style={{ gridColumn: '1 / -1', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '24px 28px' }}>
+      <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <StepLabel n="1" text="Free" />
+        <h3 className="hx-price__name" style={{ margin: '4px 0 0' }}>Free design teardown</h3>
+        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.5, color: 'var(--ink-soft)', maxWidth: '58ch' }}>A 5–10 minute video highlighting three things holding your website or product back, with actionable recommendations on how to fix them.</p>
       </div>
       <div className="hx-td-row__cta"><Btn4 variant="ghost" size="md" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</Btn4></div>
     </div>

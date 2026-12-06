@@ -134,8 +134,8 @@
   }
   @media (max-width: 560px) { .hx-hide-sm { display: none !important; } }
   /* Pricing step 1 row: icon | text | button; when narrow the button drops under the text, aligned with it. */
-  .hx-td-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 18px; row-gap: 14px; }
-  @media (max-width: 720px) { .hx-td-row { grid-template-columns: auto minmax(0, 1fr); align-items: start; } .hx-td-row__cta { grid-column: 2; } }
+  .hx-td-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 32px; row-gap: 18px; }
+  @media (max-width: 720px) { .hx-td-row { grid-template-columns: minmax(0, 1fr); } }
   /* Pricing at 901–980px: the Partner description runs a line longer, so reserve 4 lines to keep the prices aligned. */
   @media (min-width: 901px) and (max-width: 980px) { .hx-price__desc { min-height: 88px !important; } }
   /* Small phones: tighten the header pill so logo + CTA + menu always fit. */
