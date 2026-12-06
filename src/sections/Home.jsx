@@ -26,7 +26,7 @@ const WORKED_WITH = [
   { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & AI-assisted design', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
   { name: 'Creaba', kind: 'Pro bono', what: 'Brand identity & guidelines, social graphics', tone: 'var(--lilac-400)', href: '/blog/creaba-brand-strategy/' },
   { name: 'Nokia', kind: 'In-house', what: 'UX research', tone: 'var(--sky-400)' },
-  { name: 'beepnow Systems', kind: 'In-house', what: 'UI design', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
+  { name: 'beepnow Systems', kind: 'In-house', what: 'Product & UI design', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
 ];
 
 // Last, full-width tile: more brands, each linking to its case study.
