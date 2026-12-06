@@ -22,11 +22,18 @@ const MONO = { fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, le
 // Current senior public-sector role: shown without naming the employer (kept private on purpose).
 const WORKED_NOW = { name: 'A Canadian municipality', kind: 'Public sector · Now', what: 'Leading visual brand governance: campaigns, guidelines and external agencies', tone: 'var(--ink)', wide: true };
 
+// "…and more" line under the grid: real clients with a case study on the blog.
+const MORE_WORK = [
+  ['CAF-FCA Alberta', '/blog/caf-fca-alberta-skillscheck-campaign/'],
+  ["St. Patrick's Home of Ottawa", '/blog/st-patricks-home-website/'],
+  ['Q-Square Business Intelligence', '/blog/q2bi-brand-guidelines/'],
+];
+
 const WORKED_WITH = [
   { name: 'Swedish Door Co.', kind: 'Client', what: 'Story-led campaign videos', tone: 'var(--coral-400)', href: '/blog/swedish-door-storytelling-campaign/' },
   { name: 'Honey Badger Labs', kind: 'Client', what: 'Graphics, web, video & motion', tone: 'var(--yellow-400)', href: '/blog/honey-badger-labs-homepage/' },
   { name: 'U7 Solutions', kind: 'Client', what: 'Marketing graphics & web design', tone: 'var(--mint-400)' },
-  { name: 'Creaba', kind: 'Client', what: 'Brand identity & guidelines, social graphics', tone: 'var(--lilac-400)' },
+  { name: 'Creaba', kind: 'Client', what: 'Brand identity & guidelines, social graphics', tone: 'var(--lilac-400)', href: '/blog/creaba-brand-strategy/' },
   { name: 'Nokia', kind: 'In-house', what: 'UX research', tone: 'var(--sky-400)' },
   { name: 'beepnow Systems', kind: 'In-house', what: 'UI design', tone: 'var(--coral-300)', href: '/blog/beepdelivery-phone-orders/' },
 ];
@@ -64,6 +71,15 @@ function ExperienceStrip() {
           {WORKED_WITH.map((w, i) => <WorkedTile key={w.name} w={w} i={i} />)}
           <WorkedTile w={WORKED_NOW} i={-1} />
         </div>
+        <p className="hx-ww-more" style={{ margin: '16px 0 0', fontSize: 15.5, lineHeight: 1.55, color: 'var(--ink-soft)' }}>
+          …and more, including{' '}
+          {MORE_WORK.map(([name, href], i) => (
+            <React.Fragment key={name}>
+              <a href={href} style={{ color: 'var(--ink)', fontWeight: 600, textDecorationColor: 'var(--line-strong)', textUnderlineOffset: 3 }}>{name}</a>
+              {i < MORE_WORK.length - 2 ? ', ' : i === MORE_WORK.length - 2 ? ' and ' : '.'}
+            </React.Fragment>
+          ))}
+        </p>
       </div>
     </section>
   );
@@ -152,7 +168,7 @@ function MeetGitta({ onNav }) {
           <div>
             <SHH size="xl" titleMaxw="none" title="Hi, I'm Gitta!" />
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: 638, margin: 0 }}>
-              I've spent 6+ years designing products, brands and marketing for teams in Japan, the US and Canada. I started Hongix to be the partner I wish early teams had: someone who understands the business first, then designs.
+              I've spent 7+ years designing products, brands and marketing for teams in Japan, the US and Canada. I started Hongix to be the partner I wish early teams had: someone who understands the business first, then designs.
             </p>
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '58ch', margin: '14px 0 0' }}>
               Every project is designed by me, start to finish. I work with only two partners at a time, so yours gets my full attention.
@@ -185,7 +201,7 @@ function Teardown({ onNav }) {
       <div className="hx-container">
         <div className="hx-about-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 'var(--space-8)', alignItems: 'center', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-lg)', padding: 'var(--space-8)' }}>
           <div>
-            <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, lineHeight: 1.12, textWrap: 'balance', maxWidth: '22ch' }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: '16px 0 0', lineHeight: 1.12, textWrap: 'balance', maxWidth: '22ch' }}>
               See what's holding your site back, before you spend anything
             </h2>
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '48ch', margin: '14px 0 0' }}>
