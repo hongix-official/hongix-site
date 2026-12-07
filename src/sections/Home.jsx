@@ -80,7 +80,7 @@ function ExperienceStrip() {
     <section style={{ padding: 'var(--space-5) 0 var(--space-8)' }}>
       <div className="hx-container">
         <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px 24px', flexWrap: 'wrap', marginBottom: 18 }}>
-          <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, letterSpacing: '-.02em', lineHeight: 1.15 }}>
+          <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, letterSpacing: '-.02em', lineHeight: 1.15, textAlign: 'center', width: '100%' }}>
             Brands and teams I've designed for
           </h2>
         </div>
@@ -137,7 +137,7 @@ function SelectedWork() {
   return (
     <section id="work" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
-        <SHH size="xl" titleMaxw="none" title="Work that moved the business forward" />
+        <SHH align="center" size="xl" titleMaxw="none" title="Work that moved the business forward" />
         <div className="hx-case-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)' }}>
           {chapters.map((c) => <CaseCard key={c.n} c={c} />)}
         </div>
