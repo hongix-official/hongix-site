@@ -101,6 +101,7 @@
   }
   @media (max-width: 480px) { .hx-how__col figure > div.hx-how__figma:first-child { height: 360px !important; } }
   /* Card corners at half the design-system default (Gitta, Dec 2026); pills and small radii unchanged. */ html:root { --radius-md: 9px; --radius-lg: 13px; --radius-xl: 18px; --radius-2xl: 24px; }
+  html .hx-btn { border-radius: var(--radius-pill); } /* buttons stay full pills */
   .hx-ww-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: var(--bw) solid var(--line); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md); }
   .hx-ww { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 22px 24px 24px; background: var(--paper); color: var(--ink); text-decoration: none; min-height: 150px; transition: background var(--dur-base, .2s) var(--ease-out, ease); }
   .hx-ww__bar { position: absolute; left: 0; top: 0; height: 4px; width: 96px; background: var(--ww-tone); transition: width .45s var(--ease-out, ease); }
