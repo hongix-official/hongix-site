@@ -1,3 +1,6 @@
+import { TURNSTILE_SITE_KEY } from '../config.js';
+import { loadTurnstile } from '../waitlist.jsx';
+
 /* Hongix Local — /grande-prairie landing page (PREVIEW, from the "Hongix Local landing page spec" v1.1).
    Reuses the homepage's design-system components, tokens and section classes so it reads
    as the same brand. Own header (anchor nav) and footer; the contact form is a preview only. */
@@ -7,7 +10,8 @@ const SHL = window.SectionHead;
 const L_MONO = { fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
 const CHECK = <span className="hx-price__check"><i className="ph-bold ph-check" aria-hidden="true" /></span>;
 
-function lGo(id) {
+function lGo(id, service) {
+  if (service) window.dispatchEvent(new CustomEvent('hx-local-service', { detail: service }));
   const el = document.getElementById(id);
   if (el) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 80, behavior: 'smooth' });
 }
@@ -101,7 +105,7 @@ function Founding() {
               Complimentary website design and development for our first 3 to 5 selected Grande Prairie businesses.
             </p>
             <div style={{ marginTop: 'var(--space-6)' }}>
-              <BtnL variant="ink" size="lg" iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Apply for the Founding Client Program</BtnL>
+              <BtnL variant="ink" size="lg" iconRight="ph-arrow-right" onClick={() => lGo('contact', 'Founding Client Program')}>Apply for the Founding Client Program</BtnL>
             </div>
           </div>
           <div className="hx-price" style={{ background: 'var(--paper)' }}>
@@ -242,7 +246,7 @@ function PlanCard({ p, per }) {
       <ul className="hx-price__list">
         {p.items.map((f) => <li key={f} style={{ fontSize: 17 }}>{CHECK}{f}</li>)}
       </ul>
-      <BtnL variant={p.feature ? 'ink' : 'primary'} size="lg" full iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Get Started</BtnL>
+      <BtnL variant={p.feature ? 'ink' : 'primary'} size="lg" full iconRight="ph-arrow-right" onClick={() => lGo('contact', p.name)}>Get Started</BtnL>
     </div>
   );
 }
@@ -343,35 +347,110 @@ function LocalFaq() {
 
 const L_OPTIONS = ['Founding Client Program', 'Essential Website', 'Professional Website', 'Custom Website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
 
+const L_EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i;
+const L_FALLBACK = 'Something went wrong sending your message. Please email hello@hongix.com and we will get back to you.';
+
 function LocalContact() {
+  const [f, setF] = React.useState({ name: '', business: '', email: '', phone: '', website: '', message: '' });
   const [svc, setSvc] = React.useState('Founding Client Program');
+  const [trap, setTrap] = React.useState('');
+  const [token, setToken] = React.useState('');
+  const [status, setStatus] = React.useState('idle'); // idle | submitting | done | error
+  const [error, setError] = React.useState('');
+  const [touched, setTouched] = React.useState(false);
+  const widgetRef = React.useRef(null);
+  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
+
+  // CTAs elsewhere on the page preselect the service.
+  React.useEffect(() => {
+    const on = (e) => { if (L_OPTIONS.includes(e.detail)) setSvc(e.detail); };
+    window.addEventListener('hx-local-service', on);
+    return () => window.removeEventListener('hx-local-service', on);
+  }, []);
+
+  // Turnstile check, rendered only once the form scrolls near the viewport.
+  React.useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || status === 'done' || !widgetRef.current) return;
+    let id = null, cancelled = false;
+    const start = () => loadTurnstile().then((ts) => {
+      if (cancelled || !widgetRef.current) return;
+      id = ts.render(widgetRef.current, {
+        sitekey: TURNSTILE_SITE_KEY, appearance: 'interaction-only',
+        callback: (t) => setToken(t), 'expired-callback': () => setToken(''), 'error-callback': () => setToken(''),
+      });
+    }).catch(() => {});
+    const io = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '400px' });
+    io.observe(widgetRef.current);
+    return () => { cancelled = true; io.disconnect(); if (id !== null && window.turnstile) window.turnstile.remove(id); };
+  }, [status === 'done']);
+
+  const errs = {
+    name: f.name.trim().length < 2 ? 'Please enter your name.' : '',
+    business: f.business.trim().length < 2 ? 'Please enter your business name.' : '',
+    email: !L_EMAIL_RE.test(f.email.trim()) ? 'Please enter a valid email.' : '',
+  };
+  const valid = !errs.name && !errs.business && !errs.email;
+
+  const submit = async (e) => {
+    e.preventDefault();
+    setTouched(true);
+    if (!valid || status === 'submitting') return;
+    if (TURNSTILE_SITE_KEY && !token) { setStatus('error'); setError('Still checking you are human. Please try again in a moment, or email hello@hongix.com.'); return; }
+    setStatus('submitting'); setError('');
+    try {
+      const res = await fetch('/api/local-inquiry', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v.trim()])), service: svc, hx_trap: trap, turnstile: token }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      setStatus('done');
+    } catch (err) {
+      setStatus('error'); setError(L_FALLBACK);
+      if (TURNSTILE_SITE_KEY && window.turnstile) { window.turnstile.reset(); setToken(''); }
+    }
+  };
+
+  const card = { background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-md)', padding: 'clamp(20px, 3vw, 32px)' };
   return (
     <section id="contact" className="hx-section">
       <div className="hx-container">
         <div className="hx-book-grid" style={{ display: 'grid', gridTemplateColumns: '.9fr 1.1fr', gap: 'var(--space-8)', alignItems: 'start', background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'clamp(24px, 5vw, 56px)' }}>
           <div>
             <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, lineHeight: 1.08 }}>Let's build something great together.</h2>
-            <p style={{ fontSize: 'var(--text-md)', margin: '16px 0 0', maxWidth: '40ch', opacity: .85 }}>Tell us a little about your business. We'd love to explore what we can create together.</p>
+            <p style={{ fontSize: 'var(--text-md)', margin: '16px 0 0', maxWidth: '40ch' }}>Tell us a little about your business. We'd love to explore what we can create together.</p>
           </div>
-          <form onSubmit={(e) => e.preventDefault()} style={{ background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-md)', padding: 'clamp(20px, 3vw, 32px)', display: 'grid', gap: 14 }}>
-            <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
-              <InputL label="Full name" required />
-              <InputL label="Business name" required />
-              <InputL label="Email" type="email" required />
-              <InputL label="Phone (optional)" type="tel" />
+          {status === 'done' ? (
+            <div role="status" style={{ ...card, textAlign: 'center', padding: 'clamp(28px, 4vw, 44px)' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 64, height: 64, background: 'var(--mint-300)', border: '1px solid var(--line)', borderRadius: 999, fontSize: 32, marginBottom: 14 }}><i className="ph-bold ph-check-circle" /></span>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 26, margin: '0 0 8px' }}>Thanks, {f.name.trim().split(' ')[0]}!</h3>
+              <p style={{ color: 'var(--ink-soft)', fontSize: 17, margin: 0 }}>We've received your message and will reply to {f.email.trim()} within 2 business days.</p>
             </div>
-            <InputL label="Current website (optional)" placeholder="https://" />
-            <div>
-              <span className="hx-field__label" style={{ display: 'block', marginBottom: 8 }}>Service of interest</span>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {L_OPTIONS.map((o) => (
-                  <button type="button" key={o} onClick={() => setSvc(o)} className={'hx-tag hx-tag--interactive' + (svc === o ? ' hx-tag--active' : '')} style={{ fontSize: 14 }}>{o}</button>
-                ))}
+          ) : (
+            <form onSubmit={submit} noValidate style={{ ...card, display: 'grid', gap: 14 }}>
+              <input type="text" name="hx_trap" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true"
+                style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+              <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+                <InputL label="Full name" autoComplete="name" value={f.name} onChange={set('name')} error={touched ? errs.name : ''} />
+                <InputL label="Business name" autoComplete="organization" value={f.business} onChange={set('business')} error={touched ? errs.business : ''} />
+                <InputL label="Email" type="email" autoComplete="email" value={f.email} onChange={set('email')} error={touched ? errs.email : ''} />
+                <InputL label="Phone (optional)" type="tel" autoComplete="tel" value={f.phone} onChange={set('phone')} />
               </div>
-            </div>
-            <TextareaL label="Tell us about your business" rows={4} />
-            <BtnL variant="ink" size="lg" full iconRight="ph-arrow-right" type="submit">Let's Talk</BtnL>
-          </form>
+              <InputL label="Current website (optional)" placeholder="https://" autoComplete="url" value={f.website} onChange={set('website')} />
+              <div>
+                <span className="hx-field__label" style={{ display: 'block', marginBottom: 8 }}>Service of interest</span>
+                <div role="radiogroup" aria-label="Service of interest" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {L_OPTIONS.map((o) => (
+                    <button type="button" role="radio" aria-checked={svc === o} key={o} onClick={() => setSvc(o)} className={'hx-tag hx-tag--interactive' + (svc === o ? ' hx-tag--active' : '')} style={{ fontSize: 14 }}>{o}</button>
+                  ))}
+                </div>
+              </div>
+              <TextareaL label="Tell us about your business" rows={4} value={f.message} onChange={set('message')} />
+              {TURNSTILE_SITE_KEY && <div ref={widgetRef} />}
+              {status === 'error' && <p role="alert" style={{ margin: 0, fontSize: 15, color: '#9b1c00' }}>{error}</p>}
+              <BtnL variant="ink" size="lg" full iconRight="ph-arrow-right" type="submit" disabled={status === 'submitting'}>{status === 'submitting' ? 'Sending…' : "Let's Talk"}</BtnL>
+            </form>
+          )}
         </div>
       </div>
     </section>
