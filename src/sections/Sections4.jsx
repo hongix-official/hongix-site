@@ -245,7 +245,7 @@ function BookCall({ refEl, onNav }) {
           <div>
             <Badge4 tone="ink" dot>15-minute discovery call</Badge4>
             <h2 style={{ fontSize: 'var(--text-3xl)', margin: '16px 0 0', textWrap: 'balance', maxWidth: '20ch' }}>Not sure where to start? <span className="hx-serif">Let's talk.</span></h2>
-            <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '40ch', margin: '14px 0 0' }}>
+            <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink)', maxWidth: '40ch', margin: '14px 0 0' }}>
               Pick a time that works for you and book a quick call with Gitta to see if Hongix is the right fit. No pressure, no pitch, just a real conversation about your design needs.
             </p>
             <ul style={{ listStyle: 'none', padding: 0, margin: '22px 0 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -255,7 +255,7 @@ function BookCall({ refEl, onNav }) {
                 </li>
               ))}
             </ul>
-            <p style={{ fontSize: 14.5, color: 'var(--ink-soft)', margin: '20px 0 0' }}>
+            <p style={{ fontSize: 14.5, color: 'var(--ink)', margin: '20px 0 0' }}>
               Prefer not to talk yet?{' '}
               <a href="#teardown" onClick={(e) => { e.preventDefault(); onNav && onNav('teardown'); }} style={{ color: 'var(--ink)', fontWeight: 700, borderBottom: '2px solid var(--paper)', textDecoration: 'none' }}>Get a free teardown instead →</a>
             </p>
