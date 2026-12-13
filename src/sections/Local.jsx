@@ -1,0 +1,407 @@
+/* Hongix Local — /grande-prairie landing page (PREVIEW, from the "Hongix Local landing page spec" v1.1).
+   Reuses the homepage's design-system components, tokens and section classes so it reads
+   as the same brand. Own header (anchor nav) and footer; the contact form is a preview only. */
+const { Button: BtnL, Badge: BadgeL, FaqItem: FaqItemL, Input: InputL, Textarea: TextareaL } = window.HongixDesignSystem_ffb926;
+const SHL = window.SectionHead;
+
+const L_MONO = { fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
+const CHECK = <span className="hx-price__check"><i className="ph-bold ph-check" aria-hidden="true" /></span>;
+
+function lGo(id) {
+  const el = document.getElementById(id);
+  if (el) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - 80, behavior: 'smooth' });
+}
+
+function LocalHeader() {
+  const [menu, setMenu] = React.useState(false);
+  const go = (id) => (e) => { e.preventDefault(); setMenu(false); lGo(id); };
+  const links = [['services', 'Services'], ['work', 'Our Work'], ['pricing', 'Pricing'], ['faq', 'FAQ']];
+  return (
+    <header className="hx-hdr" style={{ position: 'sticky', top: 0, zIndex: 50, padding: '18px 24px' }}>
+      <div className="hx-container">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, padding: '10px 14px 10px 18px', background: 'rgba(255,251,241,.82)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-pill)', boxShadow: 'var(--shadow-md)' }}>
+          <a href="#top" onClick={go('top')} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginLeft: 10 }}>
+            <img src="/assets/hongix-logo.svg" alt="Hongix" style={{ height: 34, width: 'auto', display: 'block' }} />
+            <span className="hx-local-tag" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--cream)', background: 'var(--coral-400)', padding: '4px 10px 5px', borderRadius: 'var(--radius-sm)', transform: 'rotate(-3deg)', display: 'inline-block' }}>Local</span>
+          </a>
+          <nav style={{ display: 'flex', gap: 4, marginLeft: 8 }} className="hx-hide-md">
+            {links.map(([id, l]) => (
+              <a key={id} href={'#' + id} onClick={go(id)} className="hx-navpill" style={{ padding: '8px 14px', borderRadius: 999, color: 'var(--ink)', textDecoration: 'none', fontWeight: 600, fontSize: 15 }}>{l}</a>
+            ))}
+          </nav>
+          <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 10 }}>
+            <BtnL className="hx-hdr-cta" variant="primary" size="sm" iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Get in touch</BtnL>
+            <button type="button" className="hx-show-md" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}
+              style={{ width: 38, height: 38, borderRadius: 999, border: '1px solid var(--line)', background: 'var(--paper)', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: 'var(--ink)', fontSize: 18 }}>
+              <i className={`ph-bold ${menu ? 'ph-x' : 'ph-list'}`} />
+            </button>
+          </div>
+        </div>
+        {menu && (
+          <nav className="hx-show-md" style={{ marginTop: 8, flexDirection: 'column', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)', padding: 8 }}>
+            {links.concat([['contact', 'Get in touch']]).map(([id, l]) => (
+              <a key={id} href={'#' + id} onClick={go(id)} style={{ padding: '12px 14px', borderRadius: 'var(--radius-md)', color: 'var(--ink)', textDecoration: 'none', fontWeight: 600 }}>{l}</a>
+            ))}
+          </nav>
+        )}
+      </div>
+    </header>
+  );
+}
+
+/* Hero visual: three real projects fanned out on the sunrise gradient. */
+function ProjectFan() {
+  const covers = [
+    ['/assets/work/cases/stp-cover.jpg', "St. Patrick's Home website", { left: '4%', top: '16%', transform: 'rotate(-6deg)' }],
+    ['/assets/work/cases/hbl-cover.jpg', 'Honey Badger Labs website', { right: '4%', top: '6%', transform: 'rotate(5deg)' }],
+    ['/assets/work/cases/sd-cover.jpg', 'Swedish Door Co. campaign', { left: '18%', bottom: '7%', transform: 'rotate(-1.5deg)' }],
+  ];
+  return (
+    <div style={{ position: 'relative', height: 468, background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
+      {covers.map(([src, alt, pos], i) => (
+        <img key={i} src={src} alt={alt} style={{ position: 'absolute', width: '64%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 'var(--radius-lg)', border: '3px solid var(--paper)', boxShadow: 'var(--shadow-xl)', ...pos }} />
+      ))}
+    </div>
+  );
+}
+
+function LocalHero() {
+  return (
+    <section id="top" style={{ position: 'relative', paddingTop: 'var(--space-7)', paddingBottom: 'var(--space-9)', overflow: 'hidden' }}>
+      <div className="hx-container">
+        <div className="hx-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 'var(--space-8)', alignItems: 'center' }}>
+          <div>
+            <div style={{ marginBottom: 18 }}><BadgeL tone="coral" dot>Independent design studio in Grande Prairie, AB</BadgeL></div>
+            <h1 style={{ fontSize: 'clamp(2.5rem, 1.5rem + 3.4vw, 4rem)', margin: 0, lineHeight: 1.04, maxWidth: 582 }}>Big design for local businesses.</h1>
+            <p style={{ fontSize: 'var(--text-lg, 1.2rem)', lineHeight: 1.5, color: 'var(--ink-soft)', margin: '22px 0 0', maxWidth: '44ch' }}>
+              Beautiful websites, stronger brands, and ongoing creative support for businesses right here in Grande Prairie.
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 32 }}>
+              <BtnL variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => lGo('founding')}>Apply for the Founding Client Program</BtnL>
+              <BtnL variant="ghost" size="lg" onClick={() => lGo('work')}>See Our Work</BtnL>
+            </div>
+            <p style={{ ...L_MONO, fontSize: 12.5, letterSpacing: '.04em', textTransform: 'none', margin: '22px 0 0' }}>No mandatory maintenance contracts. Your website, your choice.</p>
+          </div>
+          <ProjectFan />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ListCol({ title, items }) {
+  return (
+    <div>
+      <div style={{ ...L_MONO, marginBottom: 14 }}>{title}</div>
+      <ul className="hx-price__list" style={{ margin: 0, padding: 0 }}>
+        {items.map((t, i) => <li key={i} style={{ fontSize: 18 }}>{CHECK}{t}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+function Founding() {
+  return (
+    <section id="founding" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
+      <div className="hx-container" style={{ maxWidth: 1040 }}>
+        <div style={{ background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'clamp(28px, 5vw, 56px)' }}>
+          <BadgeL tone="ink" dot>Founding Client Program · 3 to 5 businesses</BadgeL>
+          <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: '18px 0 0', lineHeight: 1.08 }}>Your new website. On us.</h2>
+          <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink)', opacity: .8, margin: '14px 0 0', maxWidth: '56ch' }}>
+            We're designing and building websites free of charge for a small number of Grande Prairie businesses as we grow our local portfolio.
+          </p>
+          <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)', marginTop: 'var(--space-7)', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', padding: 'clamp(22px, 3vw, 32px)' }}>
+            <ListCol title="What you get" items={['No upfront design or build fees', 'A professionally designed site, up to 5 pages', 'A mobile-friendly layout', 'Full ownership of your website', 'Optional ongoing support, no required plan']} />
+            <ListCol title="What we ask in return" items={['A short written testimonial', 'A Google review', 'An introduction to one business that could use our help', 'Permission to show your project in our portfolio']} />
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 18, marginTop: 'var(--space-6)' }}>
+            <BtnL variant="ink" size="lg" iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Apply for the Founding Client Program</BtnL>
+            <span style={{ fontSize: 15, color: '#731500', maxWidth: '46ch' }}>Limited to 3 to 5 selected businesses and an agreed project scope. Hosting and domain costs are paid by you.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const L_SERVICES = [
+  ['ph-browser', 'var(--sky-300)', 'Website Design', 'Modern, responsive websites designed around your business and customers.'],
+  ['ph-palette', 'var(--coral-300)', 'Brand Identity', 'Distinctive visual identities that help your business stand out. Quoted per project.'],
+  ['ph-megaphone', 'var(--yellow-300)', 'Marketing Design', 'Social media graphics, promotional materials, menus, brochures and ad creatives.'],
+  ['ph-wrench', 'var(--mint-300)', 'Website Management', 'Reliable, optional support to keep your website up to date.'],
+];
+
+function LocalServices() {
+  return (
+    <section id="services" className="hx-section">
+      <div className="hx-container">
+        <SHL align="center" size="xl" titleMaxw="none" title="Everything your business needs to look its best." />
+        <div className="hx-why-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-5)' }}>
+          {L_SERVICES.map(([ic, tone, t, d]) => (
+            <div key={t} className="hx-card hx-card--pad-lg hx-card--hover" style={{ background: 'var(--paper)' }}>
+              <span style={{ width: 48, height: 48, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: tone, border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-xs)', fontSize: 24 }}><i className={`ph-bold ${ic}`} /></span>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22, letterSpacing: '-.02em', margin: '18px 0 8px' }}>{t}</h3>
+              <p style={{ fontSize: 17, lineHeight: 1.5, color: 'var(--ink-soft)', margin: 0 }}>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* Tags per the spec: Client work · Agency work · Concept. CAF-FCA and St. Patrick's were via U7 Solutions. */
+const L_WORK = [
+  { img: '/assets/work/cases/sd-cover.jpg', client: 'Swedish Door Co.', tag: 'Client work', tone: 'var(--coral-400)', what: 'Story-led ad campaign and landing page for a home renovation brand.', href: '/blog/swedish-door-storytelling-campaign/' },
+  { img: '/assets/work/cases/stp-cover.jpg', client: "St. Patrick's Home of Ottawa", tag: 'Agency work', tone: 'var(--lilac-400)', what: 'A care home website that answers families’ questions first.', href: '/blog/st-patricks-home-website/' },
+  { img: '/assets/work/cases/hbl-cover.jpg', client: 'Honey Badger Labs', tag: 'Client work', tone: 'var(--yellow-500)', what: 'Homepage redesign for a growth agency.', href: '/blog/honey-badger-labs-homepage/' },
+];
+
+function LocalWork() {
+  return (
+    <section id="work" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
+      <div className="hx-container">
+        <SHL align="center" size="xl" titleMaxw="none" title="Good design. Real impact." />
+        <div className="hx-case-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)' }}>
+          {L_WORK.map((c) => (
+            <a key={c.client} href={c.href} className="hx-case-card" style={{ display: 'flex', flexDirection: 'column', textDecoration: 'none', color: 'inherit', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', overflow: 'hidden', boxShadow: 'var(--shadow-md)' }}>
+              <img src={c.img} alt={c.client + ' project'} loading="lazy" style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', display: 'block', borderBottom: '1px solid var(--line)' }} />
+              <div style={{ padding: '20px 22px 24px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
+                <span className="hx-ww__kind" style={{ alignSelf: 'flex-start', fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', padding: '4px 9px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--cream)' }}>{c.tag}</span>
+                <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22, lineHeight: 1.2, letterSpacing: '-.02em', margin: 0 }}>{c.client}</h3>
+                <p style={{ fontSize: 16, color: 'var(--ink-soft)', margin: 0 }}>{c.what}</p>
+                <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15, marginTop: 'auto', paddingTop: 8 }}>
+                  <span style={{ borderBottom: '2px solid ' + c.tone, paddingBottom: 2 }}>Read the story</span> <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const L_STEPS = [
+  ['ph-chats-circle', 'var(--sky-300)', 'Discover', 'We learn about your business, customers and goals.'],
+  ['ph-pencil-ruler', 'var(--coral-300)', 'Design', 'We create a personalized website concept.'],
+  ['ph-rocket-launch', 'var(--yellow-300)', 'Build', 'We develop and launch your approved website.'],
+  ['ph-plant', 'var(--mint-300)', 'Grow', 'Manage your website yourself, or let us take care of it.'],
+];
+
+function LocalSteps() {
+  return (
+    <section id="how" className="hx-section">
+      <div className="hx-container">
+        <SHL align="center" size="xl" titleMaxw="none" title="From idea to live website." />
+        <div className="hx-why-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 'var(--space-5)' }}>
+          {L_STEPS.map(([ic, tone, t, d], i) => (
+            <div key={t} className="hx-card hx-card--pad-lg" style={{ background: 'var(--paper)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <span style={L_MONO}>0{i + 1}</span>
+                <span style={{ width: 40, height: 40, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: tone, border: 'var(--bw) solid var(--line)', borderRadius: 999, fontSize: 20 }}><i className={`ph-bold ${ic}`} /></span>
+              </div>
+              <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: '-.02em', margin: '18px 0 8px' }}>{t}</h3>
+              <p style={{ fontSize: 17, lineHeight: 1.5, color: 'var(--ink-soft)', margin: 0 }}>{d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const L_PLANS = [
+  { name: 'Website Care', price: '$79', tag: 'Keep your website running.', items: ['Uptime monitoring', 'Contact form and link checks', 'Basic tech support and domain help', 'Up to 30 minutes of content updates a month', 'Reply within 3 business days'] },
+  { name: 'Website Core', price: '$149', tag: 'Keep your website relevant.', feature: true, items: ['Everything in Care', 'Up to 1 hour of updates a month', 'Seasonal banners', 'Analytics summary and basic SEO checks', 'Google Business Profile updates', 'Reply within 2 business days'] },
+  { name: 'Website Plus', price: '$499', tag: 'Grow beyond your website.', items: ['Everything in Core', 'Up to 5 hours of design and website work a month', 'Social, promo and ad graphics', 'Menus, price lists, posters and brochures', 'Monthly creative planning', 'Reply within 1 business day'] },
+];
+const L_NOTES = [
+  'You pay for and own your hosting and domain.',
+  'Extra editor seats and paid third-party services, such as fonts, stock images, booking tools, plugins and ad spend, are separate.',
+  'Taxes are extra. Unused time doesn’t carry over to the next month.',
+  'Work beyond your monthly time is quoted first, then billed in 15-minute blocks at $90 an hour.',
+  'Reply times aren’t completion times. Larger projects and work beyond Website Plus are quoted separately.',
+];
+
+function LocalPricing() {
+  return (
+    <section id="pricing" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
+      <div className="hx-container">
+        <SHL align="center" size="xl" titleMaxw="none" title="Support that fits your business." sub="Choose the level of support you need. No mandatory maintenance subscription. All prices are in CAD." maxw="52ch" />
+        <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)', alignItems: 'stretch' }}>
+          {L_PLANS.map((p) => (
+            <div key={p.name} className={'hx-price' + (p.feature ? ' hx-price--feature' : '')}>
+              <div>
+                <h3 className="hx-price__name">{p.name}</h3>
+                <p className="hx-price__desc" style={{ fontSize: 18 }}>{p.tag}</p>
+              </div>
+              <div className="hx-price__amount">
+                <span className="hx-price__now">{p.price}</span>
+                <span className="hx-price__per">CAD / month</span>
+              </div>
+              <hr className="hx-price__hr" />
+              <ul className="hx-price__list">
+                {p.items.map((f) => <li key={f} style={{ fontSize: 17 }}>{CHECK}{f}</li>)}
+              </ul>
+              <BtnL variant={p.feature ? 'ink' : 'primary'} size="lg" full iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Get Started</BtnL>
+            </div>
+          ))}
+        </div>
+        <div className="hx-td-row" style={{ marginTop: 'var(--space-5)', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '24px 28px' }}>
+          <div style={{ minWidth: 0 }}>
+            <span style={L_MONO}>Self-managed option · No monthly Hongix fee</span>
+            <p style={{ fontSize: 18, color: 'var(--ink-soft)', margin: '8px 0 0', maxWidth: '70ch' }}>Prefer to manage your own website? We'll hand the project over to you. You pay your hosting and domain providers directly, update your own content, and contact us whenever you need help.</p>
+          </div>
+          <div className="hx-td-row__cta"><BtnL variant="ghost" size="md" iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Ask about it</BtnL></div>
+        </div>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 'var(--space-5) auto 0', maxWidth: 840, textAlign: 'center', color: 'var(--ink-soft)', fontSize: 15, lineHeight: 1.6 }}>
+          {L_NOTES.map((n) => <li key={n}>{n}</li>)}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const L_WHY = [
+  ['ph-map-pin', 'Based in Grande Prairie'], ['ph-medal', 'Professional design expertise'], ['ph-handshake', 'Personal service'],
+  ['ph-receipt', 'Clear pricing'], ['ph-sliders-horizontal', 'Flexible support'], ['ph-key', 'You own your website'], ['ph-lock-open', 'No mandatory maintenance contracts'],
+];
+
+function LocalWhy() {
+  return (
+    <section id="why" className="hx-section">
+      <div className="hx-container" style={{ textAlign: 'center' }}>
+        <SHL align="center" size="xl" titleMaxw="none" title="Local roots. Global design standards." sub="Trust, quality and long-term relationships, not low prices." maxw="48ch" />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center', maxWidth: 900, margin: '0 auto' }}>
+          {L_WHY.map(([ic, l]) => (
+            <span key={l} className="hx-tag" style={{ fontSize: 17, padding: '12px 18px' }}><i className={`ph-bold ${ic}`} aria-hidden="true" />{l}</span>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const L_FAQS = [
+  ['Is the website really free?', 'Yes. Selected founding clients get website design and development free of charge within an agreed scope. In return we ask for a testimonial, a Google review, an introduction to one business, and permission to show the project. Hosting, domain and paid third-party services are separate.'],
+  ['Why are you offering free websites?', 'We’re building our local portfolio and getting to know Grande Prairie businesses.'],
+  ['Do I have to sign up for a maintenance plan?', 'No. Every plan is optional.'],
+  ['Will I own my website?', 'Yes. We transfer the finished website project to you, subject to the platform’s and any third-party licence terms.'],
+  ['Can I update the website myself?', 'Yes. You can edit your content without coding.'],
+  ['Can I keep my existing domain?', 'Yes. We connect your existing domain to the new site.'],
+  ['What if I need more updates than my plan includes?', 'We send a quote first. Extra time is billed in 15-minute blocks, or you can move to a bigger plan.'],
+  ['What if I need other design work?', 'Ask for it per job, or choose a monthly plan.'],
+  ['Do you build more complex websites?', 'Yes. Larger sites, advanced features and custom integrations are quoted separately.'],
+];
+
+function LocalFaq() {
+  const [open, setOpen] = React.useState(0);
+  const [, remeasure] = React.useState(0);
+  React.useEffect(() => {
+    const bump = () => remeasure((n) => n + 1);
+    bump();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(bump);
+    window.addEventListener('resize', bump);
+    return () => window.removeEventListener('resize', bump);
+  }, []);
+  return (
+    <section id="faq" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
+      <div className="hx-container" style={{ maxWidth: 820 }}>
+        <SHL align="center" size="xl" title="Questions, answered" />
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          {L_FAQS.map(([q, a], i) => <FaqItemL key={i} question={q} open={open === i} onToggle={(n) => setOpen(n ? i : -1)}>{a}</FaqItemL>)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const L_OPTIONS = ['Founding Client Program', 'Website Design', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
+
+function LocalContact() {
+  const [svc, setSvc] = React.useState('Founding Client Program');
+  return (
+    <section id="contact" className="hx-section">
+      <div className="hx-container">
+        <div className="hx-book-grid" style={{ display: 'grid', gridTemplateColumns: '.9fr 1.1fr', gap: 'var(--space-8)', alignItems: 'start', background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'clamp(24px, 5vw, 56px)' }}>
+          <div>
+            <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, lineHeight: 1.08 }}>Let's build something great together.</h2>
+            <p style={{ fontSize: 'var(--text-md)', margin: '16px 0 0', maxWidth: '40ch', opacity: .85 }}>Tell us a little about your business. We'd love to explore what we can create together.</p>
+          </div>
+          <form onSubmit={(e) => e.preventDefault()} style={{ background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-md)', padding: 'clamp(20px, 3vw, 32px)', display: 'grid', gap: 14 }}>
+            <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+              <InputL label="Full name" required />
+              <InputL label="Business name" required />
+              <InputL label="Email" type="email" required />
+              <InputL label="Phone (optional)" type="tel" />
+            </div>
+            <InputL label="Current website (optional)" placeholder="https://" />
+            <div>
+              <span className="hx-field__label" style={{ display: 'block', marginBottom: 8 }}>Service of interest</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {L_OPTIONS.map((o) => (
+                  <button type="button" key={o} onClick={() => setSvc(o)} className={'hx-tag hx-tag--interactive' + (svc === o ? ' hx-tag--active' : '')} style={{ fontSize: 14 }}>{o}</button>
+                ))}
+              </div>
+            </div>
+            <TextareaL label="Tell us about your business" rows={4} />
+            <BtnL variant="ink" size="lg" full iconRight="ph-arrow-right" type="submit">Let's Talk</BtnL>
+          </form>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function LocalFooter() {
+  return (
+    <footer style={{ background: 'var(--ink)', color: 'var(--cream)' }}>
+      <div className="hx-container" style={{ padding: 'var(--space-8) var(--gutter) var(--space-6)' }}>
+        <div className="hx-foot-grid" style={{ display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: 'var(--space-7)', alignItems: 'start' }}>
+          <div>
+            <img src="/assets/hongix-logo-light.svg" alt="Hongix" style={{ height: 40, width: 'auto', display: 'block' }} />
+            <p style={{ color: 'rgba(255,246,226,.7)', maxWidth: '36ch', marginTop: 14 }}>Hongix Local, by Hongix Design Labs Inc. Grande Prairie, Alberta, Canada.</p>
+          </div>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <li><a href="mailto:hello@hongix.com" style={{ color: 'var(--cream)', textDecoration: 'none' }}>hello@hongix.com</a></li>
+            <li><a href="/" style={{ color: 'var(--cream)', textDecoration: 'none' }}>hongix.com: design for startups →</a></li>
+          </ul>
+        </div>
+        <div style={{ borderTop: '1px solid rgba(255,246,226,.16)', marginTop: 'var(--space-7)', paddingTop: 'var(--space-5)', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, fontSize: 13, color: 'rgba(255,246,226,.6)', fontFamily: 'var(--font-mono)' }}>
+          <span>© 2026 HONGIX DESIGN LABS INC.</span>
+          <span style={{ display: 'flex', gap: 20 }}><a href="#" style={{ color: 'inherit' }}>Privacy Policy</a><a href="#" style={{ color: 'inherit' }}>Terms of Service</a></span>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+function LocalPage() {
+  React.useEffect(() => { document.documentElement.dataset.rendered = 'local'; }, []);
+  return (
+    <React.Fragment>
+      <style>{`
+        .hx-local .hx-hero-grid > *, .hx-local .hx-book-grid > * { min-width: 0; }
+        .hx-local .hx-badge { white-space: normal; text-align: left; line-height: 1.35; }
+        @media (max-width: 560px) { .hx-local-tag { font-size: 12px !important; padding: 3px 7px 4px !important; } .hx-hdr .hx-container > div { gap: 8px !important; } .hx-hdr img { height: 28px !important; } .hx-hdr .hx-hdr-cta { padding-left: 12px !important; padding-right: 12px !important; } .hx-local .hx-btn { white-space: normal; text-align: center; } .hx-local .hx-why-grid { grid-template-columns: 1fr !important; } }
+        @media (min-width: 561px) and (max-width: 900px) { .hx-local .hx-why-grid { grid-template-columns: 1fr 1fr !important; } }
+      `}</style>
+      <LocalHeader />
+      <main className="hx-local">
+        <LocalHero />
+        <Founding />
+        <LocalServices />
+        <LocalWork />
+        <LocalSteps />
+        <LocalPricing />
+        <LocalWhy />
+        <LocalFaq />
+        <LocalContact />
+      </main>
+      <LocalFooter />
+    </React.Fragment>
+  );
+}
+
+window.LocalPage = LocalPage;
