@@ -35,7 +35,7 @@ const WORK_CHAPTERS = [
     headline: 'Turning finished kitchens into stories homeowners could see themselves in.',
     problem: 'Great product, strong presence, but the ads only showed cabinets. Homeowners worried about cost never saw why people chose it.',
     move: 'I rebuilt the campaign around real customer stories: short story-led ads into a focused landing page with no distractions and one clear next step.',
-    facts: [['5.4%', 'click-through, best story ad'], ['4,327', 'link clicks, best story ad'], ['10', 'campaign videos, 9 customer stories']],
+    facts: [['5.4%', 'click-through rate on story ad'], ['4,327', 'link clicks, best story ad'], ['10', 'campaign videos, 9 customer stories']],
     story: '/blog/swedish-door-storytelling-campaign/',
   },
   {
@@ -45,7 +45,7 @@ const WORK_CHAPTERS = [
     headline: 'Campaigns that speak to the reader, not the product.',
     problem: 'Three campaigns for two audiences, and a first draft that led with a platform nobody knew yet, so people had no reason to care or click.',
     move: 'Audience-first ads and landing pages: clearly for Alberta, built around each reader\'s problem, in plain language, on brand across all three campaigns.',
-    facts: [['3', 'campaigns for tradespeople & employers'], ['Ahead', 'of schedule, launch-ready'], ['2', 'audiences, one visual identity']],
+    facts: [['3', 'campaigns for tradespeople, employers'], ['Ahead', 'of schedule, launch-ready'], ['2', 'audiences, one visual identity']],
     story: '/blog/caf-fca-alberta-skillscheck-campaign/',
   },
   {

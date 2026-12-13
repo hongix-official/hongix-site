@@ -9,7 +9,7 @@ const SH4 = window.SectionHead;
 /* Shared eyebrow above each price — a full-width row so the big number below it
    lands on the same baseline across the Sprint and Partner cards. */
 const PRICE_EYEBROW = { width: '100%', fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
-const DESC_MINH = 66; // reserve ~3 lines so both card descriptions align
+const DESC_MINH = 81; // reserve ~3 lines so both card descriptions align
 
 /* Step label above each rung, so the three options read as an optional sequence
    (teardown → pilot → partner) without turning the section into anything but pricing. */
@@ -55,7 +55,7 @@ function SprintCard({ onNav }) {
       <p style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, letterSpacing: '.02em', color: 'var(--ink-faint)', margin: '-4px 0 0' }}>Includes Figma file + Loom walkthrough</p>
       <div style={{ flex: '1 0 auto' }} />
       <Btn4 variant="primary" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', '1-Week Pilot')}>Start a pilot</Btn4>
-      <p style={{ fontFamily: 'var(--font-body)', fontSize: 13.5, lineHeight: 1.5, color: 'var(--ink-soft)', textAlign: 'center', margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>A real week of work before committing to an ongoing partnership. One pilot per company.</p>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'var(--ink-soft)', textAlign: 'center', margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>A real week of work before committing to an ongoing partnership. One pilot per company.</p>
     </div>
   );
 }
@@ -96,7 +96,7 @@ function PartnerCard({ onNav }) {
         ))}
       </ul>
       <Btn4 variant="ink" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', 'Hongix Partner')}>Apply for a founding spot</Btn4>
-      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, fontFamily: "'Hanken Grotesk', system-ui, sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#731500' }}>Founding rate held for six months from your start date, then $2,999 · Two partners at a time</p>
+      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, fontFamily: "'Hanken Grotesk', system-ui, sans-serif", fontSize: 15, fontWeight: 400, letterSpacing: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#731500' }}>Founding rate held for six months from your start date, then $2,999 · Two partners at a time</p>
     </div>
   );
 }
@@ -108,7 +108,7 @@ function TeardownRow({ onNav }) {
       <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
         <StepLabel n="1" text="Free" />
         <h3 className="hx-price__name" style={{ margin: '4px 0 0' }}>Free design teardown</h3>
-        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.5, color: 'var(--ink-soft)', maxWidth: '58ch' }}>A 5–10 minute video highlighting three things holding your website or product back, with actionable recommendations on how to fix them.</p>
+        <p style={{ margin: 0, fontSize: 18, color: 'var(--ink-soft)', maxWidth: '58ch' }}>A 5–10 minute video highlighting three things holding your website or product back, with actionable recommendations on how to fix them.</p>
       </div>
       <div className="hx-td-row__cta"><Btn4 variant="ghost" size="md" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</Btn4></div>
     </div>
@@ -128,10 +128,10 @@ function Pricing({ refEl, onNav }) {
           {/* Desktop-only arrow between step 2 and step 3. */}
           <span className="hx-price-arrow" aria-hidden="true"><i className="ph-bold ph-arrow-right" /></span>
         </div>
-        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 840 }}>
+        <p style={{ textAlign: 'center', fontSize: 15, color: 'var(--ink-soft)', margin: 'var(--space-5) auto 0', maxWidth: 840 }}>
           Submit as many requests as you like. I work on one active request at a time, so every deliverable gets senior focus. Start with a pilot and the full $499 comes off your first month. Six months after their start date, founding partners move to the standard $2,999 rate or a custom agreement.
         </p>
-        <p style={{ textAlign: 'center', fontSize: 13.5, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 840 }}>
+        <p style={{ textAlign: 'center', fontSize: 15, color: 'var(--ink-soft)', margin: 'var(--space-3) auto 0', maxWidth: 840 }}>
           Marketing sites and landing pages in Framer or Webflow are included. Heavier builds (custom code, integrations, migrations or e-commerce) are scoped together and quoted before any work starts.
         </p>
       </div>

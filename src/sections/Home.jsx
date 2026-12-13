@@ -101,9 +101,9 @@ function CaseCard({ c }) {
       <div style={{ padding: '20px 22px 24px', display: 'flex', flexDirection: 'column', gap: 10, flex: 1 }}>
         <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--ink)' }}>{c.client}</div>
         <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 22, lineHeight: 1.2, letterSpacing: '-.02em', margin: 0, textWrap: 'balance' }}>{c.headline}</h3>
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 'auto', paddingTop: 8 }}>
-          <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 24, letterSpacing: '-.02em', color: c.tone }}>{v}</span>
-          <span style={{ fontSize: 13, color: 'var(--ink-soft)' }}>{l}</span>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, marginTop: 'auto', paddingTop: 8, fontSize: 16 }}>
+          <span style={{ fontWeight: 800, color: c.tone }}>{v}</span>
+          <span style={{ color: 'var(--ink-soft)' }}>{l}</span>
         </div>
         <span style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>
           <span style={{ borderBottom: '2px solid ' + c.tone, paddingBottom: 2 }}>Read the story</span> <span aria-hidden="true">→</span>
@@ -169,8 +169,8 @@ function MeetGitta({ onNav }) {
                 : <span aria-hidden="true" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 120, letterSpacing: '-.06em', color: 'rgba(255,251,241,.92)' }}>GP</span>}
             </div>
             <div style={{ position: 'absolute', left: 18, bottom: 18, background: 'var(--paper)', border: '1px solid var(--line)', borderRadius: 'var(--radius-md)', boxShadow: 'var(--shadow-md)', padding: '10px 14px' }}>
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15 }}>Gitta Ayu Putri</div>
-              <div style={{ fontSize: 12.5, color: 'var(--ink-soft)' }}>Founder &amp; designer, Hongix</div>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 18 }}>Gitta Ayu Putri</div>
+              <div style={{ fontSize: 16, color: 'var(--ink-soft)' }}>Founder &amp; designer, Hongix</div>
             </div>
           </div>
           <div>
