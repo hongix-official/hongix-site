@@ -99,10 +99,10 @@ function Founding() {
       <div className="hx-container" style={{ maxWidth: 1040 }}>
         <div className="hx-book-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-7)', alignItems: 'center', background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'clamp(28px, 5vw, 56px)' }}>
           <div>
-            <BadgeL tone="ink" dot>Founding Client Program · 3 to 5 businesses</BadgeL>
+            <BadgeL tone="ink" dot>Founding Client Program · 5 businesses</BadgeL>
             <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: '18px 0 0', lineHeight: 1.08 }}>Your new website. On us.</h2>
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink)', margin: '14px 0 0', maxWidth: '40ch' }}>
-              Complimentary website design and development for our first 3 to 5 selected Grande Prairie businesses.
+              Complimentary website design and development for our first 5 selected Grande Prairie businesses.
             </p>
             <div style={{ marginTop: 'var(--space-6)' }}>
               <BtnL variant="ink" size="lg" iconRight="ph-arrow-right" onClick={() => lGo('contact', 'Founding Client Program')}>Apply for the Founding Client Program</BtnL>
@@ -110,6 +110,7 @@ function Founding() {
           </div>
           <div className="hx-price" style={{ background: 'var(--paper)' }}>
             <div className="hx-price__amount">
+              <span className="hx-price__was">$799</span>
               <span className="hx-price__now">$0</span>
               <span className="hx-price__per">website design and development fee</span>
             </div>
@@ -117,7 +118,7 @@ function Founding() {
             <ul className="hx-price__list">
               {['Up to 5 custom-designed pages', 'Mobile-friendly design', 'Website ownership transfer', 'Optional ongoing support', 'No required maintenance plan'].map((t) => <li key={t} style={{ fontSize: 18 }}>{CHECK}{t}</li>)}
             </ul>
-            <p style={{ fontSize: 14.5, color: '#731500', margin: 0, lineHeight: 1.5 }}>Portfolio usage permission required. Limited to 3 to 5 selected businesses and an agreed project scope. Hosting, domain and third-party costs are separate.</p>
+            <p style={{ fontSize: 14.5, color: '#731500', margin: 0, lineHeight: 1.5 }}>Portfolio usage permission required. Limited to 5 selected businesses and an agreed project scope. Hosting, domain and third-party costs are separate.</p>
           </div>
         </div>
       </div>
