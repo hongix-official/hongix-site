@@ -186,7 +186,7 @@ function Steps({ refEl }) {
               <DeliveredArt />
             </figure>
             <StepCard step="3" icon="ph-rocket-launch" iconTone="yellow" title="Review and ship">
-              Delivered in 48 hours on average, with revisions built in. Pause or cancel anytime.
+              Delivered in 48 hours on average, with revisions built in.
             </StepCard>
           </div>
         </div>

@@ -224,7 +224,7 @@ function Hero({ onNav }) {
         <div className="hx-hero-grid" style={{ display: 'grid', gridTemplateColumns: '1.1fr .9fr', gap: 'var(--space-8)', alignItems: 'center' }}>
           <div>
             <h1 style={{ fontSize: 'clamp(2.5rem, 1.5rem + 3.4vw, 4rem)', margin: 0, lineHeight: 1.04, maxWidth: 582 }}>
-              Your design&nbsp;partner for founders &amp; growing brands
+              Your design partner from launch to scale
             </h1>
             <p style={{ margin: '22px 0 0' }}>
               <span className="hx-stamp" style={{
@@ -234,10 +234,10 @@ function Hero({ onNav }) {
                 padding: '9px 20px 10px', borderRadius: 'var(--radius-sm)',
                 transform: 'rotate(-2.5deg)', transformOrigin: 'left center',
                 boxShadow: 'var(--shadow-md)',
-              }}>In one subscription</span>
+              }}>in one subscription</span>
             </p>
             <p style={{ fontSize: 'var(--text-lg, 1.2rem)', lineHeight: 1.5, color: 'var(--ink-soft)', margin: '26px 0 0', maxWidth: '46ch' }}>
-              Senior product, launch and growth design from a single founder-led studio. Requests completed in <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>48 hours on average</strong>, with <strong style={{ color: 'var(--ink)', fontWeight: 700 }}>only two partners at a time</strong>.
+              Work with a senior designer on demand. Submit your requests and get designs back in 48 hours on average. Pause or cancel anytime.
             </p>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 34 }}>
               <Button variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</Button>

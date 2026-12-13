@@ -294,7 +294,7 @@ function Footer({ onNav }) {
               <img src="/assets/hongix-logo-light.svg" alt="Hongix Design Labs" style={{ height: 40, width: 'auto', display: 'block' }} />
             </div>
             <p style={{ color: 'rgba(255,246,226,.7)', maxWidth: '34ch', marginTop: 14 }}>
-              Your design support to launch, scale, and stand out, in one subscription.
+              Your design partner from launch to scale, in one subscription.
             </p>
             <div style={{ marginTop: 20 }}>
               <Btn4 variant="primary" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</Btn4>

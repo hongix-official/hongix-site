@@ -186,10 +186,10 @@ function shell({ title, description, canonical, jsonld, body, ogType = 'website'
 <meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${SITE}/assets/og-2026-12.png">
+<meta property="og:image" content="${SITE}/assets/og-2026-12b.png">
 <meta property="og:site_name" content="Hongix Design Labs">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${SITE}/assets/og-2026-12.png">
+<meta name="twitter:image" content="${SITE}/assets/og-2026-12b.png">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
 ${jsonld ? `<script type="application/ld+json">${jsonld.replace(/</g, '\\u003c')}</script>` : ''}
 <style>${TOKENS}${BLOG_CSS}</style>
@@ -213,7 +213,7 @@ function postPage(p) {
     headline: p.title, description: p.excerpt, datePublished: p.date,
     author: { '@type': 'Person', name: p.author },
     publisher: { '@type': 'Organization', name: 'Hongix Design Labs', logo: { '@type': 'ImageObject', url: `${SITE}/assets/favicon.png` } },
-    image: `${SITE}/assets/og-2026-12.png`, mainEntityOfPage: url,
+    image: `${SITE}/assets/og-2026-12b.png`, mainEntityOfPage: url,
   });
   const body = `<main class="bx-wrap"><article>
   <a class="bx-back" href="/blog/"><i class="ph-bold ph-arrow-left"></i> All posts</a>

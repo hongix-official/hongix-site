@@ -176,7 +176,7 @@ function MeetGitta({ onNav }) {
           <div>
             <SHH size="xl" titleMaxw="none" title="Hi, I'm Gitta!" />
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: 638, margin: 0 }}>
-              I've spent 7+ years designing products, brands and marketing for teams in Japan, the US and Canada. I started Hongix to be the partner I wish early teams had: someone who understands the business first, then designs.
+              I've spent 7+ years designing products, brands and marketing for teams in Japan, the US and Canada. I started Hongix to be the design partner I wish early-stage teams had: someone who understands your business first and designs with purpose, without the overhead of a full-time hire.
             </p>
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '58ch', margin: '14px 0 0' }}>
               Every project is designed by me, start to finish. I work with only two partners at a time, so yours gets my full attention.
@@ -213,7 +213,7 @@ function Teardown({ onNav }) {
               See what's holding your site back, before you spend anything
             </h2>
             <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink-soft)', maxWidth: '48ch', margin: '14px 0 0' }}>
-              Send your website or product. I'll record a 5–10 minute video on the three issues costing you the most, and how to fix them. Usually within five business days. No call, no obligation.
+              Share your website or product. Get a free 5–10 minute video covering your three biggest design issues and how to fix them. Usually delivered within five business days.
             </p>
             <div style={{ marginTop: 'var(--space-6)' }}>
               <BtnH variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Request a teardown</BtnH>
