@@ -384,7 +384,7 @@ function LocalPage() {
       <style>{`
         .hx-local .hx-hero-grid > *, .hx-local .hx-book-grid > * { min-width: 0; }
         .hx-local .hx-badge { white-space: normal; text-align: left; line-height: 1.35; }
-        @media (max-width: 560px) { .hx-local-tag { font-size: 12px !important; padding: 3px 7px 4px !important; } .hx-hdr .hx-container > div { gap: 8px !important; } .hx-hdr img { height: 28px !important; } .hx-hdr .hx-hdr-cta { padding-left: 12px !important; padding-right: 12px !important; } .hx-local .hx-btn { white-space: normal; text-align: center; } .hx-local .hx-why-grid { grid-template-columns: 1fr !important; } }
+        @media (max-width: 560px) { .hx-local-tag { font-size: 12px !important; padding: 3px 7px 4px !important; } .hx-hdr a[href="#top"] { margin-left: 2px !important; gap: 6px !important; } .hx-hdr .hx-container > div { gap: 8px !important; } .hx-hdr img { height: 28px !important; } .hx-hdr .hx-hdr-cta { padding-left: 12px !important; padding-right: 12px !important; } .hx-local .hx-btn { white-space: normal; text-align: center; } .hx-local .hx-why-grid { grid-template-columns: 1fr !important; } }
         @media (min-width: 561px) and (max-width: 900px) { .hx-local .hx-why-grid { grid-template-columns: 1fr 1fr !important; } }
       `}</style>
       <LocalHeader />
