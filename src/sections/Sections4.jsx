@@ -299,6 +299,10 @@ function Footer({ onNav }) {
             <div style={{ marginTop: 20 }}>
               <Btn4 variant="primary" iconRight="ph-arrow-right" onClick={() => onNav('teardown')}>Get a free teardown</Btn4>
             </div>
+            <a href="/grande-prairie/" style={{ display: 'block', marginTop: 28, color: 'var(--cream)', textDecoration: 'none', maxWidth: '36ch' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '.12em', textTransform: 'uppercase', color: 'rgba(255,246,226,.55)' }}>Local Services</span>
+              <span style={{ display: 'block', marginTop: 6, fontSize: 15, color: 'rgba(255,246,226,.8)' }}>Grande Prairie, Alberta. Website and creative services for local businesses <span aria-hidden="true">→</span></span>
+            </a>
           </div>
           <FootCol title="Hongix" links={['Work', 'About', 'How it works', 'Pricing', 'FAQ', 'Blog']} onNav={onNav} />
           <FootCol title="Connect" links={['Book a call', 'Apply', 'hello@hongix.com', 'Instagram', 'LinkedIn']} onNav={onNav} />

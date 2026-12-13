@@ -27,7 +27,7 @@ function LocalHeader() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 18, padding: '10px 14px 10px 18px', background: 'rgba(255,251,241,.82)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-pill)', boxShadow: 'var(--shadow-md)' }}>
           <a href="#top" onClick={go('top')} style={{ display: 'inline-flex', alignItems: 'center', gap: 10, textDecoration: 'none', marginLeft: 10 }}>
             <img src="/assets/hongix-logo.svg" alt="Hongix" style={{ height: 34, width: 'auto', display: 'block' }} />
-            <span className="hx-local-tag" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--cream)', background: 'var(--coral-400)', padding: '4px 10px 5px', borderRadius: 'var(--radius-sm)', transform: 'rotate(-3deg)', display: 'inline-block' }}>Local</span>
+            <span className="hx-local-tag" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 15, color: 'var(--ink)', background: 'var(--coral-400)', padding: '4px 10px 5px', borderRadius: 'var(--radius-sm)', transform: 'rotate(-3deg)', display: 'inline-block' }}>Local</span>
           </a>
           <nav style={{ display: 'flex', gap: 4, marginLeft: 8 }} className="hx-hide-md">
             {links.map(([id, l]) => (
@@ -57,9 +57,8 @@ function LocalHeader() {
 /* Hero visual: three real projects fanned out on the sunrise gradient. */
 function ProjectFan() {
   const covers = [
-    ['/assets/work/cases/stp-cover.jpg', "St. Patrick's Home website", { left: '4%', top: '16%', transform: 'rotate(-6deg)' }],
-    ['/assets/work/cases/hbl-cover.jpg', 'Honey Badger Labs website', { right: '4%', top: '6%', transform: 'rotate(5deg)' }],
-    ['/assets/work/cases/sd-cover.jpg', 'Swedish Door Co. campaign', { left: '18%', bottom: '7%', transform: 'rotate(-1.5deg)' }],
+    ['/assets/work/cases/hbl-cover.jpg', 'Honey Badger Labs website', { left: '6%', top: '7%', transform: 'rotate(-4deg)' }],
+    ['/assets/work/cases/sd-cover.jpg', 'Swedish Door Co. campaign', { right: '6%', bottom: '7%', transform: 'rotate(3deg)' }],
   ];
   return (
     <div style={{ position: 'relative', height: 468, background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-lg)', overflow: 'hidden' }}>
@@ -216,12 +215,12 @@ function LocalSteps() {
 
 const L_PLANS = [
   { name: 'Website Care', price: '$79', tag: 'Keep your website running.', items: ['Uptime monitoring', 'Contact form and link checks', 'Basic tech support and domain help', 'Up to 30 minutes of content updates a month', 'Reply within 3 business days'] },
-  { name: 'Website Core', price: '$149', tag: 'Keep your website relevant.', feature: true, items: ['Everything in Care', 'Up to 1 hour of updates a month', 'Seasonal banners', 'Analytics summary and basic SEO checks', 'Google Business Profile updates', 'Reply within 2 business days'] },
+  { name: 'Website Core', price: '$149', tag: 'Keep your website relevant.', items: ['Everything in Care', 'Up to 1 hour of updates a month', 'Seasonal banners', 'Analytics summary and basic SEO checks', 'Google Business Profile updates', 'Reply within 2 business days'] },
   { name: 'Website Plus', price: '$499', tag: 'Grow beyond your website.', items: ['Everything in Core', 'Up to 5 hours of design and website work a month', 'Social, promo and ad graphics', 'Menus, price lists, posters and brochures', 'Monthly creative planning', 'Reply within 1 business day'] },
 ];
 const L_BUILDS = [
-  { name: 'Essential Website', price: '$0', was: '$799', offer: 'Founding offer · first 5 businesses', tag: 'For small local businesses.', items: ['Up to 3 pages', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Ownership transfer'] },
-  { name: 'Professional Website', price: 'From $1,499', tag: 'For established and growing businesses.', feature: true, items: ['5 to 8 pages', 'Advanced custom design', 'CMS and service pages', 'Basic local SEO setup', 'Booking tool connection', 'Ownership transfer'] },
+  { name: 'Essential Website', price: '$0', was: '$799', offer: 'Founding offer · first 5 businesses', note: 'Founding clients get up to 5 pages.', feature: true, tag: 'For small local businesses.', items: ['Up to 3 pages', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Ownership transfer'] },
+  { name: 'Professional Website', price: 'From $1,499', tag: 'For established and growing businesses.', items: ['5 to 8 pages', 'Advanced custom design', 'CMS and service pages', 'Basic local SEO setup', 'Booking tool connection', 'Ownership transfer'] },
   { name: 'Custom Website', price: 'From $2,999', tag: 'For businesses with advanced needs.', items: ['Fully custom UI and UX', 'Complex CMS', 'Advanced interactions', 'Custom features and outside service connections', 'Room to grow', 'Quoted per project'] },
 ];
 const L_NOTES = [
@@ -247,10 +246,11 @@ function PlanCard({ p, per }) {
         {p.offer && (
           <div style={{ width: '100%', marginTop: 8 }}>
             <a href="#founding" onClick={(e) => { e.preventDefault(); lGo('founding'); }} style={{ display: 'inline-block', textDecoration: 'none' }}>
-              <BadgeL tone="coral" dot>{p.offer} →</BadgeL>
+              <BadgeL tone="coral" dot style={{ letterSpacing: 0, fontSize: 11, paddingLeft: 9, paddingRight: 10 }}>{p.offer}</BadgeL>
             </a>
           </div>
         )}
+        {p.note && <span style={{ width: '100%', marginTop: 8, fontSize: 15, fontWeight: 600, color: 'var(--ink)' }}>{p.note}</span>}
       </div>
       <hr className="hx-price__hr" />
       <ul className="hx-price__list">
@@ -495,7 +495,41 @@ function LocalFooter() {
   );
 }
 
+const L_META = {
+  title: 'Web Design and Creative Services in Grande Prairie | Hongix',
+  description: 'Hongix is an independent Grande Prairie design studio offering professional websites, branding, and flexible creative support for local businesses.',
+  url: 'https://hongix.com/grande-prairie/',
+};
+
+/* Page-specific head (title, description, canonical, social, local business data).
+   Runs before the prerender snapshot, so crawlers get it in the HTML. */
+function useLocalHead() {
+  React.useEffect(() => {
+    const m = L_META;
+    document.title = m.title;
+    const set = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
+    set('meta[name="description"]', 'content', m.description);
+    set('link[rel="canonical"]', 'href', m.url);
+    set('meta[property="og:url"]', 'content', m.url);
+    set('meta[property="og:title"]', 'content', m.title);
+    set('meta[property="og:description"]', 'content', m.description);
+    set('meta[property="og:image:alt"]', 'content', 'Hongix Local, web design and creative services in Grande Prairie');
+    set('meta[name="twitter:title"]', 'content', m.title);
+    set('meta[name="twitter:description"]', 'content', m.description);
+    const ld = document.querySelector('script[type="application/ld+json"]');
+    if (ld) ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'ProfessionalService',
+      name: 'Hongix Local', parentOrganization: { '@type': 'Organization', name: 'Hongix Design Labs Inc.', url: 'https://hongix.com/' },
+      url: m.url, description: m.description, email: 'hello@hongix.com',
+      address: { '@type': 'PostalAddress', addressLocality: 'Grande Prairie', addressRegion: 'AB', addressCountry: 'CA' },
+      areaServed: { '@type': 'City', name: 'Grande Prairie' },
+      priceRange: 'CAD',
+    });
+  }, []);
+}
+
 function LocalPage() {
+  useLocalHead();
   React.useEffect(() => { document.documentElement.dataset.rendered = 'local'; }, []);
   return (
     <React.Fragment>
