@@ -8,6 +8,7 @@ const { Button: BtnL, Badge: BadgeL, FaqItem: FaqItemL, Input: InputL, Textarea:
 const SHL = window.SectionHead;
 
 const L_MONO = { fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
+const L_WAS = { color: 'var(--ink-soft)', textDecorationLine: 'line-through', textDecorationColor: 'var(--coral-500)', textDecorationThickness: 3 };
 const CHECK = <span className="hx-price__check"><i className="ph-bold ph-check" aria-hidden="true" /></span>;
 
 function lGo(id, service) {
@@ -110,7 +111,7 @@ function Founding() {
           </div>
           <div className="hx-price" style={{ background: 'var(--paper)' }}>
             <div className="hx-price__amount">
-              <span className="hx-price__was" aria-label="Regular price $799" style={{ color: 'var(--ink-soft)', textDecorationLine: 'line-through', textDecorationColor: 'var(--coral-500)', textDecorationThickness: 3 }}>$799</span>
+              <span className="hx-price__was" aria-label="Regular price $799" style={L_WAS}>$799</span>
               <span className="hx-price__now">$0</span>
               <span className="hx-price__per">website design and development fee</span>
             </div>
@@ -219,7 +220,7 @@ const L_PLANS = [
   { name: 'Website Plus', price: '$499', tag: 'Grow beyond your website.', items: ['Everything in Core', 'Up to 5 hours of design and website work a month', 'Social, promo and ad graphics', 'Menus, price lists, posters and brochures', 'Monthly creative planning', 'Reply within 1 business day'] },
 ];
 const L_BUILDS = [
-  { name: 'Essential Website', price: 'From $799', tag: 'For small local businesses.', items: ['Up to 3 pages', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Ownership transfer'] },
+  { name: 'Essential Website', price: '$0', was: '$799', offer: 'Founding offer · first 5 businesses', tag: 'For small local businesses.', items: ['Up to 3 pages', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Ownership transfer'] },
   { name: 'Professional Website', price: 'From $1,499', tag: 'For established and growing businesses.', feature: true, items: ['5 to 8 pages', 'Advanced custom design', 'CMS and service pages', 'Basic local SEO setup', 'Booking tool connection', 'Ownership transfer'] },
   { name: 'Custom Website', price: 'From $2,999', tag: 'For businesses with advanced needs.', items: ['Fully custom UI and UX', 'Complex CMS', 'Advanced interactions', 'Custom features and outside service connections', 'Room to grow', 'Quoted per project'] },
 ];
@@ -240,8 +241,16 @@ function PlanCard({ p, per }) {
         <p className="hx-price__desc" style={{ fontSize: 18, minHeight: 54 }}>{p.tag}</p>
       </div>
       <div className="hx-price__amount">
+        {p.was && <span className="hx-price__was" aria-label={'Regular price ' + p.was} style={L_WAS}>{p.was}</span>}
         <span className="hx-price__now">{p.price}</span>
         <span className="hx-price__per">{per}</span>
+        {p.offer && (
+          <div style={{ width: '100%', marginTop: 8 }}>
+            <a href="#founding" onClick={(e) => { e.preventDefault(); lGo('founding'); }} style={{ display: 'inline-block', textDecoration: 'none' }}>
+              <BadgeL tone="coral" dot>{p.offer} →</BadgeL>
+            </a>
+          </div>
+        )}
       </div>
       <hr className="hx-price__hr" />
       <ul className="hx-price__list">
@@ -252,12 +261,17 @@ function PlanCard({ p, per }) {
   );
 }
 
-function GroupHead({ n, title, sub }) {
+function GroupHead({ n, title, sub, badge }) {
   return (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, flexWrap: 'wrap', margin: '0 0 var(--space-5)' }}>
       <span style={L_MONO}>{n}</span>
       <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 28, letterSpacing: '-.02em', margin: 0 }}>{title}</h3>
       <span style={{ fontSize: 17, color: 'var(--ink-soft)' }}>{sub}</span>
+      {badge && (
+        <a href="#founding" onClick={(e) => { e.preventDefault(); lGo('founding'); }} style={{ textDecoration: 'none', alignSelf: 'center' }}>
+          <BadgeL tone="ink" dot>{badge} →</BadgeL>
+        </a>
+      )}
     </div>
   );
 }
@@ -267,7 +281,7 @@ function LocalPricing() {
     <section id="pricing" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
         <SHL align="center" size="xl" titleMaxw="none" title="Simple, transparent pricing." sub="Professional design. Flexible support. No mandatory subscriptions. All prices are in CAD." maxw="52ch" />
-        <GroupHead n="01" title="Website design" sub="One-time" />
+        <GroupHead n="01" title="Website design" sub="One-time" badge="$0 for our first 5 local businesses" />
         <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)', alignItems: 'stretch' }}>
           {L_BUILDS.map((p) => <PlanCard key={p.name} p={p} per="CAD · one-time" />)}
         </div>
