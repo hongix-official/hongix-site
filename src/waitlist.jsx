@@ -9,7 +9,7 @@ const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i; //
 
 // Load Cloudflare Turnstile once, only when the modal first opens.
 let turnstileReady = null;
-function loadTurnstile() {
+export function loadTurnstile() {
   if (!turnstileReady) {
     turnstileReady = new Promise((resolve, reject) => {
       const s = document.createElement('script');

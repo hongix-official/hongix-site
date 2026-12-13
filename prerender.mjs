@@ -39,7 +39,7 @@ await new Promise((r) => server.listen(PORT, r));
 // is unavailable and skipped.
 try {
   const shell = await readFile(join(DIST, 'index.html'), 'utf8');
-  for (const r of ['work']) {
+  for (const r of ['work', 'grande-prairie']) {
     await mkdir(join(DIST, r), { recursive: true });
     await writeFile(join(DIST, r, 'index.html'), shell, 'utf8');
   }
@@ -104,7 +104,10 @@ try {
   const work = await snapshot(page, '/work', 'work');
   await writeFile(join(DIST, 'work', 'index.html'), work, 'utf8');
 
-  console.log('[prerender] snapshots written (landing + /work).');
+  const local = await snapshot(page, '/grande-prairie', 'local');
+  await writeFile(join(DIST, 'grande-prairie', 'index.html'), local, 'utf8');
+
+  console.log('[prerender] snapshots written (landing + /work + /grande-prairie).');
 } catch (err) {
   console.warn('[prerender] SKIPPED — landing and /work ship as an empty SPA shell:', err.message);
   // On CI an empty shell is a regression for crawlers: fail so the last good deploy stays live.

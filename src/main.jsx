@@ -9,6 +9,7 @@ import './sections/Sections3.jsx';
 import './sections/Sections4.jsx';
 import './sections/Work.jsx';
 import './sections/Home.jsx';
+import './sections/Local.jsx';
 import { WaitlistModal } from './waitlist.jsx';
 
 const {
@@ -90,5 +91,5 @@ function WorkPage() {
 
 const route = window.location.pathname.replace(/\/+$/, '') || '/';
 ReactDOM.createRoot(document.getElementById('root')).render(
-  route === '/work' ? <WorkPage /> : <App />
+  route === '/work' ? <WorkPage /> : route === '/grande-prairie' ? <window.LocalPage /> : <App />
 );
