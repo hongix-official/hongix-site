@@ -89,34 +89,31 @@ function LocalHero() {
   );
 }
 
-function ListCol({ title, items }) {
-  return (
-    <div>
-      <div style={{ ...L_MONO, marginBottom: 14 }}>{title}</div>
-      <ul className="hx-price__list" style={{ margin: 0, padding: 0 }}>
-        {items.map((t, i) => <li key={i} style={{ fontSize: 18 }}>{CHECK}{t}</li>)}
-      </ul>
-    </div>
-  );
-}
-
 function Founding() {
   return (
     <section id="founding" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container" style={{ maxWidth: 1040 }}>
-        <div style={{ background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'clamp(28px, 5vw, 56px)' }}>
-          <BadgeL tone="ink" dot>Founding Client Program · 3 to 5 businesses</BadgeL>
-          <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: '18px 0 0', lineHeight: 1.08 }}>Your new website. On us.</h2>
-          <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink)', opacity: .8, margin: '14px 0 0', maxWidth: '56ch' }}>
-            We're designing and building websites free of charge for a small number of Grande Prairie businesses as we grow our local portfolio.
-          </p>
-          <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-6)', marginTop: 'var(--space-7)', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', padding: 'clamp(22px, 3vw, 32px)' }}>
-            <ListCol title="What you get" items={['No upfront design or build fees', 'A professionally designed site, up to 5 pages', 'A mobile-friendly layout', 'Full ownership of your website', 'Optional ongoing support, no required plan']} />
-            <ListCol title="What we ask in return" items={['A short written testimonial', 'A Google review', 'An introduction to one business that could use our help', 'Permission to show your project in our portfolio']} />
+        <div className="hx-book-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-7)', alignItems: 'center', background: 'var(--grad-sunrise)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-2xl)', boxShadow: 'var(--shadow-xl)', padding: 'clamp(28px, 5vw, 56px)' }}>
+          <div>
+            <BadgeL tone="ink" dot>Founding Client Program · 3 to 5 businesses</BadgeL>
+            <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: '18px 0 0', lineHeight: 1.08 }}>Your new website. On us.</h2>
+            <p style={{ fontSize: 'var(--text-md)', color: 'var(--ink)', margin: '14px 0 0', maxWidth: '40ch' }}>
+              Complimentary website design and development for our first 3 to 5 selected Grande Prairie businesses.
+            </p>
+            <div style={{ marginTop: 'var(--space-6)' }}>
+              <BtnL variant="ink" size="lg" iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Apply for the Founding Client Program</BtnL>
+            </div>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 18, marginTop: 'var(--space-6)' }}>
-            <BtnL variant="ink" size="lg" iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Apply for the Founding Client Program</BtnL>
-            <span style={{ fontSize: 15, color: '#731500', maxWidth: '46ch' }}>Limited to 3 to 5 selected businesses and an agreed project scope. Hosting and domain costs are paid by you.</span>
+          <div className="hx-price" style={{ background: 'var(--paper)' }}>
+            <div className="hx-price__amount">
+              <span className="hx-price__now">$0</span>
+              <span className="hx-price__per">website design and development fee</span>
+            </div>
+            <hr className="hx-price__hr" />
+            <ul className="hx-price__list">
+              {['Up to 5 custom-designed pages', 'Mobile-friendly design', 'Website ownership transfer', 'Optional ongoing support', 'No required maintenance plan'].map((t) => <li key={t} style={{ fontSize: 18 }}>{CHECK}{t}</li>)}
+            </ul>
+            <p style={{ fontSize: 14.5, color: '#731500', margin: 0, lineHeight: 1.5 }}>Portfolio usage permission required. Limited to 3 to 5 selected businesses and an agreed project scope. Hosting, domain and third-party costs are separate.</p>
           </div>
         </div>
       </div>
@@ -216,7 +213,13 @@ const L_PLANS = [
   { name: 'Website Core', price: '$149', tag: 'Keep your website relevant.', feature: true, items: ['Everything in Care', 'Up to 1 hour of updates a month', 'Seasonal banners', 'Analytics summary and basic SEO checks', 'Google Business Profile updates', 'Reply within 2 business days'] },
   { name: 'Website Plus', price: '$499', tag: 'Grow beyond your website.', items: ['Everything in Core', 'Up to 5 hours of design and website work a month', 'Social, promo and ad graphics', 'Menus, price lists, posters and brochures', 'Monthly creative planning', 'Reply within 1 business day'] },
 ];
+const L_BUILDS = [
+  { name: 'Essential Website', price: 'From $799', tag: 'For small local businesses.', items: ['Up to 3 pages', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Ownership transfer'] },
+  { name: 'Professional Website', price: 'From $1,499', tag: 'For established and growing businesses.', feature: true, items: ['5 to 8 pages', 'Advanced custom design', 'CMS and service pages', 'Basic local SEO setup', 'Booking tool connection', 'Ownership transfer'] },
+  { name: 'Custom Website', price: 'From $2,999', tag: 'For businesses with advanced needs.', items: ['Fully custom UI and UX', 'Complex CMS', 'Advanced interactions', 'Custom features and outside service connections', 'Room to grow', 'Quoted per project'] },
+];
 const L_NOTES = [
+  'Build prices are starting points. Each quote depends on the agreed scope.',
   'You pay for and own your hosting and domain.',
   'Extra editor seats and paid third-party services, such as fonts, stock images, booking tools, plugins and ad spend, are separate.',
   'Taxes are extra. Unused time doesn’t carry over to the next month.',
@@ -224,29 +227,49 @@ const L_NOTES = [
   'Reply times aren’t completion times. Larger projects and work beyond Website Plus are quoted separately.',
 ];
 
+function PlanCard({ p, per }) {
+  return (
+    <div className={'hx-price' + (p.feature ? ' hx-price--feature' : '')}>
+      <div>
+        <h3 className="hx-price__name">{p.name}</h3>
+        <p className="hx-price__desc" style={{ fontSize: 18, minHeight: 54 }}>{p.tag}</p>
+      </div>
+      <div className="hx-price__amount">
+        <span className="hx-price__now">{p.price}</span>
+        <span className="hx-price__per">{per}</span>
+      </div>
+      <hr className="hx-price__hr" />
+      <ul className="hx-price__list">
+        {p.items.map((f) => <li key={f} style={{ fontSize: 17 }}>{CHECK}{f}</li>)}
+      </ul>
+      <BtnL variant={p.feature ? 'ink' : 'primary'} size="lg" full iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Get Started</BtnL>
+    </div>
+  );
+}
+
+function GroupHead({ n, title, sub }) {
+  return (
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, flexWrap: 'wrap', margin: '0 0 var(--space-5)' }}>
+      <span style={L_MONO}>{n}</span>
+      <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 28, letterSpacing: '-.02em', margin: 0 }}>{title}</h3>
+      <span style={{ fontSize: 17, color: 'var(--ink-soft)' }}>{sub}</span>
+    </div>
+  );
+}
+
 function LocalPricing() {
   return (
     <section id="pricing" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
-        <SHL align="center" size="xl" titleMaxw="none" title="Support that fits your business." sub="Choose the level of support you need. No mandatory maintenance subscription. All prices are in CAD." maxw="52ch" />
+        <SHL align="center" size="xl" titleMaxw="none" title="Simple, transparent pricing." sub="Professional design. Flexible support. No mandatory subscriptions. All prices are in CAD." maxw="52ch" />
+        <GroupHead n="01" title="Website design" sub="One-time" />
         <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)', alignItems: 'stretch' }}>
-          {L_PLANS.map((p) => (
-            <div key={p.name} className={'hx-price' + (p.feature ? ' hx-price--feature' : '')}>
-              <div>
-                <h3 className="hx-price__name">{p.name}</h3>
-                <p className="hx-price__desc" style={{ fontSize: 18 }}>{p.tag}</p>
-              </div>
-              <div className="hx-price__amount">
-                <span className="hx-price__now">{p.price}</span>
-                <span className="hx-price__per">CAD / month</span>
-              </div>
-              <hr className="hx-price__hr" />
-              <ul className="hx-price__list">
-                {p.items.map((f) => <li key={f} style={{ fontSize: 17 }}>{CHECK}{f}</li>)}
-              </ul>
-              <BtnL variant={p.feature ? 'ink' : 'primary'} size="lg" full iconRight="ph-arrow-right" onClick={() => lGo('contact')}>Get Started</BtnL>
-            </div>
-          ))}
+          {L_BUILDS.map((p) => <PlanCard key={p.name} p={p} per="CAD · one-time" />)}
+        </div>
+        <div style={{ height: 'var(--space-8)' }} />
+        <GroupHead n="02" title="Ongoing support" sub="Optional monthly plans" />
+        <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)', alignItems: 'stretch' }}>
+          {L_PLANS.map((p) => <PlanCard key={p.name} p={p} per="CAD / month" />)}
         </div>
         <div className="hx-td-row" style={{ marginTop: 'var(--space-5)', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '24px 28px' }}>
           <div style={{ minWidth: 0 }}>
@@ -284,8 +307,9 @@ function LocalWhy() {
 }
 
 const L_FAQS = [
-  ['Is the website really free?', 'Yes. Selected founding clients get website design and development free of charge within an agreed scope. In return we ask for a testimonial, a Google review, an introduction to one business, and permission to show the project. Hosting, domain and paid third-party services are separate.'],
+  ['Is the website really free?', 'Yes. Selected founding clients get website design and development free of charge within an agreed scope. The only condition is permission to show the project in our portfolio and case studies. Hosting, domain and paid third-party services are separate.'],
   ['Why are you offering free websites?', 'We’re building our local portfolio and getting to know Grande Prairie businesses.'],
+  ['What does a website cost outside the founding program?', 'Websites start at $799 for Essential, $1,499 for Professional and $2,999 for Custom, depending on scope.'],
   ['Do I have to sign up for a maintenance plan?', 'No. Every plan is optional.'],
   ['Will I own my website?', 'Yes. We transfer the finished website project to you, subject to the platform’s and any third-party licence terms.'],
   ['Can I update the website myself?', 'Yes. You can edit your content without coding.'],
@@ -317,7 +341,7 @@ function LocalFaq() {
   );
 }
 
-const L_OPTIONS = ['Founding Client Program', 'Website Design', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
+const L_OPTIONS = ['Founding Client Program', 'Essential Website', 'Professional Website', 'Custom Website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
 
 function LocalContact() {
   const [svc, setSvc] = React.useState('Founding Client Program');
