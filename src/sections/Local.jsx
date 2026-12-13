@@ -110,7 +110,7 @@ function Founding() {
           </div>
           <div className="hx-price" style={{ background: 'var(--paper)' }}>
             <div className="hx-price__amount">
-              <span className="hx-price__was">$799</span>
+              <span className="hx-price__was" aria-label="Regular price $799" style={{ color: 'var(--ink-soft)', textDecorationLine: 'line-through', textDecorationColor: 'var(--coral-500)', textDecorationThickness: 3 }}>$799</span>
               <span className="hx-price__now">$0</span>
               <span className="hx-price__per">website design and development fee</span>
             </div>
