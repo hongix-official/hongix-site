@@ -65,7 +65,7 @@ async function saveToNotion(env, a) {
     body: JSON.stringify({
       parent: { database_id: env.WAITLIST_DB },
       properties: {
-        Name: { title: [{ text: { content: `${a.name} · ${a.business}` } }] },
+        Name: { title: [{ text: { content: `${a.name} · [Local] ${a.business}` } }] },
         Email: { email: a.email },
         Plan: { select: { name: `Local · ${a.service}` } },
         Status: { select: { name: 'New' } },
@@ -73,7 +73,7 @@ async function saveToNotion(env, a) {
         ...(a.website ? { Link: { url: a.website } } : {}),
       },
       children: [
-        para(`Business: ${a.business}`),
+        para(`Business: [Local] ${a.business}`),
         para(`Phone: ${a.phone || '—'}`),
         para(`Service: ${a.service}`),
         para(a.message || '(no message)'),
@@ -85,7 +85,7 @@ async function saveToNotion(env, a) {
 
 async function sendEmail(env, a) {
   if (!env.RESEND_API_KEY || !env.WAITLIST_NOTIFY_TO) throw new Error('Resend not configured');
-  const fields = [['Name', a.name], ['Business', a.business], ['Email', a.email], ['Phone', a.phone || '—'], ['Website', a.website || '—'], ['Service', a.service]];
+  const fields = [['Name', a.name], ['Business', `[Local] ${a.business}`], ['Email', a.email], ['Phone', a.phone || '—'], ['Website', a.website || '—'], ['Service', a.service]];
   const rows = fields.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${escHtml(v)}</b></td></tr>`).join('');
   const msgHtml = escHtml(a.message || '(no message)').replace(/\n/g, '<br>');
   const res = await fetch('https://api.resend.com/emails', {
