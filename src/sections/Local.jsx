@@ -439,7 +439,7 @@ function LocalContact() {
             <div role="status" style={{ ...card, textAlign: 'center', padding: 'clamp(28px, 4vw, 44px)' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 64, height: 64, background: 'var(--mint-300)', border: '1px solid var(--line)', borderRadius: 999, fontSize: 32, marginBottom: 14 }}><i className="ph-bold ph-check-circle" /></span>
               <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 26, margin: '0 0 8px' }}>Thanks, {f.name.trim().split(' ')[0]}!</h3>
-              <p style={{ color: 'var(--ink-soft)', fontSize: 17, margin: 0 }}>We've received your message and will reply to {f.email.trim()} within 2 business days.</p>
+              <p style={{ color: 'var(--ink-soft)', fontSize: 17, margin: 0 }}>We've received your message and will get back to you at {f.email.trim()}.</p>
             </div>
           ) : (
             <form onSubmit={submit} noValidate style={{ ...card, display: 'grid', gap: 14 }}>
