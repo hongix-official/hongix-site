@@ -88,7 +88,7 @@ npx wrangler pages deploy dist --project-name hongix
 ## Placeholders to finish later
 
 - **OG/social image** — `index.html` points `og:image` at the SVG logomark. For
-  rich link previews, add a real `public/assets/og.png` (1200×630) and update the
+  rich link previews, add a real `public/assets/og-2026-12.png` (1200×630) and update the
   `og:image` / `twitter:image` URLs.
 - **Portfolio link** — "See selected works" points at `figma.com`
   (`PORTFOLIO_URL` in `src/sections/Sections2.jsx`). Swap for the real portfolio.
