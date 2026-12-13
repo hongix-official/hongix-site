@@ -79,7 +79,7 @@ function ExperienceStrip() {
   return (
     <section style={{ padding: 'var(--space-5) 0 var(--space-8)' }}>
       <div className="hx-container">
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px 24px', flexWrap: 'wrap', marginBottom: 18 }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '8px 24px', flexWrap: 'wrap', marginBottom: 48 }}>
           <h2 style={{ fontSize: 'clamp(2rem, 1.2rem + 2.6vw, 50px)', margin: 0, letterSpacing: '-.02em', lineHeight: 1.15, textAlign: 'center', width: '100%' }}>
             Brands and teams I've designed for
           </h2>
