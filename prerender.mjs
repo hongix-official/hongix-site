@@ -39,7 +39,7 @@ await new Promise((r) => server.listen(PORT, r));
 // is unavailable and skipped.
 try {
   const shell = await readFile(join(DIST, 'index.html'), 'utf8');
-  for (const r of ['work']) {
+  for (const r of ['work', 'grande-prairie']) {
     await mkdir(join(DIST, r), { recursive: true });
     await writeFile(join(DIST, r, 'index.html'), shell, 'utf8');
   }
