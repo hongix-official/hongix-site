@@ -96,7 +96,7 @@ function PartnerCard({ onNav }) {
         ))}
       </ul>
       <Btn4 variant="ink" size="lg" full iconRight="ph-arrow-right" onClick={() => onNav('waitlist', 'Hongix Partner')}>Apply for a founding spot</Btn4>
-      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#731500' }}>Founding rate held for six months from your start date, then $2,999 · Two partners at a time</p>
+      <p className="hx-price__note" style={{ margin: 0, minHeight: 42, fontFamily: "'Hanken Grotesk', system-ui, sans-serif", display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#731500' }}>Founding rate held for six months from your start date, then $2,999 · Two partners at a time</p>
     </div>
   );
 }
