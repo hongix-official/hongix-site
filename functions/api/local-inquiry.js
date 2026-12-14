@@ -10,7 +10,7 @@
 
 import { notifyPush } from '../_notify.js';
 
-const SERVICES = ['Founding Client Program', 'Essential Website', 'Professional Website', 'Custom Website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
+const SERVICES = ['Founding Client Program', 'One-Page Website', 'Essential Website', 'Professional Website', 'Custom Website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i;
 const TIMEOUT_MS = 8000;
 const MAX_BODY = 16 * 1024;

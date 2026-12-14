@@ -7,6 +7,9 @@ import { loadTurnstile } from '../waitlist.jsx';
 const { Button: BtnL, Badge: BadgeL, FaqItem: FaqItemL, Input: InputL, Textarea: TextareaL } = window.HongixDesignSystem_ffb926;
 const SHL = window.SectionHead;
 
+// One-Page Website ($399) opens once the 5 founding spots are filled. Preview builds turn it on with VITE_LOCAL_ONE_PAGE=1.
+const L_ONE_PAGE = import.meta.env.VITE_LOCAL_ONE_PAGE === '1';
+const L_NO_CONTRACT = L_ONE_PAGE ? 'No long-term contracts' : 'No mandatory maintenance contracts';
 const L_MONO = { fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
 const L_WAS = { color: 'var(--ink-soft)', textDecorationLine: 'line-through', textDecorationColor: 'var(--coral-500)', textDecorationThickness: 3 };
 const CHECK = <span className="hx-price__check"><i className="ph-bold ph-check" aria-hidden="true" /></span>;
@@ -84,7 +87,7 @@ function LocalHero() {
               <BtnL variant="primary" size="lg" iconRight="ph-arrow-right" onClick={() => lGo('founding')}>Apply for the Founding Client Program</BtnL>
               <BtnL variant="ghost" size="lg" onClick={() => lGo('work')}>See Our Work</BtnL>
             </div>
-            <p style={{ ...L_MONO, fontSize: 12.5, letterSpacing: '.04em', textTransform: 'none', margin: '22px 0 0' }}>No mandatory maintenance contracts. Your website, your choice.</p>
+            <p style={{ ...L_MONO, fontSize: 12.5, letterSpacing: '.04em', textTransform: 'none', margin: '22px 0 0' }}>{L_NO_CONTRACT}. Your website, your choice.</p>
           </div>
           <ProjectFan />
         </div>
@@ -215,14 +218,16 @@ function LocalSteps() {
 
 const L_PLANS = [
   { name: 'Website Care', price: '$79', tag: 'Keep your website running.', items: ['Uptime monitoring', 'Contact form and link checks', 'Basic tech support and domain help', 'Up to 30 minutes of content updates a month', 'Reply within 3 business days'] },
-  { name: 'Website Core', price: '$149', tag: 'Keep your website relevant.', items: ['Everything in Care', 'Up to 1 hour of updates a month', 'Seasonal banners', 'Analytics summary and basic SEO checks', 'Google Business Profile updates', 'Reply within 2 business days'] },
-  { name: 'Website Plus', price: '$499', tag: 'Grow beyond your website.', items: ['Everything in Core', 'Up to 5 hours of design and website work a month', 'Social, promo and ad graphics', 'Menus, price lists, posters and brochures', 'Monthly creative planning', 'Reply within 1 business day'] },
+  { name: 'Website Core', price: '$149', tag: 'See what’s working.', items: ['Everything in Care', 'Monthly one-page report: visits, calls, bookings and forms', '1–2 suggested improvements a month', 'Quarterly trend review and basic SEO checks', 'Up to 1 hour of updates a month, including seasonal banners', 'Google Business Profile updates', 'Reply within 2 business days'] },
+  { name: 'Website Plus', price: '$499', tag: 'Act on what’s working.', items: ['Everything in Core', 'Deeper monthly review and creative plan', 'Campaign ideas built from your report', 'Up to 5 hours of design and website work a month', 'Social, promo and ad graphics, menus, price lists, posters and brochures', 'Reply within 1 business day'] },
 ];
 const L_BUILDS = [
-  { name: 'Essential Website', price: '$0', was: '$799', offer: 'Founding offer · first 5 businesses', note: 'Founding clients get up to 5 pages.', feature: true, tag: 'For small local businesses.', items: ['Up to 3 pages', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Ownership transfer'] },
-  { name: 'Professional Website', price: 'From $1,499', tag: 'For established and growing businesses.', items: ['5 to 8 pages', 'Advanced custom design', 'CMS and service pages', 'Basic local SEO setup', 'Booking tool connection', 'Ownership transfer'] },
+  { name: 'Essential Website', price: '$0', was: '$799', offer: 'Founding offer · first 5 businesses', note: 'Founding clients get up to 5 pages.', feature: true, tag: 'For small local businesses.', items: ['Up to 3 pages', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Analytics and inquiry tracking', 'First month of Website Core free', 'Ownership transfer'] },
+  { name: 'Professional Website', price: 'From $1,499', tag: 'For established and growing businesses.', items: ['5 to 8 pages', 'Advanced custom design', 'CMS and service pages', 'Basic local SEO setup', 'Booking tool connection', 'Analytics and inquiry tracking', 'First month of Website Core free', 'Ownership transfer'] },
   { name: 'Custom Website', price: 'From $2,999', tag: 'For businesses with advanced needs.', items: ['Fully custom UI and UX', 'Complex CMS', 'Advanced interactions', 'Custom features and outside service connections', 'Room to grow', 'Quoted per project'] },
 ];
+const L_ONE = { name: 'One-Page Website', price: '$399', tag: 'For new and small businesses.', note: 'Plus Website Care at $79/month, required for the first 3 months.', items: ['One page with up to 6 sections', 'Custom design on proven layouts', 'Mobile layout', 'Contact form and Google Maps', 'Basic SEO, analytics and inquiry tracking', 'Handover after 3 months'] };
+const L_BUILD_CARDS = L_ONE_PAGE ? [L_ONE, ...L_BUILDS.filter((b) => b.name !== 'Custom Website')] : L_BUILDS;
 const L_NOTES = [
   'Build prices are starting points. Each quote depends on the agreed scope.',
   'You pay for and own your hosting and domain.',
@@ -280,11 +285,20 @@ function LocalPricing() {
   return (
     <section id="pricing" className="hx-section" style={{ background: 'var(--cream-deep)' }}>
       <div className="hx-container">
-        <SHL align="center" size="xl" titleMaxw="none" title="Simple, transparent pricing." sub="Professional design. Flexible support. No mandatory subscriptions. All prices are in CAD." maxw="52ch" />
+        <SHL align="center" size="xl" titleMaxw="none" title="Simple, transparent pricing." sub={'Professional design. Flexible support. ' + (L_ONE_PAGE ? 'No long-term contracts.' : 'No mandatory subscriptions.') + ' All prices are in CAD.'} maxw="52ch" />
         <GroupHead n="01" title="Website design" sub="One-time" badge="$0 for our first 5 local businesses" />
         <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)', alignItems: 'stretch' }}>
-          {L_BUILDS.map((p) => <PlanCard key={p.name} p={p} per="CAD · one-time" />)}
+          {L_BUILD_CARDS.map((p) => <PlanCard key={p.name} p={p} per="CAD · one-time" />)}
         </div>
+        {L_ONE_PAGE && (
+          <div className="hx-td-row" style={{ marginTop: 'var(--space-5)', background: 'var(--paper)', border: 'var(--bw) solid var(--line)', borderRadius: 'var(--radius-xl)', boxShadow: 'var(--shadow-sm)', padding: '24px 28px' }}>
+            <div style={{ minWidth: 0 }}>
+              <span style={L_MONO}>Custom Website · From $2,999</span>
+              <p style={{ fontSize: 18, color: 'var(--ink-soft)', margin: '8px 0 0', maxWidth: '70ch' }}>Need something bigger? Fully custom UI and UX, complex CMS, advanced interactions and outside service connections, quoted per project.</p>
+            </div>
+            <div className="hx-td-row__cta"><BtnL variant="ghost" size="md" iconRight="ph-arrow-right" onClick={() => lGo('contact', 'Custom Website')}>Ask for a quote</BtnL></div>
+          </div>
+        )}
         <div style={{ height: 'var(--space-8)' }} />
         <GroupHead n="02" title="Ongoing support" sub="Optional monthly plans" />
         <div className="hx-price-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)', alignItems: 'stretch' }}>
@@ -307,7 +321,7 @@ function LocalPricing() {
 
 const L_WHY = [
   ['ph-map-pin', 'Based in Grande Prairie'], ['ph-medal', 'Professional design expertise'], ['ph-handshake', 'Personal service'],
-  ['ph-receipt', 'Clear pricing'], ['ph-sliders-horizontal', 'Flexible support'], ['ph-key', 'You own your website'], ['ph-lock-open', 'No mandatory maintenance contracts'],
+  ['ph-receipt', 'Clear pricing'], ['ph-sliders-horizontal', 'Flexible support'], ['ph-key', 'You own your website'], ['ph-lock-open', L_NO_CONTRACT],
 ];
 
 function LocalWhy() {
@@ -328,8 +342,8 @@ function LocalWhy() {
 const L_FAQS = [
   ['Is the website really free?', 'Yes. Selected founding clients get website design and development free of charge within an agreed scope. The only condition is permission to show the project in our portfolio and case studies. Hosting, domain and paid third-party services are separate.'],
   ['Why are you offering free websites?', 'We’re building our local portfolio and getting to know Grande Prairie businesses.'],
-  ['What does a website cost outside the founding program?', 'Websites start at $799 for Essential, $1,499 for Professional and $2,999 for Custom, depending on scope.'],
-  ['Do I have to sign up for a maintenance plan?', 'No. Every plan is optional.'],
+  ['What does a website cost outside the founding program?', L_ONE_PAGE ? 'Websites start at $399 for One-Page, $799 for Essential, $1,499 for Professional and $2,999 for Custom, depending on scope.' : 'Websites start at $799 for Essential, $1,499 for Professional and $2,999 for Custom, depending on scope.'],
+  ['Do I have to sign up for a maintenance plan?', L_ONE_PAGE ? 'Only for the One-Page Website, which needs Website Care ($79/month) for the first 3 months. After that, and for every other website, plans are optional.' : 'No. Every plan is optional.'],
   ['Will I own my website?', 'Yes. We transfer the finished website project to you, subject to the platform’s and any third-party licence terms.'],
   ['Can I update the website myself?', 'Yes. You can edit your content without coding.'],
   ['Can I keep my existing domain?', 'Yes. We connect your existing domain to the new site.'],
@@ -360,7 +374,7 @@ function LocalFaq() {
   );
 }
 
-const L_OPTIONS = ['Founding Client Program', 'Essential Website', 'Professional Website', 'Custom Website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
+const L_OPTIONS = ['Founding Client Program', ...(L_ONE_PAGE ? ['One-Page Website'] : []), 'Essential Website', 'Professional Website', 'Custom Website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
 
 const L_EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i;
 const L_FALLBACK = 'Something went wrong sending your message. Please email hello@hongix.com and we will get back to you.';
