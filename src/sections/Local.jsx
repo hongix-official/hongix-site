@@ -7,8 +7,8 @@ import { loadTurnstile } from '../waitlist.jsx';
 const { Button: BtnL, Badge: BadgeL, FaqItem: FaqItemL, Input: InputL, Textarea: TextareaL } = window.HongixDesignSystem_ffb926;
 const SHL = window.SectionHead;
 
-// One-Page Website ($399) opens once the 5 founding spots are filled. Preview builds turn it on with VITE_LOCAL_ONE_PAGE=1.
-const L_ONE_PAGE = import.meta.env.VITE_LOCAL_ONE_PAGE === '1';
+// One-Page Website ($399): on by default (2026-12-14, to review with Gitta live). Build with VITE_LOCAL_ONE_PAGE=0 to hide it again.
+const L_ONE_PAGE = import.meta.env.VITE_LOCAL_ONE_PAGE !== '0';
 const L_NO_CONTRACT = L_ONE_PAGE ? 'No long-term contracts' : 'No mandatory maintenance contracts';
 const L_MONO = { fontFamily: 'var(--font-mono)', fontSize: 12, fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--ink-soft)' };
 const L_WAS = { color: 'var(--ink-soft)', textDecorationLine: 'line-through', textDecorationColor: 'var(--coral-500)', textDecorationThickness: 3 };
