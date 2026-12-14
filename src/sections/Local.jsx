@@ -222,11 +222,11 @@ const L_PLANS = [
   { name: 'Website Plus', price: '$499', tag: 'Act on what’s working.', items: ['Everything in Core', 'Deeper monthly review and creative plan', 'Campaign ideas built from your report', 'Up to 5 hours of design and website work a month', 'Social, promo and ad graphics, menus, price lists, posters and brochures', 'Reply within 1 business day'] },
 ];
 const L_BUILDS = [
-  { name: 'Essential Website', price: '$0', was: '$799', offer: 'Founding offer · first 5 businesses', feature: true, tag: 'For small local businesses.', items: ['Up to 5 pages', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Analytics and inquiry tracking', 'First month of Website Core free', 'Ownership transfer'] },
+  { name: 'Essential Website', price: '$0', was: '$799', offer: 'Founding offer · first 5 businesses', feature: true, tag: 'For small local businesses.', items: ['Up to 5 pages', 'A page for each main service, so you show up in more Google searches', 'Custom design', 'Mobile layout', 'Basic SEO', 'Contact form', 'Analytics and inquiry tracking', 'First month of Website Core free', 'Ownership transfer'] },
   { name: 'Professional Website', price: 'From $1,499', tag: 'For established and growing businesses.', items: ['6 to 10 pages', 'Advanced custom design', 'CMS and service pages', 'Basic local SEO setup', 'Booking tool connection', 'Analytics and inquiry tracking', 'First month of Website Core free', 'Ownership transfer'] },
   { name: 'Custom Website', price: 'From $2,999', tag: 'For businesses with advanced needs.', items: ['Fully custom UI and UX', 'Complex CMS', 'Advanced interactions', 'Custom features and outside service connections', 'Room to grow', 'Quoted per project'] },
 ];
-const L_ONE = { name: 'One-Page Website', price: '$399', tag: 'For new and small businesses.', note: 'Plus Website Care at $79/month, required for the first 3 months.', items: ['One page with up to 6 sections', 'Custom design on proven layouts', 'Mobile layout', 'Contact form and Google Maps', 'Basic SEO, analytics and inquiry tracking', 'Handover after 3 months'] };
+const L_ONE = { name: 'One-Page Website', price: '$399', tag: 'For new and small businesses.', note: 'Plus Website Care at $79/month, required for the first 3 months.', items: ['One page: a hero plus up to 6 sections', 'Custom design on proven layouts', 'Mobile layout', 'Contact form and Google Maps', 'Basic SEO, analytics and inquiry tracking', 'Handover after 3 months', 'Upgrade to Essential within 6 months and the $399 is credited'] };
 const L_BUILD_CARDS = L_ONE_PAGE ? [L_ONE, ...L_BUILDS.filter((b) => b.name !== 'Custom Website')] : L_BUILDS;
 const L_NOTES = [
   'Build prices are starting points. Each quote depends on the agreed scope.',
