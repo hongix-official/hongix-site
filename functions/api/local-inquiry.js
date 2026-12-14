@@ -5,7 +5,10 @@
         Plan = "Local · <service>", Source = "hongix.com/grande-prairie"; business,
         phone and message go in the page body (no new database columns needed).
      2. Email  — a notification via Resend (RESEND_API_KEY + WAITLIST_NOTIFY_TO).
+   3. Push    — Discord + Telegram (functions/_notify.js), when their secrets are set.
    Spam protection: honeypot field + Cloudflare Turnstile (when TURNSTILE_SECRET is set). */
+
+import { notifyPush } from '../_notify.js';
 
 const SERVICES = ['Founding Client Program', 'Essential Website', 'Professional Website', 'Custom Website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i;
@@ -81,6 +84,7 @@ async function saveToNotion(env, a) {
     }),
   });
   if (!res.ok) throw new Error(`Notion ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  return (await res.json().catch(() => ({}))).url || '';
 }
 
 async function sendEmail(env, a) {
@@ -104,7 +108,8 @@ async function sendEmail(env, a) {
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const origin = request.headers.get('origin');
   if (origin && !ORIGIN_OK.test(origin)) return json(403, { ok: false, error: 'origin' });
 
@@ -135,6 +140,12 @@ export async function onRequestPost({ request, env }) {
   const [notion, email] = await Promise.allSettled([saveToNotion(env, a), sendEmail(env, a)]);
   if (notion.status === 'rejected') console.error('[local] notion failed:', notion.reason?.message);
   if (email.status === 'rejected') console.error('[local] email failed:', email.reason?.message);
+
+  context.waitUntil(notifyPush(env, 'local', [
+    `🆕 [Local] ${a.business} · ${a.name}`,
+    `${a.service} · ${a.email}`,
+    notion.status === 'fulfilled' && notion.value ? `Notion: ${notion.value}` : 'Notion save failed, check email',
+  ]));
 
   const saved = [notion.status === 'fulfilled' && 'notion', email.status === 'fulfilled' && 'email'].filter(Boolean);
   if (saved.length === 0) return json(502, { ok: false, error: 'unavailable' });

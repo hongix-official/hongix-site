@@ -14,8 +14,11 @@
                          account email while sending from onboarding@resend.dev)
      WAITLIST_FROM       optional, e.g. "Hongix <waitlist@hongix.com>" once a
                          domain is verified in Resend
+     DISCORD_WEBHOOK_URL, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID  optional instant push (functions/_notify.js)
      TURNSTILE_SECRET    optional; when set, every submission must carry a valid
                          Cloudflare Turnstile token (site key in src/config.js) */
+
+import { notifyPush } from '../_notify.js';
 
 const TEARDOWN = 'Free design teardown';
 const PLANS = ['Hongix Partner', '1-Week Pilot', 'Hongix Partner + Advanced Development', 'Not sure yet', TEARDOWN];
@@ -91,6 +94,7 @@ async function saveToNotion(env, a) {
     }),
   });
   if (!res.ok) throw new Error(`Notion ${res.status}: ${(await res.text()).slice(0, 300)}`);
+  return (await res.json().catch(() => ({}))).url || '';
 }
 
 async function sendEmail(env, a) {
@@ -114,7 +118,8 @@ async function sendEmail(env, a) {
   if (!res.ok) throw new Error(`Resend ${res.status}: ${(await res.text()).slice(0, 300)}`);
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(context) {
+  const { request, env } = context;
   const origin = request.headers.get('origin');
   if (origin && !ORIGIN_OK.test(origin)) return json(403, { ok: false, error: 'origin' });
 
@@ -146,6 +151,12 @@ export async function onRequestPost({ request, env }) {
   const [notion, email] = await Promise.allSettled([saveToNotion(env, a), sendEmail(env, a)]);
   if (notion.status === 'rejected') console.error('[waitlist] notion failed:', notion.reason?.message);
   if (email.status === 'rejected') console.error('[waitlist] email failed:', email.reason?.message);
+
+  context.waitUntil(notifyPush(env, 'waitlist', [
+    `🆕 ${a.plan} · ${a.name}`,
+    `${a.email}${a.link ? ' · ' + a.link : ''}`,
+    notion.status === 'fulfilled' && notion.value ? `Notion: ${notion.value}` : 'Notion save failed, check email',
+  ]));
 
   const saved = [notion.status === 'fulfilled' && 'notion', email.status === 'fulfilled' && 'email'].filter(Boolean);
   if (saved.length === 0) return json(502, { ok: false, error: 'unavailable' });
