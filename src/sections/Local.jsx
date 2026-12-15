@@ -349,6 +349,7 @@ const L_FAQS = [
   ['Can I keep my existing domain?', 'Yes. We connect your existing domain to the new site.'],
   ['What if I need more updates than my plan includes?', 'We send a quote first. Extra time is billed in 15-minute blocks, or you can move to a bigger plan.'],
   ['What if I need other design work?', 'Ask for it per job, or choose a monthly plan.'],
+  ['Do you manage our social media or ads?', 'Not directly. On Website Plus we plan campaign ideas from your report and design the graphics, ready to post or print. You post them and run any ads, and your report shows which ones brought visitors.'],
   ['Do you build more complex websites?', 'Yes. Larger sites, advanced features and custom integrations are quoted separately.'],
 ];
 
