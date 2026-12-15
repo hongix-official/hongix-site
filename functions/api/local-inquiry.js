@@ -10,7 +10,8 @@
 
 import { notifyPush } from '../_notify.js';
 
-const SERVICES = ['Founding Client Program', 'One-Page Website', 'Essential Website', 'Professional Website', 'Custom Website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
+const SERVICES = ['Founding Client Program', 'One-Page Website', 'Essential Website', 'Professional Website', 'Custom Website', 'I already have a website', 'Website Care', 'Website Core', 'Website Plus', 'Branding and Marketing Design', 'Other'];
+const SUPPORT = ['Website Care', 'Website Core', 'Website Plus', 'Not sure yet', 'None for now'];
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"']+@[^\s@<>()[\]\\,;:"']+\.[a-z]{2,}$/i;
 const TIMEOUT_MS = 8000;
 const MAX_BODY = 16 * 1024;
@@ -70,7 +71,7 @@ async function saveToNotion(env, a) {
       properties: {
         Name: { title: [{ text: { content: `${a.name} · [Local] ${a.business}` } }] },
         Email: { email: a.email },
-        Plan: { select: { name: `Local · ${a.service}` } },
+        Plan: { select: { name: `Local · ${a.planTag}` } },
         Status: { select: { name: 'New' } },
         Source: { rich_text: [{ text: { content: 'hongix.com/grande-prairie' } }] },
         ...(a.website ? { Link: { url: a.website } } : {}),
@@ -78,7 +79,9 @@ async function saveToNotion(env, a) {
       children: [
         para(`Business: [Local] ${a.business}`),
         para(`Phone: ${a.phone || '—'}`),
-        para(`Service: ${a.service}`),
+        para(`Website: ${a.service}`),
+        para(`Monthly support: ${a.support}`),
+        ...(a.design ? [para('Also interested in branding and marketing design')] : []),
         para(a.message || '(no message)'),
       ],
     }),
@@ -89,7 +92,7 @@ async function saveToNotion(env, a) {
 
 async function sendEmail(env, a) {
   if (!env.RESEND_API_KEY || !env.WAITLIST_NOTIFY_TO) throw new Error('Resend not configured');
-  const fields = [['Name', a.name], ['Business', `[Local] ${a.business}`], ['Email', a.email], ['Phone', a.phone || '—'], ['Website', a.website || '—'], ['Service', a.service]];
+  const fields = [['Name', a.name], ['Business', `[Local] ${a.business}`], ['Email', a.email], ['Phone', a.phone || '—'], ['Website', a.website || '—'], ['Website', a.service], ['Monthly support', a.support], ['Other design work', a.design ? 'Branding and marketing design' : '—']];
   const rows = fields.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><b>${escHtml(v)}</b></td></tr>`).join('');
   const msgHtml = escHtml(a.message || '(no message)').replace(/\n/g, '<br>');
   const res = await fetch('https://api.resend.com/emails', {
@@ -100,7 +103,7 @@ async function sendEmail(env, a) {
       from: env.WAITLIST_FROM || 'Hongix Waitlist <onboarding@resend.dev>',
       to: [env.WAITLIST_NOTIFY_TO],
       reply_to: a.email,
-      subject: `[Hongix Local] ${a.name} · ${a.business} · ${a.service}`,
+      subject: `[Hongix Local] ${a.name} · ${a.business} · ${a.service} + ${a.support}`,
       html: `<p>New inquiry from hongix.com/grande-prairie</p><table>${rows}</table><p style="margin-top:16px;color:#666">About their business</p><p>${msgHtml}</p><p style="color:#888">Reply to this email to answer ${escHtml(a.name)} directly.</p>`,
       text: `New inquiry from hongix.com/grande-prairie\n\n${fields.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nAbout their business:\n${a.message || '(no message)'}\n\nReply to this email to answer directly.`,
     }),
@@ -134,7 +137,11 @@ export async function onRequestPost(context) {
     website: normalizeLink(oneLine(body.website, 300)),
     service: SERVICES.includes(body.service) ? body.service : 'Other',
     message: clean(body.message, 4000),
+    support: SUPPORT.includes(body.support) ? body.support : 'Not sure yet',
+    design: body.design === true,
   };
+  // Filed under the website they want, or under their monthly plan if they already have a site.
+  a.planTag = a.service === 'I already have a website' && ['Website Care', 'Website Core', 'Website Plus'].includes(a.support) ? a.support : a.service;
   if (a.name.length < 2 || a.business.length < 2 || !EMAIL_RE.test(a.email)) return json(400, { ok: false, error: 'invalid' });
 
   const [notion, email] = await Promise.allSettled([saveToNotion(env, a), sendEmail(env, a)]);
@@ -143,7 +150,7 @@ export async function onRequestPost(context) {
 
   context.waitUntil(notifyPush(env, 'local', [
     `🆕 [Local] ${a.business} · ${a.name}`,
-    `${a.service} · ${a.email}`,
+    `${a.service} + ${a.support}${a.design ? ' + design' : ''} · ${a.email}`,
     notion.status === 'fulfilled' && notion.value ? `Notion: ${notion.value}` : 'Notion save failed, check email',
   ]));
 
