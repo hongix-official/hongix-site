@@ -42,7 +42,7 @@ function FaqTip({ q }) {
 function LocalHeader() {
   const [menu, setMenu] = React.useState(false);
   const go = (id) => (e) => { e.preventDefault(); setMenu(false); lGo(id); };
-  const links = [['services', 'Services'], ['work', 'Our Work'], ['pricing', 'Pricing'], ['faq', 'FAQ']];
+  const links = [['work', 'Our Work'], ['pricing', 'Pricing'], ['faq', 'FAQ'], ['services', 'Services']];
   return (
     <header className="hx-hdr" style={{ position: 'sticky', top: 0, zIndex: 50, padding: '18px 24px' }}>
       <div className="hx-container">
